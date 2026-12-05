@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بطاقة تعريف A6 · دليل جبال فيفاء</title>
+<link rel="stylesheet" href="print-kit.css">
+<style>@page { size: 111mm 154mm; margin: 0; }</style>
+<script src="edit.js" defer></script>
+</head>
+<body class="partner">
+<header class="view-header">
+  <a href="index.html">العودة إلى مكتبة الطباعة</a>
+  <h1>بطاقة تعريف للشركاء</h1>
+  <p>قالب مقترح بوجه واحد · <bdi class="measure">A6 · 105 × 148 mm</bdi> بعد القص</p>
+</header>
+<main class="workspace">
+  <div class="controls">
+    <button class="primary" id="print-proof" type="button">طباعة أو حفظ PDF</button>
+    <button id="reset-example" type="button">استعادة المثال</button>
+    <label class="guides-control"><input type="checkbox" id="guides"> إظهار حدود القص والأمان</label>
+  </div>
+  <p class="instructions">يمكن تحرير العنوان والنص. يفتح رمز الاستجابة السريعة دليل فيفاء بالتصنيفات. اترك المساحة البيضاء المحيطة بالرمز كما هي.</p>
+  <p id="print-status" aria-live="polite"></p>
+  <div class="stage">
+    <figure class="paper-figure">
+      <div class="paper-frame">
+        <article class="sheet partner-page" aria-label="بطاقة تعريف الشركاء">
+          <header class="partner-cover">
+            <img class="contours" src="../visual/terraces-pattern.svg" alt="">
+            <img class="brand-logo" src="../logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg" alt="دليل جبال فيفاء">
+            <h2 class="partner-title" contenteditable="plaintext-only" role="textbox" aria-label="عنوان البطاقة" data-field="title" data-max="27">فيفاء بين يديك</h2>
+            <p class="partner-description" contenteditable="plaintext-only" role="textbox" aria-label="وصف البطاقة" data-field="description" data-max="82">دليل محلي للأماكن والمطلات والمحلات والخدمات في فيفاء.</p>
+          </header>
+          <section class="partner-content" aria-label="تصفّح تصنيفات الدليل">
+            <div class="partner-call">
+              <h2 contenteditable="plaintext-only" role="textbox" aria-label="دعوة الإجراء" data-field="cta" data-max="28">تصفّح تصنيفات الدليل</h2>
+              <p contenteditable="plaintext-only" role="textbox" aria-label="نص دعوة الإجراء" data-field="subtext" data-max="65">امسح الرمز لعرض المطلات والمطاعم والسكن والخدمات.</p>
+              <a class="contact" href="https://faifa.app/dalil/" dir="ltr">faifa.app/dalil/</a>
+            </div>
+            <a href="https://faifa.app/dalil/" aria-label="افتح دليل فيفاء بالتصنيفات"><img class="qr" src="faifa-about-qr.svg" alt="رمز الاستجابة السريعة لدليل فيفاء بالتصنيفات"></a>
+          </section>
+          <footer class="partner-footer"><a class="contact" href="mailto:info@faifa.app" dir="ltr">info@faifa.app</a></footer>
+        </article>
+      </div>
+      <figcaption>وجه واحد · نزف 3 مم حول القص</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

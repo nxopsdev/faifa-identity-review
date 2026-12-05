@@ -1,0 +1,68 @@
+/* Faifa Mountains / review 1.0. Semantic roles based on published homepage. */
+:root {
+  color-scheme: light;
+  --faifa-forest-950: #06231a;
+  --faifa-forest-900: #0a2e22;
+  --faifa-forest-800: #0c3a2b;
+  --faifa-forest-700: #0f4a36;
+  --faifa-forest-600: #16624a;
+  --faifa-gold-100: #f6e7c8;
+  --faifa-gold-300: #e9c98e;
+  --faifa-gold-400: #d9b26f;
+  --faifa-gold-500: #c4964f;
+  --faifa-gold-600: #a87632;
+  --faifa-gold-gradient: linear-gradient(135deg, #f2d9a6 0%, #d9b26f 45%, #b8863f 100%);
+  --faifa-canvas: #f8f6f1;
+  --faifa-surface: #ffffff;
+  --faifa-surface-soft: #f2efe7;
+  --faifa-text: #14231d;
+  --faifa-text-muted: #5a6761;
+  --faifa-divider: #e6e1d6;
+  --faifa-control-border: #5a6761;
+  --faifa-action: #0f4a36;
+  --faifa-action-text: #ffffff;
+  --faifa-focus: #0f4a36;
+  --faifa-success: #1e7a4e;
+  --faifa-warning: #946008;
+  --faifa-error: #b9382b;
+  --faifa-font-ar: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+  --faifa-font-latn: 'IBM Plex Sans', Arial, sans-serif;
+  --faifa-radius-input: 10px;
+  --faifa-radius-card: 14px;
+  --faifa-radius-card-large: 18px;
+  --faifa-target-size: 44px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --faifa-canvas: #0c1713;
+    --faifa-surface: #122019;
+    --faifa-surface-soft: #16271f;
+    --faifa-text: #edf1ec;
+    --faifa-text-muted: #9daba4;
+    --faifa-divider: #22362d;
+    --faifa-control-border: #9daba4;
+    --faifa-action: #d9b26f;
+    --faifa-action-text: #16120a;
+    --faifa-focus: #d9b26f;
+    --faifa-success: #5fd3a0;
+    --faifa-warning: #f2b654;
+    --faifa-error: #f4806f;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --faifa-canvas: #0c1713;
+  --faifa-surface: #122019;
+  --faifa-surface-soft: #16271f;
+  --faifa-text: #edf1ec;
+  --faifa-text-muted: #9daba4;
+  --faifa-divider: #22362d;
+  --faifa-control-border: #9daba4;
+  --faifa-action: #d9b26f;
+  --faifa-action-text: #16120a;
+  --faifa-focus: #d9b26f;
+  --faifa-success: #5fd3a0;
+  --faifa-warning: #f2b654;
+  --faifa-error: #f4806f;
+}

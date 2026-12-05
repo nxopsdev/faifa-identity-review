@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <title>خطوط مستوحاة من مدرجات فيفاء</title>
+  <desc>خلفية أفقية خضراء داكنة، بخطوط قليلة في الحافة اليسرى مع مساحة قراءة على اليمين.</desc>
+  <rect width="1600" height="900" fill="#0A2E22"/>
+  <g stroke="#D9B26F" stroke-width="3" stroke-opacity=".47" stroke-linecap="round">
+    <path d="M-55 405C125 355 227 440 338 495C464 557 609 549 773 465"/>
+    <path d="M-70 504C110 447 212 529 329 587C464 655 640 642 800 544"/>
+    <path d="M-90 608C102 545 210 624 330 687C483 767 650 741 840 625"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "دليل جبال فيفاء",
+  "short_name": "جبال فيفاء",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#06231A",
+  "background_color": "#F8F6F1",
+  "icons": [
+    { "src": "faifa-pwa-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "faifa-pwa-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "faifa-pwa-maskable-192.png", "type": "image/png", "sizes": "192x192", "purpose": "maskable" },
+    { "src": "faifa-pwa-maskable-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,129 @@
+@import url("../../fonts/plex.css");
+@import url("../tokens.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color: #14231d; background: #f2efe7; }
+body { margin: 0; font-family: var(--faifa-font-ar); line-height: 1.6; }
+a { color: inherit; }
+button, input { font: inherit; }
+button, .button { cursor: pointer; }
+:focus-visible { outline: 2px solid #0f4a36; outline-offset: 4px; }
+.measure { display: inline-block; direction: ltr; unicode-bidi: isolate; font-family: var(--faifa-font-latn); font-variant-numeric: tabular-nums; }
+.view-header, .workspace, .print-index { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.view-header { padding-block: 24px 22px; }
+.view-header a { font-weight: 600; text-underline-offset: .24em; }
+.view-header h1 { font-size: clamp(26px, 5vw, 39px); line-height: 1.24; margin: 12px 0 5px; }
+.view-header p { margin: 0; color: #5a6761; }
+.workspace { padding-block-end: 30px; }
+.controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-block-end: 16px; }
+.button, .controls button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 14px; border: 1px solid #a9b3a9; border-radius: 7px; background: #fff; color: #0a2e22; font-weight: 600; text-decoration: none; }
+.button.primary, .controls .primary { color: #fff; background: #0f4a36; border-color: #0f4a36; }
+.guides-control { display: inline-flex; align-items: center; gap: .5em; min-height: 44px; font-size: .95rem; }
+.guides-control input { accent-color: #0f4a36; inline-size: 17px; block-size: 17px; }
+.instructions { margin: 0 0 16px; }
+#print-status { color: #5a6761; margin: 0; }
+.stage { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 22px; background: #e9e8de; padding: 18px; border-radius: 12px; }
+.paper-frame { width: calc(var(--sheet-width) * var(--preview-scale,1)); height: calc(var(--sheet-height) * var(--preview-scale,1)); position: relative; overflow: hidden; box-shadow: 0 5px 16px #0a2e221c; }
+.paper-figure { margin: 0; }
+.paper-figure figcaption { margin: 4px 0 0; color: #42524a; font-size: .95rem; }
+.sheet { width: var(--sheet-width); height: var(--sheet-height); overflow: hidden; position: relative; color: #14231d; line-height: 1.45; isolation: isolate; }
+.stage .sheet { position: absolute; inset-block-start: 0; inset-inline-start: 0; transform: scale(var(--preview-scale,1)); transform-origin: top right; }
+.sheet::after, .sheet::before { z-index: 3; position: absolute; pointer-events: none; }
+.stage.show-guides .sheet::before { content: ""; inset: 3mm; border: .25mm dashed #cc7246; }
+.stage.show-guides .sheet::after { content: ""; inset: calc(var(--safe) + 3mm); border: .2mm dashed #329a85; }
+[contenteditable] { cursor: text; }
+[contenteditable]:hover { outline: .25mm dashed #b77835; outline-offset: .5mm; }
+[contenteditable]:focus { outline: .35mm solid #0f4a36; outline-offset: .5mm; }
+[data-field].over-limit { outline: .35mm solid #b9382b; outline-offset: .5mm; }
+.brand-logo { display: block; object-fit: contain; }
+.contours { display: block; position: absolute; z-index: -1; pointer-events: none; object-fit: contain; }
+.contact { margin: 0; color: #0f4a36; font-family: var(--faifa-font-latn); font-weight: 600; unicode-bidi: isolate; direction: ltr; }
+.contact a { text-decoration: none; }
+a.contact { text-decoration: none; }
+
+/* A4 letterhead */
+.letterhead { --sheet-width: 216mm; --sheet-height: 303mm; --safe: 8mm; }
+.letter-page { background: #fff; }
+.letter-band { position: relative; overflow: hidden; min-height: 42mm; padding: 7mm 18mm 7mm 23mm; color: #f8f6f1; background: #0a2e22; display: flex; align-items: center; justify-content: space-between; isolation: isolate; border-block-end: .65mm solid #d9b26f; }
+.letter-band .brand-logo { width: 78mm; height: auto; }
+.letter-band .contours { opacity: .28; width: 117mm; inset-inline-end: -17mm; inset-block-end: -18mm; transform: rotate(-9deg); }
+.letter-band .band-note { margin: 0; font-size: 10pt; font-weight: 600; letter-spacing: 0; padding: 1.7mm 3.3mm; border-inline-start: .4mm solid #d9b26f; }
+.letter-content { margin: 13mm 21mm 0; max-height: 207mm; }
+.letter-details { display: grid; grid-template-columns: repeat(3,1fr); gap: 4mm; margin: 0; padding: 0 0 5mm; border-block-end: .35mm solid #e6e1d6; }
+.letter-details > div { min-width: 0; }
+.letter-details dt { font-size: 8.5pt; color: #5a6761; font-weight: 600; }
+.letter-details dd { margin: .8mm 0 0; font-size: 10.5pt; font-weight: 600; overflow-wrap: anywhere; }
+.letter-title { margin: 11mm 0 7mm; color: #0f4a36; font-size: 21pt; line-height: 1.35; }
+.letter-copy { margin: 0; color: #14231d; font-size: 12pt; line-height: 1.95; white-space: pre-wrap; overflow-wrap: anywhere; }
+.letter-sign { margin: 8mm 0 0; color: #0a2e22; font-size: 12pt; font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere; }
+.letter-footer { position: absolute; inset-inline: 21mm; inset-block-end: 17mm; border-block-start: .32mm solid #a87632; padding-block-start: 4mm; display: flex; align-items: center; justify-content: space-between; gap: 10mm; }
+.letter-footer strong { font-size: 9.5pt; color: #0a2e22; }
+.letter-footer .contact { font-size: 9pt; display: flex; gap: 5mm; }
+
+/* Two-sided 85 × 55 mm card */
+.business { --sheet-width: 91mm; --sheet-height: 61mm; --safe: 4mm; }
+.business-front { display: grid; justify-items: center; align-items: center; background: #0a2e22; color: #f8f6f1; }
+.business-front .brand-logo { width: 65mm; margin-block-start: -1mm; }
+.business-front .contours { width: 90mm; opacity: .25; inset-inline-start: -34mm; inset-block-end: -23mm; transform: rotate(7deg); }
+.business-front .front-line { position: absolute; inset-inline: 12mm; inset-block-end: 9mm; display: flex; align-items: center; justify-content: center; gap: 4mm; color: #e9c98e; font-size: 8pt; }
+.business-front .front-line::before, .business-front .front-line::after { content: ""; height: .25mm; width: 5mm; background: #c4964f; }
+.business-back { background: #f8f6f1; padding: 9mm 8mm 7mm; border-inline-start: 4.5mm solid #0f4a36; }
+.business-back .brand-logo { position: absolute; width: 20mm; inset-inline-end: 5.5mm; inset-block-start: 6mm; opacity: .95; }
+.person { margin: 1.6mm 0 1.2mm; color: #0a2e22; width: 53mm; font-size: 18pt; line-height: 1.18; overflow-wrap: anywhere; }
+.position { margin: 0; color: #5a6761; width: 53mm; font-size: 9.5pt; font-weight: 600; overflow-wrap: anywhere; }
+.business-back .small-mark { display: block; width: 10mm; height: .45mm; margin: 4mm 0 3mm; background: #a87632; }
+.business-back .contact { text-align: end; font-size: 9.5pt; line-height: 1.45; }
+
+/* A6 partner information card */
+.partner { --sheet-width: 111mm; --sheet-height: 154mm; --safe: 5mm; }
+.partner-page { background: #f8f6f1; }
+.partner-cover { position: relative; isolation: isolate; overflow: hidden; background: #0a2e22; color: #f8f6f1; height: 82mm; padding: 9mm 12mm 9mm; border-block-end: .6mm solid #d9b26f; }
+.partner-cover .brand-logo { width: 50mm; margin-inline-start: -4mm; }
+.partner-cover .contours { opacity: .4; width: 122mm; inset-inline-end: -16mm; inset-block-end: -12mm; transform: rotate(-12deg); }
+.partner-title { max-width: 72mm; color: #f8f6f1; font-size: 25pt; line-height: 1.21; margin: 5mm 0 2.8mm; overflow-wrap: anywhere; }
+.partner-description { max-width: 73mm; margin: 0; color: #e7ebe7; font-size: 10.5pt; line-height: 1.55; overflow-wrap: anywhere; }
+.partner-content { display: grid; grid-template-columns: 1fr 32mm; align-items: center; gap: 5mm; padding: 9mm 12mm 5mm; }
+.partner-call h2 { margin: 0 0 1.5mm; color: #0a2e22; font-size: 13pt; line-height: 1.36; overflow-wrap: anywhere; }
+.partner-call p { margin: 0 0 2mm; color: #5a6761; font-size: 9.5pt; line-height: 1.65; overflow-wrap: anywhere; }
+.partner-call .contact { color: #0f4a36; font-size: 9pt; }
+.qr { display: block; width: 32mm; height: 32mm; background: #fff; }
+.partner-footer { position: absolute; inset-inline: 12mm; inset-block-end: 7.5mm; padding-block-start: 2.5mm; border-block-start: .28mm solid #d8d1c2; }
+.partner-footer .contact { font-size: 8pt; }
+
+/* Local gallery */
+.gallery-hero { background: #0a2e22; color: #f2efe7; }
+.gallery-hero .print-index { padding: 28px 0 44px; }
+.gallery-hero .back { font-size: .95rem; text-underline-offset: .2em; }
+.gallery-hero h1 { margin: 32px 0 8px; font-size: clamp(33px, 7.5vw, 64px); line-height: 1.12; }
+.gallery-hero p { margin: 0; color: #e9e4d3; max-width: 47ch; }
+.gallery-panels { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin: 22px 0; }
+.panel { background: #fff; border: 1px solid #e0dccc; border-radius: 13px; overflow: hidden; display: flex; flex-direction: column; }
+.panel-visual { display: flex; justify-content: center; align-items: center; gap: 8px; background: #e6e9de; min-height: 250px; padding: 15px; }
+.panel-visual img { display: block; max-block-size: 220px; max-inline-size: 95%; height: auto; box-shadow: 0 3px 10px #0a2e2226; }
+.panel-visual.double img { max-inline-size: 48%; }
+.panel h2 { margin: 8px 0 3px; line-height: 1.24; }
+.panel p { margin: 6px 0 12px; color: #5a6761; }
+.panel-body { padding: 10px 17px 17px; display: flex; flex: 1; flex-direction: column; }
+.panel-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-block-start: auto; }
+.gallery-note { background: #fff; border: 1px solid #e0dccc; border-radius: 11px; padding: 14px 20px 16px; margin-block-end: 22px; }
+.gallery-note h2 { margin: 0 0 5px; }
+.gallery-note p { margin: 0 0 7px; }
+@media (max-width: 930px) {
+  .gallery-panels { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 580px) {
+  .gallery-panels { grid-template-columns: 1fr; }
+  .print-index, .workspace, .view-header { width: min(100% - 24px,1160px); }
+  .stage { padding: 10px; }
+}
+@media print {
+  *, *::before, *::after { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  html, body { width: var(--sheet-width); margin: 0; padding: 0; }
+  .view-header, .controls, .instructions, #print-status, figcaption { display: none !important; }
+  .workspace, .stage, .paper-figure, .paper-frame { display: block; width: auto; height: auto; margin: 0; padding: 0; background: none; border-radius: 0; box-shadow: none; overflow: visible; }
+  .paper-figure { width: var(--sheet-width); height: calc(var(--sheet-height) - .15mm); break-inside: avoid; }
+  .paper-figure:not(:last-child) { break-after: page; }
+  .stage .sheet { position: relative; inset: auto; transform: none; }
+  .sheet::before, .sheet::after { display: none !important; }
+  [contenteditable], [data-field].over-limit { outline: 0 !important; }
+}

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيقات الهوية الرقمية | دليل جبال فيفاء</title>
+<link rel="stylesheet" href="../fonts/plex.css">
+<link rel="stylesheet" href="./tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-block-start: 24px; }
+  body { margin: 0; background: var(--faifa-canvas); color: var(--faifa-text); font: 16px/1.68 var(--faifa-font-ar); }
+  h1, h2, h3, h4, p { margin: 0; }
+  h1, h2, h3, h4 { line-height: 1.25; text-wrap: balance; }
+  a { color: inherit; text-underline-offset: .24em; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  img { display: block; max-width: 100%; }
+  svg { display: inline-block; inline-size: 22px; block-size: 22px; vertical-align: middle; flex: none; }
+  :focus-visible { outline: 3px solid var(--faifa-focus); outline-offset: 4px; }
+  [hidden] { display: none !important; }
+  [dir=ltr], code { font-family: var(--faifa-font-latn); }
+  .shell { inline-size: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+  .skip { position: absolute; inset-inline-start: 12px; inset-block-start: 12px; z-index: 2; padding: 8px 14px; background: var(--faifa-surface); transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .top { border-block-end: 1px solid var(--faifa-divider); background: var(--faifa-surface); }
+  .top .shell { min-block-size: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+  .word { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
+  .word img { inline-size: 38px; block-size: 38px; border-radius: 9px; }
+  .button { min-block-size: var(--faifa-target-size); display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px; border: 1px solid transparent; border-radius: var(--faifa-radius-input); line-height: 1.5; text-decoration: none; font-weight: 600; }
+  .button:hover { text-decoration: underline; }
+  .button.primary { background: var(--faifa-action); color: var(--faifa-action-text); }
+  .button.secondary { border-color: var(--faifa-control-border); background: var(--faifa-surface); }
+  #theme[aria-pressed=true] { background: var(--faifa-action); color: var(--faifa-action-text); border-color: var(--faifa-action); }
+  .intro { padding-block: clamp(24px,4vw,47px) 32px; }
+  .intro-feature { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(240px,.78fr); gap: 22px; align-items: center; padding: clamp(22px,4.7vw,56px); border-radius: 20px; border: 1px solid #315747; background: linear-gradient(270deg,#06231af2 0%,#0a2e22df 46%,#163d2f75 100%), #0a2e22 url('./visual/terraces-pattern.svg') left center/cover; color: #fffdf7; }
+  .intro-feature h1 { color: #fffdf7; max-inline-size: 14ch; }
+  h1 { font-size: clamp(38px,6.15vw,74px); }
+  h2 { font-size: clamp(26px,3.9vw,44px); }
+  h3 { font-size: 20px; }
+  .intro-feature > div > p { margin-block-start: 12px; max-inline-size: 52ch; color: #f2eee3; font-size: clamp(16px,1.7vw,19px); }
+  .decision-overview { display: grid; align-content: start; gap: 8px; margin: 0; padding: 16px; background: #06231ae8; border: 1px solid #7d9e87; border-radius: 13px; }
+  .decision-overview > div + div { border-block-start: 1px solid #547565; padding-block-start: 8px; }
+  .decision-overview dt { color: #f3d6a2; font-weight: 700; }
+  .decision-overview dd { color: #dfece2; font-size: 14px; margin: 0; }
+  .jump { display: flex; flex-wrap: wrap; gap: 6px; margin-block-start: 14px; }
+  .jump a { display: inline-flex; align-items: center; min-block-size: 44px; padding: 5px 12px; border: 1px solid var(--faifa-control-border); border-radius: 8px; background: var(--faifa-surface); text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .jump a:hover { text-decoration: underline; background: var(--faifa-surface-soft); }
+  .section { padding-block: clamp(29px,4.8vw,58px) clamp(34px,5.2vw,64px); border-block-start: 1px solid var(--faifa-divider); }
+  .section-header { display: grid; gap: 7px; margin-block-end: 20px; }
+  .section-header p, .caption, .help { color: var(--faifa-text-muted); }
+  .section-header p { max-inline-size: 75ch; }
+  .caption { margin-block-start: 10px; font-size: 14px; }
+  .decision-note { display: grid; grid-template-columns: max-content minmax(0,1fr); align-items: baseline; gap: 8px 14px; margin-block-start: 14px; padding: 10px 13px; border: 1px solid var(--faifa-divider); border-inline-start: 3px solid var(--faifa-gold-500); border-radius: 10px; background: var(--faifa-surface-soft); }
+  .decision-note b { color: var(--faifa-text); }
+  .decision-note p { color: var(--faifa-text-muted); font-size: 14px; }
+  .panel { border: 1px solid var(--faifa-divider); background: var(--faifa-surface); border-radius: var(--faifa-radius-card-large); overflow: hidden; }
+  .surface { padding: clamp(16px, 2.6vw, 27px); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; align-items: start; }
+  .stack { display: grid; gap: 12px; }
+  .specimen-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 18px; }
+  .specimen-bar .word { margin-inline-end: auto; }
+  .specimen-bar > a:not(.word), .bottom-nav > a { min-block-size: 44px; display: inline-flex; align-items: center; padding-inline: 3px; }
+  .web-hero { background: #06231a; color: white; isolation: isolate; position: relative; display: grid; align-items: center; min-block-size: 345px; overflow: hidden; }
+  .web-hero > img { position: absolute; inset: 0; z-index: -2; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 57% 47%; }
+  .web-hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg,#06231a 0%,#06231af2 26%,#06231aab 52%,#06231a12 92%),linear-gradient(0deg,#06231a8f,transparent 46%); }
+  .web-hero > div { max-inline-size: 552px; padding: clamp(22px, 5vw, 52px); }
+  .web-hero h3 { font-size: clamp(32px, 5vw, 58px); }
+  .web-hero p { margin-block: 8px 16px; max-inline-size: 34ch; }
+  .hero-action { background: var(--faifa-gold-300); color: #1a1206; }
+  .web-hero :focus-visible, .slide-cover :focus-visible { outline-color: var(--faifa-gold-100); }
+  .quick { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .quick a { min-block-size: 90px; display: grid; align-content: center; gap: 4px; padding: 12px 17px; text-decoration: none; }
+  .quick a:not(:first-child) { border-inline-start: 1px solid var(--faifa-divider); }
+  .quick a:hover, .app-row:hover { background: var(--faifa-surface-soft); }
+  .quick a:focus-visible, .app-row:focus-visible, .bottom-nav a:focus-visible { outline-offset: -4px; }
+  .quick b { display: flex; align-items: center; gap: 8px; }
+  .quick small, .help { font-size: 14px; }
+  .quick small { color: var(--faifa-text-muted); }
+  .specimen-group { display: grid; gap: 12px; margin-block-start: clamp(26px,5vw,49px); }
+  .specimen-heading { display: grid; gap: 4px; }
+  .specimen-heading p { color: var(--faifa-text-muted); font-size: 14px; max-inline-size: 68ch; }
+  .walkthrough { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .walkthrough > article { display: grid; align-content: start; gap: 12px; min-inline-size: 0; }
+  .walkthrough h4 { font-size: clamp(20px, 3.2vw, 28px); }
+  .specimen-label { display: flex; gap: 8px; align-items: center; font-weight: 600; font-size: 14px; color: var(--faifa-action); }
+  .result-tile {
+    display: grid;
+    grid-template-columns: 36px minmax(0,1fr);
+    align-items: center;
+    gap: 10px;
+    min-inline-size: 0;
+    padding: 12px;
+    border: 1px solid var(--faifa-divider);
+    background: var(--faifa-surface-soft);
+    border-radius: var(--faifa-radius-card);
+  }
+  .result-tile p, .detail-location dt, .contribution-state p { color: var(--faifa-text-muted); font-size: 14px; }
+  .route-title { display: grid; align-content: center; gap: 8px; min-block-size: 110px; padding: 14px; border-radius: var(--faifa-radius-card); background: var(--faifa-forest-900) url('./visual/terraces-pattern.svg') left center/cover; color: #f8f6f1; }
+  .route-title .specimen-label { color: #f6e7c8; }
+  .detail-location { margin: 0; }
+  .detail-location dd { margin: 0; font-weight: 600; }
+  .specimen-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .specimen-actions > a { text-align: center; }
+  .contribution-review { background: var(--faifa-surface-soft); }
+  .contribution-state { display: grid; gap: 8px; align-content: start; }
+  .specimen-source { margin-block-start: 0; }
+  .map-frame { inline-size: 100%; min-inline-size: 0; min-block-size: 248px; border: 1px solid var(--faifa-divider); border-radius: var(--faifa-radius-card); background: var(--faifa-surface-soft); overflow: hidden; }
+  .map-drawing { margin: 0; }
+  .map-scene { isolation: isolate; position: relative; display: grid; place-items: center; min-block-size: 208px; padding: 18px; background: #d8e6d8; overflow: hidden; }
+  .map-scene::before { content: ''; position: absolute; z-index: -2; inset: -32%; transform: rotate(-22deg); background: repeating-radial-gradient(ellipse at 66% 33%, #b3cbb4 0 12px,#dceada 14px 25px,#c4d8c5 26px 49px); }
+  .map-scene::after { content: ''; position: absolute; z-index: -1; inline-size: 128%; block-size: 70%; border: 4px solid #f8f6ee; border-inline-start-color: transparent; border-block-end-color: transparent; border-radius: 46%; transform: rotate(15deg) translate(-20%,-9%); box-shadow: 0 -1px 1px #688a6a5c; }
+  .map-pin { position: relative; display: grid; justify-items: center; gap: 6px; color: #0a2e22; font-weight: 700; text-align: center; }
+  .map-pin > span:first-child { display: grid; place-items: center; inline-size: 48px; block-size: 48px; border: 2px solid #fffdf5; border-radius: 50%; background: #0f4a36; color: #f6e7c8; box-shadow: 0 4px 12px #0a2e2244; }
+  .map-pin > span:last-child { padding: 1px 10px; background: #fffdf5; border: 1px solid #9fb5a6; border-radius: 7px; }
+  .map-drawing figcaption { padding: 6px 10px; color: var(--faifa-text-muted); font-size: 13px; }
+  .map-list { display: grid; align-content: start; gap: 10px; padding: 12px; }
+  .map-list .result-tile { background: var(--faifa-surface); }
+  .map-switch { display: flex; flex-wrap: wrap; gap: 7px; }
+  .map-switch button { min-block-size: 44px; padding: 6px 12px; background: var(--faifa-surface); border: 1px solid var(--faifa-control-border); border-radius: 8px; }
+  .map-switch button[aria-pressed='true'] { background: var(--faifa-action); color: var(--faifa-action-text); border-color: var(--faifa-action); }
+  .place-detail .route-title { min-block-size: 148px; }
+  .place-detail .result-tile { background: var(--faifa-surface-soft); }
+  .place-detail .route-status { color: var(--faifa-text-muted); font-size: 14px; }
+  .app-gallery { grid-template-columns: minmax(0,390px) minmax(0, 1fr); align-items: stretch; }
+  .app-stage { display: grid; justify-items: center; min-inline-size: 0; padding: clamp(12px,2.6vw,24px); border: 1px solid var(--faifa-divider); border-radius: var(--faifa-radius-card-large); background: var(--faifa-surface-soft); }
+  .phone { inline-size: min(100%,345px); border: 1px solid var(--faifa-control-border); border-radius: 23px; overflow: hidden; background: var(--faifa-surface); box-shadow: 0 12px 22px #0a2e2212; }
+  .phone-title { display: flex; align-items: center; gap: 9px; padding: 14px; }
+  .phone-title img { inline-size: 36px; block-size: 36px; border-radius: 8px; }
+  .phone-title p { font-size: 14px; color: var(--faifa-text-muted); }
+  .app-image { inline-size: 100%; block-size: 150px; object-fit: cover; object-position: 52% 53%; }
+  .app-feature { display: grid; }
+  .app-row, .bottom-nav { border-block-start: 1px solid var(--faifa-divider); }
+  .app-row { display: grid; grid-template-columns: max-content minmax(0,1fr) max-content; align-items: center; padding: 10px 14px; min-block-size: 58px; gap: 9px; text-decoration: none; }
+  .app-row small { display: block; color: var(--faifa-text-muted); line-height: 1.4; }
+  .app-row .arrow { color: var(--faifa-action); font-size: 20px; line-height: 1; }
+  .tile-icon { display: grid; place-items: center; inline-size: 36px; block-size: 36px; border-radius: 9px; color: var(--faifa-gold-300); background: var(--faifa-forest-900); }
+  .bottom-nav { display: grid; grid-template-columns: repeat(3,1fr); font-size: 14px; }
+  .bottom-nav > a { flex-direction: column; gap: 3px; justify-content: center; padding-block: 9px; text-decoration-thickness: 1px; }
+  .bottom-nav > a:first-child { color: var(--faifa-action); font-weight: 700; background: var(--faifa-surface-soft); }
+  .state-demo { display: grid; align-content: start; gap: 10px; }
+  .state-demo .state-switch { margin-block: 2px 4px; }
+  .state-switch { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 14px; }
+  .state-switch button { min-block-size: 44px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--faifa-control-border); background: var(--faifa-surface); }
+  .state-switch button[aria-pressed=true] { background: var(--faifa-action); color: var(--faifa-action-text); border-color: var(--faifa-action); }
+  .app-state { min-block-size: 133px; padding: 16px; border-radius: var(--faifa-radius-card); background: var(--faifa-surface-soft); display: grid; align-content: center; gap: 3px; }
+  .app-state .button { justify-self: start; margin-block-start: 7px; }
+  .sr-only { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; white-space: nowrap; }
+  .skeleton { display: grid; gap: 12px; }
+  .skeleton span { background: var(--faifa-divider); border-radius: 10px; height: 11px; width: 80%; }
+  .skeleton span:nth-child(2) { width: 63%; }
+  .skeleton span:nth-child(3) { width: 72%; }
+  .field { display: grid; gap: 5px; }
+  label { font-weight: 600; }
+  input { width: 100%; min-block-size: 44px; padding: 8px 12px; border: 1px solid var(--faifa-control-border); background: var(--faifa-surface); border-radius: var(--faifa-radius-input); }
+  input::placeholder { color: var(--faifa-text-muted); opacity: 1; }
+  input[aria-invalid=true] { border: 2px solid var(--faifa-error); }
+  .error { color: var(--faifa-error); font-size: 14px; }
+  .success { color: var(--faifa-success); }
+  .status { font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border: 1px solid currentColor; border-radius: 8px; }
+  .warning { color: var(--faifa-warning); }
+  .table-wrap { overflow: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: start; font-size: 14px; }
+  th, td { padding: 10px 9px; border-block-end: 1px solid var(--faifa-divider); text-align: start; vertical-align: middle; }
+  thead { background: var(--faifa-surface-soft); }
+  tbody tr:last-child > * { border: 0; }
+  .mail { margin: 0; border-inline-start: 4px solid var(--faifa-gold-600); }
+  .mail .word { justify-self: start; }
+  .mail > div { border-block-start: 1px solid var(--faifa-divider); padding-block-start: 10px; }
+  .slide-frame { display: grid; gap: 12px; }
+  .slide { inline-size: 100%; min-inline-size: 0; aspect-ratio: 16/9; border-radius: var(--faifa-radius-card-large); overflow: hidden; }
+  .slide-cover { padding: 22px; display: grid; align-content: end; position: relative; isolation: isolate; color: #fff; background: #06231a; }
+  .slide-cover > img { z-index: -2; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .slide-cover::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#06231a 0%,#06231abd 55%,#06231a14 100%); }
+  .slide-cover h3 { font-size: clamp(20px, 4vw, 42px); }
+  .slide-cover p { color: #f6e7c8; }
+  .slide-inner { background: var(--faifa-surface); border: 1px solid var(--faifa-divider); padding: clamp(16px, 3vw, 26px); display: grid; align-content: center; gap: 8px; }
+  .slide-inner ul { margin-block: 4px 0; padding-inline-start: 22px; }
+  footer { padding-block: 24px; color: var(--faifa-text-muted); border-block-start: 1px solid var(--faifa-divider); font-size: 14px; }
+  @media (max-width: 700px) {
+    .shell { inline-size: calc(100% - 28px); }
+    .intro-feature { grid-template-columns: minmax(0,1fr); gap: 15px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .specimen-bar { padding-inline: 12px; gap: 3px 11px; }
+    .specimen-bar .word { flex-basis: 100%; }
+    .quick a { padding-inline: 9px; align-content: start; font-size: 14px; }
+    .quick b { flex-wrap: wrap; gap: 4px; }
+    .quick small { font-size: 12px; }
+    .walkthrough { grid-template-columns: minmax(0,1fr); }
+    .web-hero::after { background: linear-gradient(270deg,#06231af0 0%,#06231abf 58%,#06231a55 100%),linear-gradient(0deg,#06231abf,transparent 52%); }
+  }
+  @media (max-width: 380px) {
+    .specimen-actions > .button { inline-size: 100%; }
+    .decision-note { grid-template-columns: minmax(0,1fr); gap: 1px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+  @media print {
+    .top, .jump, .skip, .state-switch { display: none !important; }
+    body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    .shell { inline-size: 100%; }
+    .panel, .phone, .slide { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <symbol id="icon-mountains" viewBox="0 0 24 24"><path d="M3 19l6.5-10 3.3 4.9L16 9l5 10H3zM7.5 12l2 1.8 1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24"><path d="M3.5 6l5.5-2 6 2 5.5-2v14l-5.5 2-6-2-5.5 2V6zM9 4v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 1 1 13 0c0 5.3-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.35" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="icon-weather" viewBox="0 0 24 24"><path d="M7 18h10a3.6 3.6 0 0 0 .2-7.2A5 5 0 0 0 8 10a4 4 0 1 0-1 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-business" viewBox="0 0 24 24"><path d="M4 10l2-5h12l2 5v2a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0v-2zM5.5 14v6h13v-6M10 20v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-photo" viewBox="0 0 24 24"><path d="M4 8h4l1.5-2.5h5L16 8h4v11H4V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13.25" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  </defs>
+</svg>
+<header class="top">
+  <div class="shell">
+    <a class="word" href="../index.html"><img src="../references/faifa-mark-reference.png" width="38" height="38" alt=""><span>دليل جبال فيفاء</span></a>
+    <button id="theme" class="button secondary" type="button" aria-pressed="false">الوضع الداكن</button>
+  </div>
+</header>
+<main id="main" class="shell" tabindex="-1">
+  <header class="intro">
+    <div class="intro-feature">
+      <div><h1>تطبيقات الهوية الرقمية</h1><p>أمثلة مقترحة تُظهر كيف ينتقل طابع فيفاء من الواجهة إلى الخريطة والتطبيق وبوابة الأعمال. جرّب الوضع الداكن، وحالات الواجهة، وتبديل عرض الخريطة محليًا.</p></div>
+      <dl class="decision-overview" aria-label="قرارات التطبيق">
+        <div><dt>الصورة للتعريف بالمكان</dt><dd>المشهد الجبلي يقدّم فيفاء في واجهة الموقع وغلاف العرض.</dd></div>
+        <div><dt>اسم المكان يقود الرحلة</dt><dd>يظهر الاسم والتصنيف، ثم تتقدّم الاتجاهات عند الوصول إلى التفاصيل.</dd></div>
+        <div><dt>الحالة لها تسمية وفعل</dt><dd>توضح الواجهة ما يحدث وما يمكن فعله بعده.</dd></div>
+      </dl>
+    </div>
+    <nav class="jump" aria-label="التطبيقات"><a href="#website">الموقع</a><a href="#explore-example">الخريطة وتفاصيل المكان</a><a href="#app">التطبيق</a><a href="#community-example">مساهمات الصور</a><a href="#business">بوابة الأعمال</a><a href="#correspondence">البريد والعروض</a></nav>
+  </header>
+
+  <section class="section" id="website" aria-labelledby="website-title">
+    <header class="section-header"><h2 id="website-title">واجهة الموقع</h2><p>الصورة تُعرّف بالمكان عند الدخول. يتقدّم اسم الفئة والإجراء عند الانتقال إلى المحتوى.</p></header>
+    <div class="panel">
+      <nav class="specimen-bar" aria-label="معاينة تنقّل الموقع">
+        <a class="word" href="https://faifa.app/"><img src="../references/faifa-mark-reference.png" width="38" height="38" alt="">دليل جبال فيفاء</a>
+        <a href="https://faifa.app/explore/">الدليل والخريطة</a><a href="https://faifa.app/photos/">صور فيفاء</a><a href="https://faifa.app/business/">لأصحاب الأعمال</a>
+      </nav>
+      <div class="web-hero">
+        <img src="../references/faifa-hero-reference.png" width="1280" height="720" alt="قرى فيفاء وسفوحها الخضراء وسط الغيوم عند الغروب">
+        <div><h3>اكتشف فيفاء من مطلاتها</h3><p>تصفّح الأماكن والمشاريع المحلية، واطّلع على مواقعها قبل زيارتك.</p><a class="button hero-action" href="https://faifa.app/explore/?c=places">استعرض المطلات</a></div>
+      </div>
+      <nav class="quick" aria-label="مسارات الدليل">
+        <a href="https://faifa.app/explore/"><b><svg aria-hidden="true"><use href="#icon-map"/></svg>الخريطة</b><small>أماكن ومشاريع وخدمات</small></a>
+        <a href="https://faifa.app/weather/"><b><svg aria-hidden="true"><use href="#icon-weather"/></svg>طقس فيفاء</b><small>الحالة والتوقّعات</small></a>
+        <a href="https://faifa.app/photos/"><b><svg aria-hidden="true"><use href="#icon-photo"/></svg>صور فيفاء</b><small>بعدسات الأهالي والزوّار</small></a>
+      </nav>
+    </div>
+    <aside class="decision-note" aria-label="قرار واجهة الموقع"><b>الإجراء الأول للزائر</b><p>يظهر «استعرض المطلات» فوق مساحة داكنة ثابتة. تُسمّى الخريطة والطقس والصور بوضوح، ويُراجع تباين العنوان عند كل قص.</p></aside>
+    <div class="specimen-group" id="explore-example" role="region" aria-labelledby="explore-example-title">
+      <header class="specimen-heading">
+        <h3 id="explore-example-title">من الخريطة إلى تفاصيل المكان</h3>
+        <p>معاينة مقترحة لمسار منشور. اختر إطلالة الخطم من خريطة المطلات، ثم راجع موقعها وافتح الاتجاهات.</p>
+      </header>
+      <div class="walkthrough">
+        <article class="panel surface" aria-label="نموذج نتيجة الدليل">
+          <p class="specimen-label"><svg aria-hidden="true"><use href="#icon-map"/></svg>الخريطة · المطلات والمعالم</p>
+          <div class="map-switch" role="group" aria-label="طريقة عرض المطلات في المعاينة">
+            <button type="button" data-map-switch="map" aria-pressed="true" aria-controls="explore-views">الخريطة</button>
+            <button type="button" data-map-switch="list" aria-pressed="false" aria-controls="explore-views">القائمة</button>
+          </div>
+          <div class="map-frame" id="explore-views">
+            <figure class="map-drawing" data-map-preview="map">
+              <div class="map-scene" role="img" aria-label="رسم توضيحي لعلامة مطل على خريطة معاينة"><span class="map-pin"><span><svg aria-hidden="true"><use href="#icon-pin"/></svg></span><span>إطلالة الخطم</span></span></div>
+              <figcaption>رسم توضيحي لموضع علامة المكان في المعاينة.</figcaption>
+            </figure>
+            <div class="map-list" data-map-preview="list" hidden>
+              <div class="result-tile"><span class="tile-icon"><svg aria-hidden="true"><use href="#icon-mountains"/></svg></span><div><h4>إطلالة الخطم</h4><p>مطل في فيفاء</p></div></div>
+              <div class="result-tile"><span class="tile-icon"><svg aria-hidden="true"><use href="#icon-mountains"/></svg></span><div><h4>السماع</h4><p>مطل في فيفاء</p></div></div>
+            </div>
+          </div>
+          <div class="specimen-actions">
+            <a class="button primary" href="https://faifa.app/explore/?c=places&amp;view=map">افتح خريطة المطلات</a>
+            <a class="button secondary" href="https://faifa.app/dalil/places">تصفّح قائمة المطلات</a>
+          </div>
+        </article>
+        <article class="panel surface place-detail" aria-label="نموذج تفاصيل المكان">
+          <header class="route-title">
+            <p class="specimen-label"><svg aria-hidden="true"><use href="#icon-pin"/></svg>تفاصيل المكان · مطل</p>
+            <h4>إطلالة الخطم</h4>
+          </header>
+          <div class="result-tile"><span class="tile-icon"><svg aria-hidden="true"><use href="#icon-pin"/></svg></span><dl class="detail-location"><dt>الموقع المنشور</dt><dd>فيفاء، المملكة العربية السعودية</dd></dl></div>
+          <p class="route-status">تفتح الاتجاهات إلى موقع المطل المنشور في خرائط Google.</p>
+          <div class="specimen-actions">
+            <a class="button primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=17.257731,43.104702">افتح الاتجاهات إلى إطلالة الخطم</a>
+            <a class="button secondary" href="https://faifa.app/p/p31bc2769f719">عرض صفحة المطل في الدليل</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="app" aria-labelledby="app-title">
+    <header class="section-header"><h2 id="app-title">التطبيق وحالات الواجهة</h2><p>في هذه المعاينة المقترحة يتقدّم اسم الوجهة أو القسم وتظهر الأيقونة بجانب اسمها. <a href="journey.html">لقطات التطبيق المنشورة في المتجر</a>.</p></header>
+    <div class="grid app-gallery">
+      <div class="app-stage"><article class="phone" aria-labelledby="app-demo-title">
+        <header class="phone-title"><img src="../references/faifa-mark-reference.png" width="36" height="36" alt=""><div><h3 id="app-demo-title">استكشف فيفاء</h3><p>اختر ما تريد اكتشافه</p></div></header>
+        <img class="app-image" src="../references/faifa-hero-reference.png" width="1280" height="720" alt="">
+        <div class="app-feature">
+          <a class="app-row" href="https://faifa.app/explore/?c=places"><span class="tile-icon"><svg aria-hidden="true"><use href="#icon-mountains"/></svg></span><span><b>الأماكن والمطلات</b><small>تعرّف على المعالم والإطلالات</small></span><span class="arrow" aria-hidden="true">‹</span></a>
+          <a class="app-row" href="https://faifa.app/explore/"><span class="tile-icon"><svg aria-hidden="true"><use href="#icon-map"/></svg></span><span><b>الدليل والخريطة</b><small>اعثر على المكان أو المشروع</small></span><span class="arrow" aria-hidden="true">‹</span></a>
+          <a class="app-row" href="https://faifa.app/business/"><span class="tile-icon"><svg aria-hidden="true"><use href="#icon-business"/></svg></span><span><b>لأصحاب الأعمال</b><small>عرّف الناس بمشروعك</small></span><span class="arrow" aria-hidden="true">‹</span></a>
+        </div>
+        <nav class="bottom-nav" aria-label="معاينة شريط التطبيق">
+          <a href="https://faifa.app/explore/"><svg aria-hidden="true"><use href="#icon-map"/></svg>الدليل</a>
+          <a href="https://faifa.app/photos/"><svg aria-hidden="true"><use href="#icon-photo"/></svg>الصور</a>
+          <a href="https://faifa.app/weather/"><svg aria-hidden="true"><use href="#icon-weather"/></svg>الطقس</a>
+        </nav>
+      </article></div>
+      <article class="panel surface state-demo" aria-labelledby="states-title">
+        <h3 id="states-title">حالات قائمة الأماكن</h3>
+        <p class="help">جرّب الحالات الأربع كما تظهر قبل اختيار مكان أو بعد تعذّر تحميله.</p>
+        <div role="group" class="state-switch" aria-label="الحالة المعروضة">
+          <button type="button" data-state="default" aria-pressed="true" aria-controls="state-preview">النتائج</button>
+          <button type="button" data-state="loading" aria-pressed="false" aria-controls="state-preview">التحميل</button>
+          <button type="button" data-state="empty" aria-pressed="false" aria-controls="state-preview">دون نتائج</button>
+          <button type="button" data-state="error" aria-pressed="false" aria-controls="state-preview">تعذّر التحميل</button>
+        </div>
+        <p id="state-announcement" role="status" class="sr-only"></p>
+        <div id="state-preview">
+          <div class="app-state" data-preview="default"><b>الأماكن والمطلات</b><p>اختر مكانًا للاطّلاع على تفاصيله واتجاهاته.</p><a class="button primary" href="https://faifa.app/explore/?c=places">استعرض الأماكن</a></div>
+          <div class="app-state" data-preview="loading" hidden><b>جارٍ تحميل الأماكن…</b><div class="skeleton" aria-hidden="true"><span></span><span></span><span></span></div></div>
+          <div class="app-state" data-preview="empty" hidden><b>لم نجد أماكن بهذا البحث</b><p>جرّب اسمًا أقصر أو أزل أحد عوامل التصفية.</p></div>
+          <div class="app-state" data-preview="error" hidden><b class="error">تعذّر تحميل الأماكن</b><p>تحقّق من الاتصال، ثم أعد المحاولة.</p><button class="button secondary" type="button" id="retry">أعد المحاولة</button></div>
+        </div>
+        <aside class="decision-note" aria-label="قرار حالات التطبيق"><b>ثبات موضع البطاقة</b><p>تحافظ الحالات الأربع على موضع المحتوى. توضّح رسالة الخطأ ما حدث وتتيح إعادة المحاولة.</p></aside>
+      </article>
+    </div>
+    <div class="specimen-group" id="community-example" role="region" aria-labelledby="community-example-title">
+      <header class="specimen-heading">
+        <h3 id="community-example-title">فيفاء بعدسات أهلها</h3>
+        <p>هذا المثال مخصص لدعوة الزوّار إلى مشاركة الصور التي التقطوها خلال زيارتهم. يجمع المعرض المنشور مساهمات الأهالي والزوّار، وتوضح رسالة المراجعة متى يُتاح ظهور الصورة.</p>
+      </header>
+      <div class="walkthrough">
+        <article class="panel surface" aria-label="مسار تصفّح المعرض">
+          <p class="specimen-label"><svg aria-hidden="true"><use href="#icon-photo"/></svg>معرض المساهمات المنشور</p>
+          <p>تصفّح المناظر التي شاركها أهل فيفاء وزوّارها في التطبيق.</p>
+          <div class="specimen-actions"><a class="button secondary" href="https://faifa.app/photos/">تصفّح معرض المساهمات</a></div>
+        </article>
+        <article class="panel surface contribution-review" aria-label="مثال رسالة مراجعة مساهمة">
+          <p class="specimen-label">رسالة مقترحة بعد الإرسال</p>
+          <div class="contribution-state">
+            <div><span class="status warning"><span aria-hidden="true">◷</span> بانتظار المراجعة</span></div>
+            <h4>صورتك قيد المراجعة</h4>
+            <p>تظهر صورتك في معرض المساهمات عند قبولها.</p>
+          </div>
+        </article>
+      </div>
+      <p class="caption specimen-source">يشرح الموقع مراجعة صور المساهمين قبل نشرها. <a href="https://faifa.app/#inside">محتوى دليل فيفاء</a> · <a href="https://faifa.app/photos/">معرض الصور المنشور</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="business" aria-labelledby="business-title">
+    <header class="section-header"><h2 id="business-title">بوابة الأعمال ولوحة المراجعة</h2><p>مثال تفاعلي محلي على الحقل ورسائل الطلب، ومعاينة مقترحة لعرض حالات المراجعة.</p></header>
+    <div class="grid">
+      <form class="panel surface stack" id="project-form" novalidate aria-labelledby="project-form-title">
+        <h3 id="project-form-title">بيانات المشروع</h3>
+        <div class="field"><label for="project-name">اسم المشروع</label><input id="project-name" type="text" placeholder="مثال: مشروع محلي" maxlength="80" required aria-describedby="project-help"><p id="project-help" class="help">اكتب الاسم الذي يظهر للزوّار في الدليل.</p><p id="project-error" class="error" hidden>أدخل اسم المشروع للمتابعة.</p></div>
+        <div><button class="button primary" type="submit">جرّب التحقّق من الحقل</button></div>
+        <p id="project-result" class="success" role="status" hidden>الاسم جاهز في هذه المعاينة المحلية.</p>
+      </form>
+      <article class="panel surface stack" aria-labelledby="review-title">
+        <h3 id="review-title">حالات الطلبات</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">المثال</th><th scope="col">الحالة</th><th scope="col">تفسيرها</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">طلب تسجيل</th><td><span class="status warning"><span aria-hidden="true">◷</span> قيد المراجعة</span></td><td>استُلم الطلب وتنتظر بياناته المراجعة.</td></tr>
+              <tr><th scope="row">طلب تسجيل</th><td><span class="status success"><span aria-hidden="true">✓</span> اعتُمد الطلب</span></td><td>اكتملت المراجعة واعتمد الطلب.</td></tr>
+              <tr><th scope="row">طلب تعديل</th><td><span class="status error"><span aria-hidden="true">!</span> أُعيد للتعديل</span></td><td>تظهر لصاحب الطلب المعلومة التي تحتاج تعديلًا.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="help">ألوان الحالات مصحوبة بتسميات وأيقونات. تطبّق الصياغات وفق الحالات الفعلية عند ربط الهوية.</p>
+      </article>
+    </div>
+    <aside class="decision-note" aria-label="مسار تسجيل المشروع">
+      <b>التسجيل في الموقع</b>
+      <p>إنشاء الحساب، وإدخال بيانات المشروع، واختيار الباقة، ثم المراجعة والنشر بعد الاعتماد. <a href="https://faifa.app/business/#portal">ابدأ تسجيل مشروعك في بوابة الأعمال</a>.</p>
+    </aside>
+  </section>
+
+  <section class="section" id="correspondence" aria-labelledby="correspondence-title">
+    <header class="section-header"><h2 id="correspondence-title">البريد والعروض الرقمية</h2><p>رأس يُعرّف بالمرسل، ومتن مباشر، وإجراء يذكر وجهته. تبقى صورة الجبال للغلاف، ويأخذ المحتوى مساحة قراءة أهدأ.</p></header>
+    <div class="grid">
+      <article class="panel surface stack mail" aria-labelledby="mail-title">
+        <p class="word"><img src="../references/faifa-mark-reference.png" width="38" height="38" alt="">دليل جبال فيفاء</p>
+        <div class="stack">
+          <h3 id="mail-title">استلمنا طلب تسجيل مشروعك</h3>
+          <p>طلبك قيد المراجعة. تابع حالته من حسابك في بوابة أصحاب الأعمال.</p>
+          <p><a class="button primary" href="https://faifa.app/business/#portal">افتح بوابة أصحاب الأعمال</a></p>
+          <p class="help">فريق دليل جبال فيفاء · <bdi dir="ltr">info@faifa.app</bdi></p>
+        </div>
+      </article>
+      <div class="slide-frame">
+        <article class="slide slide-cover" aria-label="مثال غلاف العرض"><img src="../references/faifa-hero-reference.png" width="1280" height="720" alt=""><h3>عرض الشراكة مع دليل جبال فيفاء</h3><p>تعريف بالدليل وطريقة عرض معلومات الشريك.</p></article>
+        <article class="slide slide-inner" aria-label="مثال شريحة المحتوى"><h3>كيف تظهر صفحة المشروع؟</h3><ul><li>اسم المشروع وصوره.</li><li>أوقات العمل ووسائل التواصل.</li><li>موقع المشروع على الخريطة.</li></ul></article>
+      </div>
+    </div>
+    <aside class="decision-note" aria-label="قرار المراسلات والعرض"><b>إجراء واحد في الرسالة</b><p>يُكتب رابط البوابة باسم واضح ويظل المتن مقروءًا عند حجب الصور. مقاس العرض <bdi dir="ltr">16:9</bdi>، ومع الأرقام يَظهر مصدرها وتاريخها.</p></aside>
+  </section>
+</main>
+<footer><div class="shell"><a href="../index.html">العودة إلى دليل الهوية</a> · <a href="./tokens.css">مواصفات الألوان والخطوط</a></div></footer>
+<script>
+  const themeButton = document.getElementById('theme');
+  themeButton.addEventListener('click', () => {
+    const dark = document.documentElement.dataset.theme === 'light';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    themeButton.setAttribute('aria-pressed', String(dark));
+  });
+
+  const mapButtons = document.querySelectorAll('[data-map-switch]');
+  const mapPanels = document.querySelectorAll('[data-map-preview]');
+  mapButtons.forEach((button) => button.addEventListener('click', () => {
+    mapButtons.forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
+    mapPanels.forEach((panel) => { panel.hidden = panel.dataset.mapPreview !== button.dataset.mapSwitch; });
+  }));
+
+  const stateButtons = document.querySelectorAll('[data-state]');
+  const cards = document.querySelectorAll('[data-preview]');
+  const stateAnnouncement = document.getElementById('state-announcement');
+  function showState(state) {
+    stateButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.state === state)));
+    cards.forEach((card) => { card.hidden = card.dataset.preview !== state; });
+    stateAnnouncement.textContent = document.querySelector('[data-preview]:not([hidden]) > b').textContent;
+  }
+  stateButtons.forEach((button) => button.addEventListener('click', () => showState(button.dataset.state)));
+  document.getElementById('retry').addEventListener('click', () => {
+    showState('loading');
+    document.querySelector('[data-state="loading"]').focus();
+  });
+
+  const form = document.getElementById('project-form');
+  const projectName = document.getElementById('project-name');
+  const validationError = document.getElementById('project-error');
+  const validationSuccess = document.getElementById('project-result');
+  function clearFieldError() {
+    projectName.removeAttribute('aria-invalid');
+    projectName.setAttribute('aria-describedby', 'project-help');
+    validationError.hidden = true;
+  }
+  projectName.addEventListener('input', () => {
+    clearFieldError();
+    validationSuccess.hidden = true;
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (projectName.value.trim()) {
+      clearFieldError();
+      validationSuccess.hidden = false;
+      return;
+    }
+    validationSuccess.hidden = true;
+    validationError.hidden = false;
+    projectName.setAttribute('aria-invalid', 'true');
+    projectName.setAttribute('aria-describedby', 'project-help project-error');
+    projectName.focus();
+  });
+</script>
+</body>
+</html>

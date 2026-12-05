@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الألوان المائية | دليل جبال فيفاء</title>
+<link rel="stylesheet" href="../fonts/plex.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *,*::before,*::after { box-sizing: border-box; }
+  body { margin: 0; background: #f8f6f1; color: #14231d; font: 16px/1.7 var(--faifa-font-ar); }
+  h1,h2,h3,p,figure { margin: 0; }
+  h1,h2,h3 { line-height: 1.24; text-wrap: balance; }
+  h1 { font-size: clamp(40px,8vw,88px); }
+  h2 { font-size: clamp(25px,4vw,42px); }
+  h3 { font-size: clamp(21px,3vw,30px); }
+  a { color: #0f4a36; text-underline-offset: .2em; }
+  [dir=ltr],code,pre { font-family: var(--faifa-font-latn); }
+  :focus-visible { outline: 3px solid #0f4a36; outline-offset: 4px; }
+  button,input { font: inherit; }
+  button { cursor: pointer; }
+  .shell { inline-size: min(1120px,calc(100% - 48px)); margin-inline: auto; }
+  .skip { position: absolute; inset: 10px 10px auto auto; padding: 8px 12px; background: #fff; z-index: 4; transform: translateY(-200%); }
+  .skip:focus { transform: none; }
+  .bar { border-block-end: 1px solid #e6e1d6; background: #fff; }
+  .bar .shell { min-block-size: 66px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; padding-block: 8px; }
+  .bar a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  .brand { font-weight: 700; }
+  .hero { background: #0a2e22; color: #fffdf7; isolation: isolate; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse at 9% 102%,#ba8d51 0%,#779680 20%,#3a7056 31%,#214f3e 39%,#0f3b2c 50%,#0a2e22 72%); }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg,#06231a 0%,#06231af3 29%,#0a2e227a 62%,#0a2e2200 100%); }
+  .hero .shell { min-block-size: clamp(310px,34vw,430px); display: grid; align-content: center; justify-items: start; gap: 13px; padding-block: 38px; }
+  .hero p { max-inline-size: 42ch; font-size: clamp(17px,2vw,22px); color: #f6e7c8; }
+  .hero .edition { border: 1px solid #d9b26f; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
+  .section { padding-block: 34px 40px; border-block-end: 1px solid #e6e1d6; }
+  .section-heading { display: grid; gap: 9px; margin-block-end: 18px; }
+  .section-heading p { max-inline-size: 65ch; color: #5a6761; }
+  .toolbox { display: flex; align-items: end; flex-wrap: wrap; gap: 6px 22px; margin-block: 18px 13px; }
+  fieldset { min-inline-size: 0; border: 0; margin: 0; padding: 0; }
+  legend { font-size: 14px; font-weight: 600; padding: 0; margin-block-end: 5px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 6px; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; }
+  .choice label,.button { min-block-size: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 5px 12px; border: 1px solid #7c9081; border-radius: 9px; color: #0a2e22; background: #fff; font-weight: 600; text-decoration: none; }
+  .choice label { cursor: pointer; }
+  .choice input:checked + label,.button.primary { background: #0f4a36; color: #fff; border-color: #0f4a36; }
+  .choice input:focus-visible + label { outline: 3px solid #0f4a36; outline-offset: 3px; }
+  .button:hover { text-decoration: underline; }
+  .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .copy-feedback { min-block-size: 23px; color: #0f4a36; font-size: 14px; margin-block: 0 10px; }
+  .materials { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .material { overflow: hidden; border: 1px solid #d7dfd6; background: #fff; border-radius: 18px; }
+  .sample { min-block-size: clamp(175px,23vw,252px); display: grid; align-content: end; gap: 6px; padding: clamp(16px,3vw,25px); color: var(--wash-ink); background: var(--wash-solid); background: var(--wash-gradient); }
+  .sample p { max-inline-size: 34ch; font-weight: 500; }
+  .details { padding: 13px 16px 17px; display: grid; gap: 8px; }
+  .swatches { display: flex; gap: 7px; flex-wrap: wrap; }
+  .swatch { display: inline-flex; align-items: center; gap: 5px; min-block-size: 25px; font-size: 12px; background: #f8f6f1; border-radius: 5px; padding: 1px 5px; color: #14231d; }
+  .swatch::before { content: ''; border-radius: 50%; background: var(--swatch); border: 1px solid #859084; inline-size: 12px; block-size: 12px; }
+  .ratio { font-size: 14px; color: #0f4a36; font-weight: 600; }
+  .code { display: grid; gap: 10px; margin-block-start: 16px; border: 1px solid #d7dfd6; border-radius: 13px; padding: 12px 15px; background: #fff; }
+  summary { cursor: pointer; font-weight: 700; min-block-size: 44px; align-content: center; }
+  pre { background: #f2efe7; padding: 12px; margin: 0; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+  .rules { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-block: 15px; }
+  .rule { border: 1px solid #d7dfd6; background: #fff; padding: 16px; border-radius: 14px; }
+  .rule h3 { font-size: 19px; margin-block-end: 7px; }
+  .rule p + p { margin-block-start: 7px; }
+  .source { font-size: 14px; color: #5a6761; }
+  footer { padding-block: 18px 29px; color: #5a6761; font-size: 14px; }
+  @media (max-width: 640px) {
+    .shell { inline-size: calc(100% - 28px); }
+    .materials,.rules { grid-template-columns: minmax(0,1fr); }
+    .hero::after { background: linear-gradient(270deg,#06231a 0%,#06231ad9 53%,#06231a3b 100%); }
+    .hero .shell { min-block-size: 310px; }
+  }
+  @media (prefers-reduced-transparency: reduce) { .sample { background: var(--wash-solid); } }
+  @media print { .bar,.toolbox,.actions,.skip,.copy-feedback { display: none !important; } .material { break-inside: avoid; } body { print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="bar"><div class="shell"><a class="brand" href="../index.html">دليل جبال فيفاء</a><a href="../index.html#palette">نظام الألوان الأساسي</a></div></header>
+<main id="main">
+  <header class="hero"><div class="shell">
+    <span class="edition">أسطح مساندة مقترحة</span>
+    <h1>الألوان المائية</h1>
+    <p>أسطح لونية هادئة تستلهم ضباب القمم وخضرة المدرّجات وضوء الغروب في فيفاء.</p>
+  </div></header>
+  <div class="shell">
+    <section class="section" aria-labelledby="compare-title">
+      <header class="section-heading"><h2 id="compare-title">عاين الخامة مع النص</h2><p>قارن الفاتح والداكن واختر شدة التدرج. تُصدّر المعاينة القيم المحددة فقط، وتبقى ألوان الشعار وأدوار الواجهة في نظام الألوان الأساسي.</p></header>
+      <div class="toolbox">
+        <fieldset><legend>المظهر</legend><div class="choices"><div class="choice"><input type="radio" id="wash-light" name="appearance" value="light" checked><label for="wash-light">فاتح</label></div><div class="choice"><input type="radio" id="wash-dark" name="appearance" value="dark"><label for="wash-dark">داكن</label></div></div></fieldset>
+        <fieldset><legend>شدة التدرج</legend><div class="choices"><div class="choice"><input type="radio" id="wash-soft" name="density" value="soft"><label for="wash-soft">خفيف</label></div><div class="choice"><input type="radio" id="wash-balanced" name="density" value="balanced" checked><label for="wash-balanced">متوازن</label></div></div></fieldset>
+        <div class="actions"><button class="button primary" type="button" id="copy-all">نسخ CSS للمجموعة</button><button class="button" type="button" id="download-css">تنزيل CSS</button></div>
+      </div>
+      <p id="copy-feedback" class="copy-feedback" role="status"></p>
+      <div class="materials" id="materials"></div>
+      <details class="code"><summary>عرض الكود المحدد</summary><pre dir="ltr"><code id="recipe-code"></code></pre></details>
+      <noscript><p>تحتاج معاينة التدرجات وحساب التباين إلى JavaScript. تبقى قواعد الاستخدام والألوان الأساسية متاحة.</p></noscript>
+    </section>
+    <section class="section" aria-labelledby="usage-title">
+      <header class="section-heading"><h2 id="usage-title">اختيار السطح بحسب المحتوى</h2><p>اختر خامة واحدة في القسم عند الحاجة إلى إبراز محتوى تحريري. اعتمد السطح الثابت لعناصر البحث والبيانات.</p></header>
+      <div class="rules">
+        <article class="rule"><h3>تطبيق مناسب</h3><p>ضباب القمم خلف مقدمة معرض صور. خضرة المدرّجات لبداية فصل عن التراث. ذهب الغروب في غلاف شراكة أو بطاقة دعوة.</p><p>استخدم نص الخامة المعتم، وأبقِ الأزرار على ألوان الإجراء في الدليل.</p></article>
+        <article class="rule"><h3>عند تقديم معلومة أو إجراء</h3><p>ضع مواقيت الصلاة أو القراءات الجوية وحالات الطلب ونتائج البحث على سطح ثابت. سمِّ الحالة نصيًا واحتفظ بلونها الدلالي.</p><p>إذا أضفت صورة أو شفافية فوق الخامة، أعد قياس التباين في أضعف منطقة خلف النص.</p></article>
+      </div>
+      <p class="source">نحسب أدنى تباين رُصد عبر عيّنات على التدرّج في <bdi dir="ltr">sRGB</bdi> بين النص الثابت والخلفية. لكل خامة لون بديل ثابت، وتظهر به المعاينة عند طلب تقليل الشفافية. حد النص العادي <bdi dir="ltr">4.5:1</bdi>. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">معيار تباين النص</a> · <a href="tokens.css">ألوان الواجهة الأساسية</a></p>
+    </section>
+  </div>
+</main>
+<footer><div class="shell"><a href="../index.html">العودة إلى دليل الهوية</a></div></footer>
+<script>
+  const recipes = [
+    {key:'mist',name:'ضباب القمم',use:'خلفية لمقدمة معرض الصور أو فقرة تحريرية قصيرة.',light:['#FCF9F0','#E6EFE9','#CBDCD3'],dark:['#14251F','#23382E','#3F5850']},
+    {key:'terraces',name:'خضرة المدرّجات',use:'بداية فصل عن المدرّجات والزراعة ومشهد المكان.',light:['#F4F4E5','#D9EAD7','#AAC9B4'],dark:['#0E2B21','#164435','#27624D']},
+    {key:'dusk',name:'ذهب الغروب',use:'غلاف عرض شراكة أو بطاقة تعريفية بمحتوى خاص.',light:['#FFF4DD','#F0DFB1','#DFC089'],dark:['#252116','#4E3522','#745333']},
+    {key:'forest',name:'ظل الجبل',use:'سطح للمواد التحريرية في التذييل أو بين فصلين.',light:['#F4F1E8','#DBE5DF','#BCCEC1'],dark:['#0A2018','#17352A','#2C5143']}
+  ];
+  const roleColors = {light:{ink:'#14231D',canvas:'#F8F6F1'},dark:{ink:'#FFF8EA',canvas:'#0C1713'}};
+  const stops = [0,54,100];
+  const library = document.getElementById('materials');
+  const feedback = document.getElementById('copy-feedback');
+  const recipeCode = document.getElementById('recipe-code');
+  const appearance = [...document.querySelectorAll('input[name="appearance"]')];
+  const density = [...document.querySelectorAll('input[name="density"]')];
+  let selected = [];
+
+  const fromHex = (hex) => hex.slice(1).match(/../g).map((component) => parseInt(component,16));
+  const toHex = (rgb) => '#' + rgb.map((component) => Math.round(component).toString(16).padStart(2,'0')).join('').toUpperCase();
+  const mix = (base,tone,share) => base.map((value,index) => value + (tone[index] - value) * share);
+
+  function luminance(rgb) {
+    const channels = rgb.map((component) => component / 255).map((value) => value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4);
+    return channels[0] * .2126 + channels[1] * .7152 + channels[2] * .0722;
+  }
+  function contrast(ink,colors) {
+    const text = luminance(fromHex(ink));
+    const rgb = colors.map(fromHex);
+    let minimum = Infinity;
+    for (let index = 0; index < rgb.length - 1; index++) {
+      for (let step = 0; step <= 120; step++) {
+        const background = luminance(mix(rgb[index],rgb[index + 1],step / 120));
+        minimum = Math.min(minimum,(Math.max(text,background) + .05) / (Math.min(text,background) + .05));
+      }
+    }
+    return (Math.floor(minimum * 100) / 100).toFixed(2);
+  }
+  function recipeCSS(item) {
+    return `.faifa-watercolor-${item.key} {
+  color: ${item.ink};
+  background: ${item.solid};
+  background: ${item.gradient};
+}
+@media (prefers-reduced-transparency: reduce) {
+  .faifa-watercolor-${item.key} { background: ${item.solid}; }
+}`;
+  }
+  function refresh() {
+    const theme = appearance.find((input) => input.checked).value;
+    const material = density.find((input) => input.checked).value;
+    const {ink,canvas} = roleColors[theme];
+    selected = recipes.map((recipe) => {
+      const colors = recipe[theme].map((color) => material === 'soft' ? toHex(mix(fromHex(canvas),fromHex(color),.56)) : color);
+      const gradient = 'linear-gradient(135deg in srgb,' + colors.map((color,index) => color + ' ' + stops[index] + '%').join(', ') + ')';
+      return {...recipe,ink,colors,gradient,solid:colors[1],ratio:contrast(ink,colors)};
+    });
+    library.innerHTML = selected.map((item) => `
+      <article class="material">
+        <div class="sample" style="--wash-ink:${item.ink};--wash-solid:${item.solid};--wash-gradient:${item.gradient}">
+          <h3>${item.name}</h3><p>${item.use}</p>
+        </div>
+        <div class="details">
+          <div class="swatches" aria-label="درجات التدرج بالترتيب">${item.colors.map((hex) => `<bdi class="swatch" dir="ltr" style="--swatch:${hex}">${hex}</bdi>`).join('')}</div>
+          <p class="ratio">النص <bdi dir="ltr">${item.ink}</bdi> · أدنى تباين <bdi dir="ltr">${item.ratio}:1</bdi></p>
+          <div class="actions"><button type="button" class="button" data-copy="${item.key}" aria-label="نسخ CSS لخامة ${item.name}">نسخ CSS</button></div>
+        </div>
+      </article>`).join('');
+    recipeCode.textContent = selected.map(recipeCSS).join('\n\n');
+    feedback.textContent = '';
+  }
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      feedback.textContent = 'نُسخ كود CSS.';
+      return;
+    } catch {}
+    const focused = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.setAttribute('readonly','');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.append(field);
+    field.select();
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch {}
+    field.remove();
+    focused.focus();
+    feedback.textContent = copied ? 'نُسخ كود CSS.' : 'افتح عرض الكود المحدد لنسخه يدويًا.';
+  }
+  [...appearance,...density].forEach((input) => input.addEventListener('change',refresh));
+  library.addEventListener('click',(event) => {
+    const button = event.target.closest('[data-copy]');
+    if (button) copy(recipeCSS(selected.find((item) => item.key === button.dataset.copy)));
+  });
+  document.getElementById('copy-all').addEventListener('click',() => copy(recipeCode.textContent));
+  document.getElementById('download-css').addEventListener('click',() => {
+    const url = URL.createObjectURL(new Blob([recipeCode.textContent],{type:'text/css;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'faifa-watercolors-' + appearance.find((input) => input.checked).value + '-' + density.find((input) => input.checked).value + '.css';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url),250);
+  });
+  refresh();
+</script>
+</body>
+</html>

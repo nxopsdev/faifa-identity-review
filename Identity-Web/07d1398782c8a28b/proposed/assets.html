@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكتبة هوية جبال فيفاء</title><link rel="stylesheet" href="../fonts/plex.css">
+<style>
+:root{--pine:#0a2e22;--green:#0f4a36;--gold:#d9b26f;--ivory:#f8f6f1;--ink:#14231d;--muted:#5a6761;--line:#e2e5dd;--sans:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.7 var(--sans)}[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.28}button,select{font:inherit}button{cursor:pointer}a{color:var(--green);text-underline-offset:.18em}img{display:block;max-width:100%}bdi,code{font-family:'IBM Plex Sans',var(--sans)}:focus-visible{outline:3px solid #85520e;outline-offset:3px}.wrap{width:min(calc(100% - 48px),1170px);margin-inline:auto}
+.bar{background:var(--pine);color:var(--ivory);padding-block:14px}.bar .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.bar a{color:#f6e7c8}.bar nav{display:flex;flex-wrap:wrap;gap:16px}.bar nav a{text-decoration:none;font-size:14px}.brand{display:flex;gap:10px;align-items:center;text-decoration:none;font-weight:700}.brand img{width:35px;height:35px;border-radius:9px}
+.cover{padding:clamp(32px,7vw,80px) 0;color:#fff;background:#0c3a2b url('visual/terraces-pattern.svg') left 54%/cover}.cover h1{font-size:clamp(37px,7vw,76px);margin-bottom:12px}.cover p{max-width:53ch;color:#f2efe7}.cover p:first-child{font-size:14px;color:#f6e7c8;margin-bottom:7px}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}.quick a{color:#fff;background:#0a2e22;border:1px solid #82978b;text-decoration:none;padding:6px 13px;border-radius:8px;font-weight:600}
+section{padding-block:39px;border-bottom:1px solid var(--line);scroll-margin-top:12px}section h2{font-size:clamp(27px,4.5vw,44px);margin-bottom:7px;color:var(--pine)}.lead{color:var(--muted);max-width:78ch}.filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px 16px;margin-block:18px 9px}.filters label{display:grid;gap:4px;color:var(--green);font-weight:600;font-size:14px}.filters select,.filter-button{background:#fff;border:1px solid #82978b;border-radius:8px;padding:6px 12px;min-height:44px;color:var(--ink)}.filters select{min-width:146px}.filter-button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}.notice{min-height:1.6em;color:var(--muted);font-size:14px;margin:6px 0}
+.grid,.swatches,.icons,.type-grid{display:grid;gap:14px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}.asset{min-width:0;background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}.asset-button{background:none;border:0;padding:0;width:100%;color:inherit;text-align:inherit}.asset-button:hover strong{text-decoration:underline}.art{display:grid;place-items:center;min-height:125px;padding:16px;height:135px;background:#f2efe7}.art[data-tone=dark]{background:var(--pine)}.art img{width:auto;height:auto;max-height:96px;max-width:min(100%,255px)}.meta{display:grid;gap:2px;padding:13px}.meta strong{font-size:17px;color:var(--pine)}.meta span{color:var(--muted);font-size:13px}.downloads{display:flex;flex-wrap:wrap;gap:8px;padding:0 13px 13px}.downloads a{padding:3px 9px;border:1px solid #b7c6ba;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none}.downloads a:hover{border-color:var(--green);background:#e6efe9}.original .art img{height:94px;aspect-ratio:1;border-radius:17px}.original .art{background:#e6efe9}
+.swatches{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:13px}.swatch{background:#fff;border:1px solid var(--line);border-radius:9px;text-align:start;padding:0;overflow:hidden;color:var(--ink)}.swatch .patch,.swatch span,.swatch code{display:block}.swatch .patch{background:var(--patch);height:56px;border-bottom:1px solid var(--line)}.swatch span:last-child{padding:7px 9px;line-height:1.3}.swatch code{margin-top:3px;color:var(--muted);font-size:13px}.swatch:hover{border-color:var(--green)}h3{margin-block:20px 7px;color:var(--pine);font-size:20px}.type-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:15px}.font-card,.background{padding:15px;background:#fff;border:1px solid var(--line);border-radius:12px}.font-card h3{margin:0 0 8px}.font-sample{font-size:clamp(20px,3vw,33px);font-weight:700;color:var(--pine);line-height:1.4}.font-card .downloads{padding:10px 0 0}.font-card a[lang=en],.font-sample[lang=en]{font-family:'IBM Plex Sans',sans-serif}.icons{grid-template-columns:repeat(5,minmax(0,1fr));margin-block:12px 21px}.icon-item{display:grid;place-items:center;text-align:center;padding:12px 5px;background:white;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:13px}.icon-item img{width:25px;margin-bottom:5px}.icon-item:hover{border-color:var(--green)}.backgrounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.background img{border-radius:8px;width:100%;aspect-ratio:16/7;object-fit:cover;margin-bottom:7px}.foot{padding:20px 0;color:var(--muted);font-size:14px}
+dialog{width:min(650px,calc(100% - 28px));border:0;border-radius:16px;padding:0;background:#fff;max-height:90vh;color:var(--ink);box-shadow:0 28px 90px #07261d59}dialog::backdrop{background:#061c15bc}.dialog-top,.dialog-info{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:15px 19px}.dialog-top button{color:var(--ink);border:1px solid #82978b;border-radius:7px;background:#fff;padding:5px 11px;min-height:40px}.dialog-top h2{font-size:22px;color:var(--pine)}.dialog-image{min-height:min(36vh,260px);height:auto}.dialog-image img{max-height:220px;max-width:86%;width:auto}.dialog-info p{color:var(--muted);font-size:14px}.dialog-info .downloads{padding:0}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.swatches,.icons{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:450px){.wrap{width:calc(100% - 24px)}.grid,.type-grid{grid-template-columns:minmax(0,1fr)}.bar nav{gap:12px}.backgrounds{grid-template-columns:1fr}.art{height:117px}.filters label{flex:1 1 122px}.filters select{min-width:0;width:100%}}
+
+.section-nav {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #f8f6f1;
+  border-block-end: 1px solid var(--line);
+}
+.section-nav .wrap {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: thin;
+}
+.section-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 3px;
+  padding-inline: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.section-nav a:is(:hover,:focus-visible) { text-decoration: underline; }
+section, #comparison { scroll-margin-block-start: 65px; }
+.cover { background-position: left center; }
+.cover .quick a { display: inline-flex; align-items: center; min-height: 44px; }
+.cover .quick .primary { background: #f6e7c8; border-color: #f6e7c8; color: var(--pine); }
+.cover .quick a:focus-visible { outline-color: #f6e7c8; }
+.library-links, .social-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 12px;
+  margin-block-start: 15px;
+}
+.library-card, .social-card {
+  min-width: 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.library-card a { font-weight: 700; }
+.library-card p, .social-card .context { color: var(--muted); font-size: 14px; }
+.use-cases {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  margin-block: 15px;
+}
+.use-card { min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: 13px; }
+.use-card header { padding: 15px 16px 1px; }
+.use-card h3 { margin: 0 0 5px; }
+.use-card header p { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.use-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr));
+  align-items: start;
+  gap: 8px;
+  margin: 11px;
+}
+.use-option { min-width: 0; margin: 0; background: #f8f6f1; border: 1px solid #e6e1d6; border-radius: 9px; }
+.use-board {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 91px;
+  padding: 8px;
+  color: var(--pine);
+  background: #f2efe7;
+  border-radius: 8px 8px 0 0;
+}
+.use-board[data-tone=dark] { background: var(--pine); color: var(--ivory); }
+.use-board[data-tone=transparent] { background: repeating-conic-gradient(#ecefe9 0% 25%,#cbd4cb 0% 50%) 50% / 20px 20px; }
+.use-board img { width: min(100%,200px); max-height: 74px; height: auto; object-fit: contain; }
+.use-card[data-scene=avatar] .use-board img { width: 70px; height: 70px; }
+.use-card[data-scene=web] .use-board { justify-content: space-between; column-gap: 4px; }
+.use-card[data-scene=web] .use-board img { min-width: 0; width: min(calc(100% - 36px),174px); }
+.use-nav-sample { font-size: 13px; font-weight: 600; }
+.use-card[data-scene=print] .use-board { display: grid; justify-items: center; align-content: center; gap: 3px; }
+.use-card[data-scene=print] .use-board img { width: min(100%,160px); }
+.use-card[data-scene=print] .use-board::after {
+  content: "";
+  width: 54%;
+  height: 8px;
+  border-block: 1px solid currentColor;
+  opacity: .24;
+}
+.use-option figcaption { padding: 6px 9px 9px; }
+.use-option strong { display: block; font-size: 14px; }
+.use-option .downloads { padding: 4px 0 0; gap: 5px; }
+.use-option .downloads a { min-height: 38px; background: #fff; }
+.use-rights { margin-block: 8px 0; color: var(--muted); font-size: 14px; }
+.social-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.social-card { padding: 0; overflow: hidden; }
+.social-card .preview {
+  background: #edf2e9;
+  height: 148px;
+  padding: 9px;
+  display: grid;
+  place-items: center;
+}
+.social-card .preview img { width: 100%; height: 130px; object-fit: contain; }
+.social-card .body { display: grid; gap: 3px; padding: 12px; }
+.social-card .body > bdi { justify-self: start; }
+.social-card h3 { margin: 0; font-size: 16px; }
+.social-card .downloads { padding: 4px 0 0; }
+.reference-note, .comparison-panel {
+  margin-block: 20px;
+  border: 1px solid #dbe0d5;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.reference-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  padding: 13px 17px;
+  background: #edf2e9;
+  color: #2f493b;
+  font-size: 14px;
+}
+.reference-note strong { display: block; color: var(--pine); font-size: 16px; }
+.reference-note .downloads { padding: 0; }
+.comparison-panel { background: #fff; }
+.lab-header { padding: 20px; border-block-end: 1px solid var(--line); }
+.lab-header h3, .lab-block h4 { color: var(--pine); margin: 0 0 4px; line-height: 1.3; }
+.lab-header h3 { font-size: 24px; }
+.lab-header p, .lab-block p { color: var(--muted); font-size: 14px; }
+.lab-header .filters { margin-block-end: 0; }
+.lab-content { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr); }
+.lab-block { min-width: 0; padding: 18px; }
+.lab-block + .lab-block { border-inline-start: 1px solid var(--line); }
+.lab-block h4 { font-size: 18px; }
+.scale-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,var(--sample-track,240px)),1fr));
+  gap: 8px;
+  margin-block-start: 12px;
+}
+.scale-sample { min-width: 0; margin: 0; }
+.scale-sample figcaption { display: flex; flex-wrap: wrap; gap: 1px 7px; padding-block: 5px; font-size: 13px; color: var(--muted); }
+.scale-sample figcaption bdi, .asset-size bdi, #lab-spec bdi, .downloads bdi { white-space: nowrap; }
+.scale-sample.is-min figcaption { color: var(--green); font-weight: 700; }
+.scale-results[data-axis=width] { grid-template-columns: minmax(0,1fr); }
+.scale-results[data-axis=height] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.scale-art, .safe-art {
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: #6a4a18;
+  border: 1px solid #d7d4c8;
+  border-radius: 7px;
+  background: #f2efe7;
+}
+.scale-art[data-tone=dark], .safe-art[data-tone=dark] {
+  color: #f6e7c8;
+  background: var(--pine);
+  border-color: #173c2f;
+}
+.scale-art { min-height: 86px; }
+.scale-art img { max-width: none; }
+.scale-results[data-axis=width] .scale-art { justify-items: start; min-height: 69px; }
+.safe-art { margin-block-start: 12px; min-height: 155px; padding: 12px; }
+.diagram { position: relative; width: min(100%, 480px); border: 1px dashed currentColor; }
+.diagram[data-stack=true] { width: min(100%, 255px); }
+.diagram img, .diagram svg { position: absolute; display: block; }
+.diagram svg { inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.diagram svg :is(rect,circle) { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.diagram svg .file-bound { stroke-dasharray: 2 3; }
+.lab-legend { display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 13px; color: var(--muted); padding-block: 7px; }
+.lab-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  margin-inline-end: 5px;
+  border-block-start: 2px solid #85520e;
+  vertical-align: middle;
+}
+.lab-legend .dashed::before { border-block-start-style: dashed; }
+.lab-legend .dotted::before { border-block-start-style: dotted; }
+.lab-downloads { border-block-start: 1px solid var(--line); padding: 13px 18px; }
+.lab-downloads .downloads { padding: 6px 0 0; }
+.lab-downloads .notice { margin: 5px 0 0; }
+.export-controls { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-block: 10px; }
+.export-controls label { display: grid; align-content: start; gap: 5px; color: var(--green); font-size: 14px; font-weight: 650; }
+.export-controls select { width:100%; min-height: 44px; padding: 5px 7px; border: 1px solid #82978b; border-radius: 8px; background: #fff; color: var(--ink); }
+.exact-preview { min-height: 138px; display: grid; place-items: center; padding: 12px; border-radius: 9px; background: #e4e8e3; border: 1px solid var(--line); margin-block: 8px; }
+.exact-preview img { display: block; width: auto; height: auto; max-width: 100%; max-height: 245px; box-shadow: 0 0 0 1px #55675d30; }
+.exact-preview img[hidden] { display: none; }
+.exact-preview[data-surface=transparent] img { background: repeating-conic-gradient(#ecefe9 0% 25%,#cbd4cb 0% 50%) 50% / 22px 22px; }
+.export-action { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; margin-block: 11px 5px; }
+.export-action a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 15px; border-radius: 8px; background: var(--green); color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; }
+.export-action a[aria-disabled=true] { opacity: .65; cursor: wait; }
+.export-status { margin: 0; color: var(--muted); font-size: 13px; }
+.export-hint { margin: 0 0 6px; color: var(--muted); font-size: 13px; }
+#viewer .exact-preview { margin: 0; border-radius: 0; border-inline: 0; }
+@media(max-width:460px) {
+  .export-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #viewer .exact-preview img { max-height: 195px; }
+}
+.asset { display: flex; flex-direction: column; scroll-margin-block-start: 64px; }
+.asset:target, .asset[data-linked] { border-color: #85520e; box-shadow: 0 0 0 2px #85520e; }
+.asset .downloads { margin-block-start: auto; padding-block-end: 4px; }
+.asset-permalink {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 38px;
+  align-self: start;
+  margin-inline: 13px;
+  font-size: 13px;
+  color: var(--green);
+}
+.asset-button:focus-visible { outline-offset: -4px; }
+.asset .meta { gap: 2px; padding: 12px 14px 10px; }
+.asset .asset-title { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.asset .open-text { flex: none; color: var(--green); font-size: 13px; text-decoration: underline; }
+.asset .asset-approval { color: #6b4b1a; }
+.asset.original .asset-approval { color: var(--green); }
+.downloads a { min-height: 38px; display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.downloads a bdi { font-size: .96em; }
+.dialog-top .subheading { color: var(--muted); font-size: 14px; }
+.dialog-info { display: grid; grid-template-columns: minmax(0,1fr); gap: 9px; }
+.viewer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.viewer-actions .filter-button { font-size: 14px; }
+.dialog-image[data-alpha=true] {
+  --checker-light: #eef1e9;
+  --checker-dark: #cfd9cc;
+  background-color: var(--checker-light);
+  background-image: conic-gradient(var(--checker-dark) 25%,transparent 0 50%,var(--checker-dark) 0 75%,transparent 0);
+  background-size: 22px 22px;
+}
+.dialog-image[data-alpha=true][data-tone=dark] {
+  --checker-light: #102b22;
+  --checker-dark: #24483a;
+}
+.dialog-info .download-title { margin: 2px 0 0; color: var(--pine); font-size: 17px; }
+#file-list-title { margin-block: 24px 4px; }
+@media(min-width: 1000px) {
+  .scale-results[data-axis=width] .scale-sample { display: grid; grid-template-columns: minmax(0,1fr) minmax(110px,.55fr); align-items: center; gap: 10px; }
+}
+@media(max-width: 780px) {
+  .lab-content { grid-template-columns: minmax(0,1fr); }
+  .lab-block + .lab-block { border-inline-start: 0; border-block-start: 1px solid var(--line); }
+  .section-nav .wrap { gap: 8px; }
+  .library-links, .social-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .use-cases { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width: 480px) {
+  .lab-header, .lab-block, .lab-downloads { padding: 13px; }
+  .scale-art { padding-inline: 6px; }
+  .reference-note { padding: 12px; }
+  .bar nav, .section-nav .wrap { gap: 8px; }
+  .bar nav a { display: inline-flex; align-items: center; min-height: 36px; }
+  .library-links, .social-grid { grid-template-columns: minmax(0,1fr); }
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a href="../index.html" class="brand"><img src="../references/faifa-mark-reference.png" alt="">دليل جبال فيفاء</a><nav aria-label="مكتبة الأصول"><a href="../index.html">الدليل</a><a href="templates.html">القوالب</a><a href="../asset-register.csv" download>سجل الملفات</a></nav></div></header>
+<div class="cover"><div class="wrap"><p>الهوية البصرية · نسخة مراجعة</p><h1>مكتبة هوية جبال فيفاء</h1>
+  <p>ألوان وخامات مرجعية، ورموز وتركيبات</p>
+  <div class="quick">
+    <a class="primary" href="../downloads/faifa-core-marks.zip" download>تنزيل حزمة الشعار الأساسية ZIP</a>
+    <a href="../downloads/faifa-logos.zip" download>مجموعة الشعارات الكاملة ZIP</a>
+    <a href="../downloads/faifa-platform-assets.zip" download>تنزيل أصول المنصات ZIP</a>
+    <a href="#usage">اختر الشعار حسب الاستخدام</a>
+  </div>
+</div></div>
+<nav class="section-nav" aria-label="أقسام الأصول"><div class="wrap"><a href="#usage">اختيار الشعار</a><a href="#logos">الشعارات</a><a href="#comparison">الأحجام والأمان</a><a href="#social">أصول النشر</a><a href="#colors">الألوان</a><a href="#fonts">الخطوط</a><a href="#support">العناصر المساندة</a></div></nav>
+<main class="wrap">
+<section id="usage" aria-labelledby="usage-title">
+  <h2 id="usage-title">اختر الشعار حسب الاستخدام</h2>
+  <p class="lead">للعمل اليومي، ابدأ بالأفقي العربي للموقع والعرض، والأيقونة المربعة مرجعًا للتطبيق، والشارة الدائرية للحسابات. اضبط الصيغة والمقاس والخلفية في نافذة المعاينة.</p>
+  <div class="use-cases"><article class="use-card" data-scene="web">
+  <header><h3>رأس الموقع العربي</h3><p>استخدم التركيبة الأفقية بعرض 160 بكسل على الأقل واختر ألوانها بحسب سطح الرأس.</p></header>
+  <div class="use-examples"><figure class="use-option">
+  <div class="use-board" data-tone="light"><img src="logos/svg/faifa-lockup-ar-horizontal-light-surface-proposal.svg" alt="التركيبة العربية الأفقية بالأخضر والذهبي على خلفية عاجية" loading="lazy"><span class="use-nav-sample" aria-hidden="true">الدليل</span></div>
+  <figcaption><strong>فاتح · أخضر وذهبي</strong><div class="downloads"><button type="button" class="filter-button" data-open-logo="faifa-lockup-ar-horizontal-light-surface" data-export-surface="light">معاينة وتنزيل</button></div></figcaption>
+</figure><figure class="use-option">
+  <div class="use-board" data-tone="dark"><img src="logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg" alt="التركيبة العربية الأفقية بالذهبي والعاجي على أخضر عميق" loading="lazy"><span class="use-nav-sample" aria-hidden="true">الدليل</span></div>
+  <figcaption><strong>داكن · ذهبي وعاجي</strong><div class="downloads"><button type="button" class="filter-button" data-open-logo="faifa-lockup-ar-horizontal-signature" data-export-surface="dark">معاينة وتنزيل</button></div></figcaption>
+</figure></div>
+</article><article class="use-card" data-scene="avatar">
+  <header><h3>صورة الحساب</h3><p>اختر الشارة الدائرية مع الزوايا الشفافة. افحص قراءة الرمز عند عرض 48 بكسل.</p></header>
+  <div class="use-examples"><figure class="use-option">
+  <div class="use-board" data-tone="transparent"><img src="logos/svg/faifa-symbol-circle-signature-proposal.svg" alt="الرمز الذهبي والعاجي داخل شارة خضراء دائرية" loading="lazy"></div>
+  <figcaption><strong>شارة دائرية · حواف شفافة</strong><div class="downloads"><button type="button" class="filter-button" data-open-logo="faifa-symbol-circle-signature" data-export-surface="transparent">معاينة وتنزيل</button></div></figcaption>
+</figure><figure class="use-option">
+  <div class="use-board" data-tone="light"><img src="../references/faifa-mark-reference.png" alt="الأيقونة المربعة المرفقة بخلفيتها الخضراء المدمجة" loading="lazy"></div>
+  <figcaption><strong>الأيقونة المربعة · مرجع</strong><div class="downloads"><button type="button" class="filter-button" data-open-logo="faifa-mark-reference" data-export-surface="light">معاينة وتنزيل</button></div></figcaption>
+</figure></div>
+</article><article class="use-card" data-scene="print">
+  <header><h3>طباعة بلون واحد</h3><p>ابدأ بعرض 42 مم للتركيبة. افحص عينة على الخامة الفعلية وثبّت لون الحبر وطريقة تنفيذ الأبيض.</p></header>
+  <div class="use-examples"><figure class="use-option">
+  <div class="use-board" data-tone="light"><img src="logos/svg/faifa-lockup-ar-horizontal-mono-forest-proposal.svg" alt="التركيبة العربية الأفقية مطبوعة بالأخضر الأحادي على ورق فاتح" loading="lazy"></div>
+  <figcaption><strong>ورق فاتح · أخضر واحد</strong><div class="downloads"><button type="button" class="filter-button" data-open-logo="faifa-lockup-ar-horizontal-mono-forest" data-export-surface="light">معاينة وتنزيل</button></div></figcaption>
+</figure><figure class="use-option">
+  <div class="use-board" data-tone="dark"><img src="logos/svg/faifa-lockup-ar-horizontal-mono-white-proposal.svg" alt="التركيبة العربية الأفقية بالأبيض على سطح أخضر داكن" loading="lazy"></div>
+  <figcaption><strong>سطح داكن · أبيض معكوس</strong><div class="downloads"><button type="button" class="filter-button" data-open-logo="faifa-lockup-ar-horizontal-mono-white" data-export-surface="dark">معاينة وتنزيل</button></div></figcaption>
+</figure></div>
+</article><article class="use-card" data-scene="languages">
+  <header><h3>مواد عربية وإنجليزية</h3><p>استخدم العرض الثنائي ابتداءً من 200 بكسل عند الحاجة إلى اللغتين، والإنجليزي عند 185 بكسل للمحتوى الإنجليزي.</p></header>
+  <div class="use-examples"><figure class="use-option">
+  <div class="use-board" data-tone="light"><img src="logos/svg/faifa-lockup-ar-en-horizontal-light-surface-proposal.svg" alt="تركيبة أفقية تجمع اسم دليل جبال فيفاء بالعربية والإنجليزية" loading="lazy"></div>
+  <figcaption><strong>العربية والإنجليزية</strong><div class="downloads"><button type="button" class="filter-button" data-open-logo="faifa-lockup-ar-en-horizontal-light-surface" data-export-surface="light">معاينة وتنزيل</button></div></figcaption>
+</figure><figure class="use-option">
+  <div class="use-board" data-tone="light"><img src="logos/svg/faifa-lockup-en-horizontal-light-surface-proposal.svg" alt="التركيبة الإنجليزية الأفقية لاسم Faifa Mountains" loading="lazy"></div>
+  <figcaption><strong>الإنجليزية وحدها</strong><div class="downloads"><button type="button" class="filter-button" data-open-logo="faifa-lockup-en-horizontal-light-surface" data-export-surface="light">معاينة وتنزيل</button></div></figcaption>
+</figure></div>
+</article></div>
+  <p class="use-rights">الأيقونة المربعة مرفق مرجعي. النسخ المتجهية والشفافة مقترحة للاعتماد. ثبّت صلاحية استخدام الأيقونة والصور مع صاحب الحق قبل النشر.</p>
+  <div class="library-links">
+    <div class="library-card"><a href="platform/index.html">حزمة المنصات</a><p>الأيقونات وأصول المشاركة والتصدير بالمقاسات المطلوبة.</p></div>
+    <div class="library-card"><a href="#colors">الألوان</a> · <a href="#fonts">الخطوط</a><p>الأكواد والخطوط المستخدمة وملفاتها الأصلية.</p></div>
+    <div class="library-card"><a href="templates.html">قوالب المواد</a> · <a href="surfaces.html">التطبيقات الرقمية</a><p>معاينات الاستخدام في النشر والواجهات.</p></div>
+  </div>
+</section>
+<section id="logos" aria-labelledby="logos-title">
+<h2 id="logos-title">الشعارات</h2>
+<p class="lead">الرمز المتجهي والتركيبات اللغوية إعادة رسم مقترحة من المرجع. راجع الشكل والاسم والنسب مع صاحب العلامة قبل إدراجها في مواد النشر.</p>
+<aside class="reference-note" aria-label="المرفقات المرجعية">
+  <p><strong>الأيقونة وصورة الغروب المرفقتان</strong> محفوظتان كما وردتا بصيغة PNG. نطاق استخدامهما وحقوق الصورة للتأكيد مع صاحب الأصل.</p>
+  <div class="downloads">
+    <a href="../references/faifa-mark-reference.png" download>تنزيل الأيقونة <bdi dir="ltr">1024 × 1024 px</bdi></a>
+    <a href="../references/faifa-hero-reference.png" download>تنزيل صورة الغروب <bdi dir="ltr">1280 × 720 px</bdi></a>
+  </div>
+</aside>
+<div class="comparison-panel" id="comparison" aria-labelledby="comparison-title">
+  <div class="lab-header">
+    <h3 id="comparison-title">معاينة المقاس ومساحة الأمان</h3>
+    <p>اختر تركيبة واحدة لاختبارها بأحجام الشاشة وفحص الفراغ حولها قبل التنزيل.</p>
+    <div class="filters">
+      <label>التركيبة<select id="lab-layout">
+        <option value="symbol-circle">الرمز الدائري</option><option value="symbol">الرمز المجرد</option><option value="lockup-ar-horizontal" selected>عربي أفقي</option>
+        <option value="lockup-ar-vertical">عربي رأسي</option><option value="lockup-en-horizontal">إنجليزي أفقي</option>
+        <option value="lockup-en-vertical">إنجليزي رأسي</option><option value="lockup-ar-en-horizontal">ثنائي اللغة أفقي</option>
+      </select></label>
+      <label>المعالجة اللونية<select id="lab-tone">
+        <option value="signature">ذهبي وعاجي</option><option value="light-surface" selected>أخضر وذهبي عميق</option>
+        <option value="mono-forest">أخضر أحادي</option><option value="mono-white">أبيض أحادي</option>
+      </select></label>
+      <label>خلفية المعاينة والتنزيل<select id="lab-surface">
+        <option value="recommended">الخلفية الموصى بها</option><option value="light">عاجي</option><option value="dark">أخضر عميق</option><option value="transparent">شفافة</option>
+      </select></label>
+    </div>
+  </div>
+  <div class="lab-content">
+    <div class="lab-block">
+      <h4>أحجام الشاشة</h4><p id="sample-axis">المقاس هو عرض حاوية الملف ببكسل CSS.</p>
+      <div class="scale-results" id="scale-results"></div>
+    </div>
+    <div class="lab-block">
+      <h4>منطقة الأمان حول الرسم</h4><p>ارتفاع الرمز المرئي <bdi dir="ltr">H</bdi>. اترك <bdi dir="ltr">H ÷ 4</bdi> من كل حافة للرسم والاسم.</p>
+      <div class="safe-art" id="safe-art" data-tone="light">
+        <div class="diagram" id="diagram" role="img" aria-label="مخطط حدود الرسم ومساحة الأمان">
+          <img id="diagram-img" src="logos/svg/faifa-lockup-ar-horizontal-light-surface-proposal.svg" alt="">
+          <svg id="diagram-overlay" aria-hidden="true"><rect class="file-bound" id="file-bound" hidden></rect><rect id="ink-bound"></rect><circle id="circle-bound" hidden></circle></svg>
+        </div>
+      </div>
+      <div class="lab-legend"><span id="ink-legend">حدود الرسم والاسم</span><span class="dashed">حدّ مساحة الأمان</span><span class="dotted" id="file-bound-legend" hidden>حدّ ملف الرمز</span></div>
+      <p id="safe-caption"></p>
+    </div>
+  </div>
+  <div class="lab-downloads">
+    <p id="lab-spec"></p>
+    <p class="notice" id="surface-status" role="status"></p>
+    <h4>ملف التنزيل</h4>
+    <div class="export-controls">
+      <label>الصيغة<select id="lab-format"><option value="png">PNG</option><option value="svg">SVG</option></select></label>
+      <label>المقاس<select id="lab-size" dir="ltr"></select></label>
+    </div>
+    <p class="export-hint" id="lab-quality-hint"></p>
+    <div class="exact-preview" id="lab-file-board"><img id="lab-file-image" alt="الملف الذي سيُنزّل" hidden></div>
+    <div class="export-action"><a id="lab-download" aria-disabled="true">جاري تجهيز الملف…</a><p id="lab-export-status" class="export-status" role="status"></p></div>
+  </div>
+</div>
+<h3 id="file-list-title">جميع ملفات الشعار</h3>
+<p class="lead">يدعم SVG تغيير المقاس وتحرير المسارات. تصدير PNG بمقاسه المبين مناسب عندما يطلب التطبيق صورة جاهزة.</p>
+<div class="filters"><label>التركيبة<select id="kind" aria-controls="asset-grid"><option value="all">جميع التركيبات</option><option value="original">الأيقونة المرفقة</option><option value="circle">الرمز الدائري</option><option value="symbol">الرمز المجرد</option><option value="ar">العربية</option><option value="en">الإنجليزية</option><option value="ar-en">الثنائية</option></select></label><label>المعالجة اللونية<select id="tone" aria-controls="asset-grid"><option value="all">جميع المعالجات</option><option value="signature">ذهبي وعاجي</option><option value="light-surface">نسخة السطح الفاتح</option><option value="mono-forest">أخضر أحادي</option><option value="mono-white">أبيض أحادي</option></select></label><button type="button" class="filter-button" id="clear" aria-controls="asset-grid">إعادة عرض الكل</button></div>
+<p id="asset-status" class="notice" role="status"></p><div class="grid" id="asset-grid"><article class="asset original" id="faifa-mark-reference" data-kind="original" data-layout="original" data-tone="original" data-logo-source="../references/faifa-mark-reference.png" data-export-surface="light" data-export-sizes="1024x1024">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل الأيقونة المرفقة، خلفية خضراء مدمجة">
+    <span class="art" data-tone="light"><img src="../references/faifa-mark-reference.png" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>الأيقونة المرفقة</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">خلفية خضراء مدمجة</span><span class="asset-size"><bdi dir="ltr">1024 × 1024 px</bdi> · صورة نقطية</span><span class="asset-approval">ملف مرجعي مرفق</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-mark-reference" aria-label="رابط الأصل الأيقونة المرفقة، خلفية خضراء مدمجة">رابط النسخة</a>
+</article><article class="asset" id="faifa-symbol-circle-signature" data-kind="circle" data-layout="symbol-circle" data-tone="signature" data-logo-source="logos/svg/faifa-symbol-circle-signature-proposal.svg" data-export-surface="transparent" data-export-sizes="1024x1024 32x32 48x48 64x64 256x256 512x512 2048x2048 4096x4096">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل الرمز الدائري، ذهبي وعاجي داخل دائرة خضراء">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-symbol-circle-signature-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>الرمز الدائري</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">ذهبي وعاجي داخل دائرة خضراء</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">1024 × 1024</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-symbol-circle-signature" aria-label="رابط الأصل الرمز الدائري، ذهبي وعاجي داخل دائرة خضراء">رابط النسخة</a>
+</article><article class="asset" id="faifa-symbol-signature" data-kind="symbol" data-layout="symbol" data-tone="signature" data-logo-source="logos/svg/faifa-symbol-signature-proposal.svg" data-export-surface="dark" data-export-sizes="800x900 21x24 28x32 32x32 43x48 256x256 256x288 512x576 1024x1024 1024x1152 2048x2304 3641x4096">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل الرمز المجرد، ذهبي وعاجي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-symbol-signature-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>الرمز المجرد</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">ذهبي وعاجي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">800 × 900</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-symbol-signature" aria-label="رابط الأصل الرمز المجرد، ذهبي وعاجي">رابط النسخة</a>
+</article><article class="asset" id="faifa-symbol-light-surface" data-kind="symbol" data-layout="symbol" data-tone="light-surface" data-logo-source="logos/svg/faifa-symbol-light-surface-proposal.svg" data-export-surface="light" data-export-sizes="800x900 21x24 28x32 32x32 43x48 256x256 256x288 512x576 1024x1024 1024x1152 2048x2304 3641x4096">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل الرمز المجرد، أخضر وذهبي عميق">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-symbol-light-surface-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>الرمز المجرد</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر وذهبي عميق</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">800 × 900</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-symbol-light-surface" aria-label="رابط الأصل الرمز المجرد، أخضر وذهبي عميق">رابط النسخة</a>
+</article><article class="asset" id="faifa-symbol-mono-forest" data-kind="symbol" data-layout="symbol" data-tone="mono-forest" data-logo-source="logos/svg/faifa-symbol-mono-forest-proposal.svg" data-export-surface="light" data-export-sizes="800x900 21x24 28x32 32x32 43x48 256x256 256x288 512x576 1024x1024 1024x1152 2048x2304 3641x4096">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل الرمز المجرد، أخضر أحادي">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-symbol-mono-forest-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>الرمز المجرد</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">800 × 900</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-symbol-mono-forest" aria-label="رابط الأصل الرمز المجرد، أخضر أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-symbol-mono-white" data-kind="symbol" data-layout="symbol" data-tone="mono-white" data-logo-source="logos/svg/faifa-symbol-mono-white-proposal.svg" data-export-surface="dark" data-export-sizes="800x900 21x24 28x32 32x32 43x48 256x256 256x288 512x576 1024x1024 1024x1152 2048x2304 3641x4096">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل الرمز المجرد، أبيض أحادي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-symbol-mono-white-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>الرمز المجرد</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أبيض أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">800 × 900</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-symbol-mono-white" aria-label="رابط الأصل الرمز المجرد، أبيض أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-horizontal-signature" data-kind="ar" data-layout="lockup-ar-horizontal" data-tone="signature" data-logo-source="logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg" data-export-surface="dark" data-export-sizes="2884x1109 128x49 160x61 220x85 256x98 512x197 1024x394 2048x787 4096x1574">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل عربي أفقي، ذهبي وعاجي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>عربي أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">ذهبي وعاجي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2884 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-horizontal-signature" aria-label="رابط الأصل عربي أفقي، ذهبي وعاجي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-horizontal-light-surface" data-kind="ar" data-layout="lockup-ar-horizontal" data-tone="light-surface" data-logo-source="logos/svg/faifa-lockup-ar-horizontal-light-surface-proposal.svg" data-export-surface="light" data-export-sizes="2884x1109 128x49 160x61 220x85 256x98 512x197 1024x394 2048x787 4096x1574">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل عربي أفقي، أخضر وذهبي عميق">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-lockup-ar-horizontal-light-surface-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>عربي أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر وذهبي عميق</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2884 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-horizontal-light-surface" aria-label="رابط الأصل عربي أفقي، أخضر وذهبي عميق">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-horizontal-mono-forest" data-kind="ar" data-layout="lockup-ar-horizontal" data-tone="mono-forest" data-logo-source="logos/svg/faifa-lockup-ar-horizontal-mono-forest-proposal.svg" data-export-surface="light" data-export-sizes="2884x1109 128x49 160x61 220x85 256x98 512x197 1024x394 2048x787 4096x1574">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل عربي أفقي، أخضر أحادي">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-lockup-ar-horizontal-mono-forest-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>عربي أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2884 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-horizontal-mono-forest" aria-label="رابط الأصل عربي أفقي، أخضر أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-horizontal-mono-white" data-kind="ar" data-layout="lockup-ar-horizontal" data-tone="mono-white" data-logo-source="logos/svg/faifa-lockup-ar-horizontal-mono-white-proposal.svg" data-export-surface="dark" data-export-sizes="2884x1109 128x49 160x61 220x85 256x98 512x197 1024x394 2048x787 4096x1574">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل عربي أفقي، أبيض أحادي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-lockup-ar-horizontal-mono-white-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>عربي أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أبيض أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2884 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-horizontal-mono-white" aria-label="رابط الأصل عربي أفقي، أبيض أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-vertical-signature" data-kind="ar" data-layout="lockup-ar-vertical" data-tone="signature" data-logo-source="logos/svg/faifa-lockup-ar-vertical-signature-proposal.svg" data-export-surface="dark" data-export-sizes="1722x1448 84x71 112x94 152x128 256x215 512x431 1024x862 2048x1723 4096x3446">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل عربي رأسي، ذهبي وعاجي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-lockup-ar-vertical-signature-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>عربي رأسي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">ذهبي وعاجي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">1722 × 1448</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-vertical-signature" aria-label="رابط الأصل عربي رأسي، ذهبي وعاجي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-vertical-light-surface" data-kind="ar" data-layout="lockup-ar-vertical" data-tone="light-surface" data-logo-source="logos/svg/faifa-lockup-ar-vertical-light-surface-proposal.svg" data-export-surface="light" data-export-sizes="1722x1448 84x71 112x94 152x128 256x215 512x431 1024x862 2048x1723 4096x3446">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل عربي رأسي، أخضر وذهبي عميق">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-lockup-ar-vertical-light-surface-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>عربي رأسي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر وذهبي عميق</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">1722 × 1448</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-vertical-light-surface" aria-label="رابط الأصل عربي رأسي، أخضر وذهبي عميق">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-vertical-mono-forest" data-kind="ar" data-layout="lockup-ar-vertical" data-tone="mono-forest" data-logo-source="logos/svg/faifa-lockup-ar-vertical-mono-forest-proposal.svg" data-export-surface="light" data-export-sizes="1722x1448 84x71 112x94 152x128 256x215 512x431 1024x862 2048x1723 4096x3446">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل عربي رأسي، أخضر أحادي">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-lockup-ar-vertical-mono-forest-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>عربي رأسي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">1722 × 1448</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-vertical-mono-forest" aria-label="رابط الأصل عربي رأسي، أخضر أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-vertical-mono-white" data-kind="ar" data-layout="lockup-ar-vertical" data-tone="mono-white" data-logo-source="logos/svg/faifa-lockup-ar-vertical-mono-white-proposal.svg" data-export-surface="dark" data-export-sizes="1722x1448 84x71 112x94 152x128 256x215 512x431 1024x862 2048x1723 4096x3446">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل عربي رأسي، أبيض أحادي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-lockup-ar-vertical-mono-white-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>عربي رأسي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أبيض أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">1722 × 1448</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-vertical-mono-white" aria-label="رابط الأصل عربي رأسي، أبيض أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-en-horizontal-signature" data-kind="en" data-layout="lockup-en-horizontal" data-tone="signature" data-logo-source="logos/svg/faifa-lockup-en-horizontal-signature-proposal.svg" data-export-surface="dark" data-export-sizes="3430x1109 140x45 185x60 245x79 256x83 512x165 1024x331 2048x662 4096x1324">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل إنجليزي أفقي، ذهبي وعاجي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-lockup-en-horizontal-signature-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>إنجليزي أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">ذهبي وعاجي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">3430 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-en-horizontal-signature" aria-label="رابط الأصل إنجليزي أفقي، ذهبي وعاجي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-en-horizontal-light-surface" data-kind="en" data-layout="lockup-en-horizontal" data-tone="light-surface" data-logo-source="logos/svg/faifa-lockup-en-horizontal-light-surface-proposal.svg" data-export-surface="light" data-export-sizes="3430x1109 140x45 185x60 245x79 256x83 512x165 1024x331 2048x662 4096x1324">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل إنجليزي أفقي، أخضر وذهبي عميق">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-lockup-en-horizontal-light-surface-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>إنجليزي أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر وذهبي عميق</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">3430 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-en-horizontal-light-surface" aria-label="رابط الأصل إنجليزي أفقي، أخضر وذهبي عميق">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-en-horizontal-mono-forest" data-kind="en" data-layout="lockup-en-horizontal" data-tone="mono-forest" data-logo-source="logos/svg/faifa-lockup-en-horizontal-mono-forest-proposal.svg" data-export-surface="light" data-export-sizes="3430x1109 140x45 185x60 245x79 256x83 512x165 1024x331 2048x662 4096x1324">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل إنجليزي أفقي، أخضر أحادي">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-lockup-en-horizontal-mono-forest-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>إنجليزي أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">3430 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-en-horizontal-mono-forest" aria-label="رابط الأصل إنجليزي أفقي، أخضر أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-en-horizontal-mono-white" data-kind="en" data-layout="lockup-en-horizontal" data-tone="mono-white" data-logo-source="logos/svg/faifa-lockup-en-horizontal-mono-white-proposal.svg" data-export-surface="dark" data-export-sizes="3430x1109 140x45 185x60 245x79 256x83 512x165 1024x331 2048x662 4096x1324">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل إنجليزي أفقي، أبيض أحادي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-lockup-en-horizontal-mono-white-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>إنجليزي أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أبيض أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">3430 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-en-horizontal-mono-white" aria-label="رابط الأصل إنجليزي أفقي، أبيض أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-en-vertical-signature" data-kind="en" data-layout="lockup-en-vertical" data-tone="signature" data-logo-source="logos/svg/faifa-lockup-en-vertical-signature-proposal.svg" data-export-surface="dark" data-export-sizes="2445x1434 96x56 140x82 190x111 256x150 512x300 1024x600 2048x1201 4096x2402">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل إنجليزي رأسي، ذهبي وعاجي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-lockup-en-vertical-signature-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>إنجليزي رأسي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">ذهبي وعاجي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2445 × 1434</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-en-vertical-signature" aria-label="رابط الأصل إنجليزي رأسي، ذهبي وعاجي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-en-vertical-light-surface" data-kind="en" data-layout="lockup-en-vertical" data-tone="light-surface" data-logo-source="logos/svg/faifa-lockup-en-vertical-light-surface-proposal.svg" data-export-surface="light" data-export-sizes="2445x1434 96x56 140x82 190x111 256x150 512x300 1024x600 2048x1201 4096x2402">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل إنجليزي رأسي، أخضر وذهبي عميق">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-lockup-en-vertical-light-surface-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>إنجليزي رأسي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر وذهبي عميق</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2445 × 1434</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-en-vertical-light-surface" aria-label="رابط الأصل إنجليزي رأسي، أخضر وذهبي عميق">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-en-vertical-mono-forest" data-kind="en" data-layout="lockup-en-vertical" data-tone="mono-forest" data-logo-source="logos/svg/faifa-lockup-en-vertical-mono-forest-proposal.svg" data-export-surface="light" data-export-sizes="2445x1434 96x56 140x82 190x111 256x150 512x300 1024x600 2048x1201 4096x2402">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل إنجليزي رأسي، أخضر أحادي">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-lockup-en-vertical-mono-forest-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>إنجليزي رأسي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2445 × 1434</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-en-vertical-mono-forest" aria-label="رابط الأصل إنجليزي رأسي، أخضر أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-en-vertical-mono-white" data-kind="en" data-layout="lockup-en-vertical" data-tone="mono-white" data-logo-source="logos/svg/faifa-lockup-en-vertical-mono-white-proposal.svg" data-export-surface="dark" data-export-sizes="2445x1434 96x56 140x82 190x111 256x150 512x300 1024x600 2048x1201 4096x2402">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل إنجليزي رأسي، أبيض أحادي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-lockup-en-vertical-mono-white-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>إنجليزي رأسي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أبيض أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2445 × 1434</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-en-vertical-mono-white" aria-label="رابط الأصل إنجليزي رأسي، أبيض أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-en-horizontal-signature" data-kind="ar-en" data-layout="lockup-ar-en-horizontal" data-tone="signature" data-logo-source="logos/svg/faifa-lockup-ar-en-horizontal-signature-proposal.svg" data-export-surface="dark" data-export-sizes="2857x1109 160x62 200x78 250x97 256x99 512x199 1024x397 2048x795 4096x1589">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل ثنائي اللغة أفقي، ذهبي وعاجي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-lockup-ar-en-horizontal-signature-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>ثنائي اللغة أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">ذهبي وعاجي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2857 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-en-horizontal-signature" aria-label="رابط الأصل ثنائي اللغة أفقي، ذهبي وعاجي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-en-horizontal-light-surface" data-kind="ar-en" data-layout="lockup-ar-en-horizontal" data-tone="light-surface" data-logo-source="logos/svg/faifa-lockup-ar-en-horizontal-light-surface-proposal.svg" data-export-surface="light" data-export-sizes="2857x1109 160x62 200x78 250x97 256x99 512x199 1024x397 2048x795 4096x1589">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل ثنائي اللغة أفقي، أخضر وذهبي عميق">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-lockup-ar-en-horizontal-light-surface-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>ثنائي اللغة أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر وذهبي عميق</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2857 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-en-horizontal-light-surface" aria-label="رابط الأصل ثنائي اللغة أفقي، أخضر وذهبي عميق">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-en-horizontal-mono-forest" data-kind="ar-en" data-layout="lockup-ar-en-horizontal" data-tone="mono-forest" data-logo-source="logos/svg/faifa-lockup-ar-en-horizontal-mono-forest-proposal.svg" data-export-surface="light" data-export-sizes="2857x1109 160x62 200x78 250x97 256x99 512x199 1024x397 2048x795 4096x1589">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل ثنائي اللغة أفقي، أخضر أحادي">
+    <span class="art" data-tone="light"><img src="logos/svg/faifa-lockup-ar-en-horizontal-mono-forest-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>ثنائي اللغة أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أخضر أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2857 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-en-horizontal-mono-forest" aria-label="رابط الأصل ثنائي اللغة أفقي، أخضر أحادي">رابط النسخة</a>
+</article><article class="asset" id="faifa-lockup-ar-en-horizontal-mono-white" data-kind="ar-en" data-layout="lockup-ar-en-horizontal" data-tone="mono-white" data-logo-source="logos/svg/faifa-lockup-ar-en-horizontal-mono-white-proposal.svg" data-export-surface="dark" data-export-sizes="2857x1109 160x62 200x78 250x97 256x99 512x199 1024x397 2048x795 4096x1589">
+  <button type="button" class="asset-button" aria-label="معاينة وتنزيل ثنائي اللغة أفقي، أبيض أحادي">
+    <span class="art" data-tone="dark"><img src="logos/svg/faifa-lockup-ar-en-horizontal-mono-white-proposal.svg" alt="" loading="lazy"></span>
+    <span class="meta"><span class="asset-title"><strong>ثنائي اللغة أفقي</strong><span class="open-text">معاينة وتنزيل</span></span>
+    <span class="asset-color">أبيض أحادي</span><span class="asset-size">مقاس الأصل <bdi dir="ltr">2857 × 1109</bdi></span><span class="asset-approval">رسم مشتق · مقترح للاعتماد</span></span>
+  </button>
+  <a class="asset-permalink" href="#faifa-lockup-ar-en-horizontal-mono-white" aria-label="رابط الأصل ثنائي اللغة أفقي، أبيض أحادي">رابط النسخة</a>
+</article></div>
+</section>
+<section id="social" aria-labelledby="social-title">
+  <h2 id="social-title">أصول النشر والمشاركة</h2>
+  <p class="lead">مقاسات مخصصة لصورة الحساب والغلاف والقصة وبطاقة مشاركة الرابط. الغلاف والقصة وبطاقة المشاركة تستخدم صورة الغروب المرفقة ضمن تصميمات مقترحة. ثبّت إذن استخدام الصورة قبل النشر.</p>
+  <div class="social-grid">
+    <article class="social-card">
+      <div class="preview"><img src="../references/faifa-mark-reference.png" alt="رمز فيفاء ذهبي وعاجي فوق خلفيته الخضراء" loading="lazy"></div>
+      <div class="body"><h3>صورة الحساب</h3><bdi dir="ltr">1024 × 1024 px</bdi><p class="context">الأيقونة المرجعية المرفقة.</p><div class="downloads"><a href="../references/faifa-mark-reference.png" download>تنزيل PNG</a></div></div>
+    </article>
+    <article class="social-card">
+      <div class="preview"><img src="social/faifa-social-cover-1500x500.png" alt="غلاف أفقي لدليل جبال فيفاء فوق صورة الغروب والضباب" loading="lazy"></div>
+      <div class="body"><h3>غلاف الحساب</h3><bdi dir="ltr">1500 × 500 px</bdi><p class="context">غلاف أفقي · مقترح.</p><div class="downloads"><a href="social/faifa-social-cover-1500x500.png" download>تنزيل PNG</a></div></div>
+    </article>
+    <article class="social-card">
+      <div class="preview"><img src="social/faifa-weather-story-1080x1920.png" alt="نموذج قصة عمودية بعنوان كيف الطقس في فيفاء فوق صورة الغروب" loading="lazy"></div>
+      <div class="body"><h3>قصة الطقس</h3><bdi dir="ltr">1080 × 1920 px</bdi><p class="context">قصة عمودية · مقترحة.</p><div class="downloads"><a href="social/faifa-weather-story-1080x1920.png" download>تنزيل PNG</a></div></div>
+    </article>
+    <article class="social-card">
+      <div class="preview"><img src="platform/share/faifa-og-1200x630.png" alt="بطاقة مشاركة رابط الدليل بعنوان اكتشف فيفاء من مطلاتها" loading="lazy"></div>
+      <div class="body"><h3>بطاقة مشاركة الرابط</h3><bdi dir="ltr">1200 × 630 px</bdi><p class="context">صورة مشاركة Open Graph · مقترحة.</p><div class="downloads"><a href="platform/share/faifa-og-1200x630.png" download>تنزيل PNG</a></div></div>
+    </article>
+  </div>
+</section>
+<section id="colors"><h2>الألوان</h2><p class="lead">انقر على عينة لنسخ قيمة HEX. راجع أزواج القراءة في الدليل، أو استخدم أدوار الألوان من <a href="tokens.css" download>ملف CSS</a>.</p><h3>درجات الأخضر</h3><div class="swatches"><button class="swatch" type="button" data-color="#06231A"><span class="patch" style="--patch:#06231A"></span><span>أخضر الغلاف<code dir="ltr">#06231A</code></span></button><button class="swatch" type="button" data-color="#0A2E22"><span class="patch" style="--patch:#0A2E22"></span><span>أخضر عميق<code dir="ltr">#0A2E22</code></span></button><button class="swatch" type="button" data-color="#0C3A2B"><span class="patch" style="--patch:#0C3A2B"></span><span>أخضر مساند<code dir="ltr">#0C3A2B</code></span></button><button class="swatch" type="button" data-color="#0F4A36"><span class="patch" style="--patch:#0F4A36"></span><span>أخضر أساسي<code dir="ltr">#0F4A36</code></span></button><button class="swatch" type="button" data-color="#16624A"><span class="patch" style="--patch:#16624A"></span><span>أخضر تفاعل<code dir="ltr">#16624A</code></span></button></div><h3>درجات الذهبي</h3><div class="swatches"><button class="swatch" type="button" data-color="#F6E7C8"><span class="patch" style="--patch:#F6E7C8"></span><span>ذهبي شاحب<code dir="ltr">#F6E7C8</code></span></button><button class="swatch" type="button" data-color="#E9C98E"><span class="patch" style="--patch:#E9C98E"></span><span>ذهبي فاتح<code dir="ltr">#E9C98E</code></span></button><button class="swatch" type="button" data-color="#D9B26F"><span class="patch" style="--patch:#D9B26F"></span><span>ذهبي دافئ<code dir="ltr">#D9B26F</code></span></button><button class="swatch" type="button" data-color="#C4964F"><span class="patch" style="--patch:#C4964F"></span><span>ذهبي متوسط<code dir="ltr">#C4964F</code></span></button><button class="swatch" type="button" data-color="#A87632"><span class="patch" style="--patch:#A87632"></span><span>ذهبي عميق<code dir="ltr">#A87632</code></span></button></div><h3>الأسطح والنصوص</h3><div class="swatches"><button class="swatch" type="button" data-color="#F8F6F1"><span class="patch" style="--patch:#F8F6F1"></span><span>عاجي<code dir="ltr">#F8F6F1</code></span></button><button class="swatch" type="button" data-color="#FFFFFF"><span class="patch" style="--patch:#FFFFFF"></span><span>أبيض<code dir="ltr">#FFFFFF</code></span></button><button class="swatch" type="button" data-color="#F2EFE7"><span class="patch" style="--patch:#F2EFE7"></span><span>سطح هادئ<code dir="ltr">#F2EFE7</code></span></button><button class="swatch" type="button" data-color="#14231D"><span class="patch" style="--patch:#14231D"></span><span>حبر أخضر<code dir="ltr">#14231D</code></span></button><button class="swatch" type="button" data-color="#5A6761"><span class="patch" style="--patch:#5A6761"></span><span>رمادي أخضر<code dir="ltr">#5A6761</code></span></button><button class="swatch" type="button" data-color="#0C1713"><span class="patch" style="--patch:#0C1713"></span><span>خلفية داكنة<code dir="ltr">#0C1713</code></span></button><button class="swatch" type="button" data-color="#122019"><span class="patch" style="--patch:#122019"></span><span>سطح داكن<code dir="ltr">#122019</code></span></button><button class="swatch" type="button" data-color="#16271F"><span class="patch" style="--patch:#16271F"></span><span>سطح أعمق<code dir="ltr">#16271F</code></span></button><button class="swatch" type="button" data-color="#EDF1EC"><span class="patch" style="--patch:#EDF1EC"></span><span>نص فاتح<code dir="ltr">#EDF1EC</code></span></button><button class="swatch" type="button" data-color="#9DABA4"><span class="patch" style="--patch:#9DABA4"></span><span>نص ثانوي داكن<code dir="ltr">#9DABA4</code></span></button></div><h3>الحالات</h3><div class="swatches"><button class="swatch" type="button" data-color="#1E7A4E"><span class="patch" style="--patch:#1E7A4E"></span><span>نجاح · فاتح<code dir="ltr">#1E7A4E</code></span></button><button class="swatch" type="button" data-color="#946008"><span class="patch" style="--patch:#946008"></span><span>تحذير · فاتح<code dir="ltr">#946008</code></span></button><button class="swatch" type="button" data-color="#B9382B"><span class="patch" style="--patch:#B9382B"></span><span>خطأ · فاتح<code dir="ltr">#B9382B</code></span></button><button class="swatch" type="button" data-color="#5FD3A0"><span class="patch" style="--patch:#5FD3A0"></span><span>نجاح · داكن<code dir="ltr">#5FD3A0</code></span></button><button class="swatch" type="button" data-color="#F2B654"><span class="patch" style="--patch:#F2B654"></span><span>تحذير · داكن<code dir="ltr">#F2B654</code></span></button><button class="swatch" type="button" data-color="#F4806F"><span class="patch" style="--patch:#F4806F"></span><span>خطأ · داكن<code dir="ltr">#F4806F</code></span></button></div><p id="color-status" class="notice" role="status"></p></section>
+<section id="fonts"><h2>الخطوط</h2><p class="lead">ملفات TTF للاستخدام في أدوات التصميم، وWOFF2 موزعة للويب في الحزمة. رخصة الخطوط مرفقة.</p>
+<div class="type-grid"><article class="font-card"><h3>IBM Plex Sans Arabic</h3><p class="font-sample">من مدرجات فيفاء إلى تفاصيلها</p><div class="downloads"><a href="../fonts/desktop/IBMPlexSansArabic-Regular.ttf" download>TTF 400</a><a href="../fonts/desktop/IBMPlexSansArabic-Medium.ttf" download>TTF 500</a><a href="../fonts/desktop/IBMPlexSansArabic-SemiBold.ttf" download>TTF 600</a><a href="../fonts/desktop/IBMPlexSansArabic-Bold.ttf" download>TTF 700</a></div></article><article class="font-card"><h3>IBM Plex Sans</h3><p class="font-sample" lang="en" dir="ltr">Explore the Faifa Mountains</p><div class="downloads"><a href="../fonts/desktop/IBMPlexSans-Variable.ttf" download>TTF متغيّر</a><a href="../fonts/plex.css" download>CSS</a><a href="../fonts/OFL.txt" download>رخصة OFL</a></div></article></div></section>
+<section id="support"><h2>الأيقونات والخلفيات</h2><p class="lead">أيقونات SVG مستقلة على شبكة 24 بكسل. انقر لتنزيلها، أو استخدم <a href="visual/icons.svg" download>ملف الرموز الموحّد</a> في الواجهة. الخلفيتان مستوحاتان من خطوط المدرجات.</p><div class="icons"><a class="icon-item" href="visual/icons/business.svg" download><img src="visual/icons/business.svg" alt="">المشاريع</a><a class="icon-item" href="visual/icons/coffee.svg" download><img src="visual/icons/coffee.svg" alt="">المقاهي</a><a class="icon-item" href="visual/icons/directions.svg" download><img src="visual/icons/directions.svg" alt="">الاتجاهات</a><a class="icon-item" href="visual/icons/heritage.svg" download><img src="visual/icons/heritage.svg" alt="">التراث</a><a class="icon-item" href="visual/icons/lodging.svg" download><img src="visual/icons/lodging.svg" alt="">السكن</a><a class="icon-item" href="visual/icons/map.svg" download><img src="visual/icons/map.svg" alt="">الخريطة</a><a class="icon-item" href="visual/icons/mountains.svg" download><img src="visual/icons/mountains.svg" alt="">المطلات</a><a class="icon-item" href="visual/icons/pending.svg" download><img src="visual/icons/pending.svg" alt="">انتظار</a><a class="icon-item" href="visual/icons/phone.svg" download><img src="visual/icons/phone.svg" alt="">الاتصال</a><a class="icon-item" href="visual/icons/photo.svg" download><img src="visual/icons/photo.svg" alt="">الصور</a><a class="icon-item" href="visual/icons/prayer.svg" download><img src="visual/icons/prayer.svg" alt="">مواقيت الصلاة</a><a class="icon-item" href="visual/icons/service.svg" download><img src="visual/icons/service.svg" alt="">الخدمات</a><a class="icon-item" href="visual/icons/success.svg" download><img src="visual/icons/success.svg" alt="">اعتماد</a><a class="icon-item" href="visual/icons/video.svg" download><img src="visual/icons/video.svg" alt="">المقاطع</a><a class="icon-item" href="visual/icons/weather.svg" download><img src="visual/icons/weather.svg" alt="">الطقس</a></div><div class="backgrounds"><a class="background" href="visual/terraces-pattern.svg" download><img src="visual/terraces-pattern.svg" alt="خطوط ذهبية على أخضر عميق" loading="lazy">خلفية داكنة · SVG</a><a class="background" href="visual/terraces-pattern-light.svg" download><img src="visual/terraces-pattern-light.svg" alt="خطوط خضراء على عاجي" loading="lazy">خلفية فاتحة · SVG</a></div></section>
+</main><footer class="foot"><div class="wrap"><a href="../index.html">العودة إلى دليل الهوية</a> · حزمة فيفاء المحلية</div></footer>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="dialog-top"><div><h2 id="viewer-title">معاينة الشعار</h2><p class="subheading" id="viewer-approval"></p></div><form method="dialog"><button autofocus>إغلاق</button></form></div>
+  <div class="exact-preview" id="viewer-art"><img id="viewer-image" alt="الملف الذي سيُنزّل" hidden></div>
+  <div class="dialog-info"><p id="viewer-spec"></p>
+    <div class="export-controls">
+      <label>الصيغة<select id="viewer-format"><option value="png">PNG</option><option value="svg">SVG</option></select></label>
+      <label>المقاس<select id="viewer-size" dir="ltr"></select></label>
+      <label>الخلفية<select id="viewer-surface"><option value="recommended">الخلفية الموصى بها</option><option value="light">عاجي</option><option value="dark">أخضر عميق</option><option value="transparent">شفافة</option></select></label>
+    </div>
+    <p class="export-hint" id="viewer-quality-hint"></p>
+    <div class="export-action"><a id="viewer-download" aria-disabled="true">جاري تجهيز الملف…</a><p id="viewer-export-status" class="export-status" role="status"></p></div>
+    <button class="filter-button" id="compare-current" type="button">اختبر المقاسات ومساحة الأمان</button>
+  </div>
+</dialog>
+<script type="application/json" id="comparison-data">{"symbol-circle":{"name":"الرمز الدائري","samples":[32,48,64],"variants":{"signature":{"path":"logos/svg/faifa-symbol-circle-signature-proposal.svg","background":"light","viewBox":[0.0,0.0,1024.0,1024.0]}}},"symbol":{"name":"الرمز المجرد","samples":[24,32,48],"variants":{"signature":{"path":"logos/svg/faifa-symbol-signature-proposal.svg","background":"dark","viewBox":[112.0,63.0,800.0,900.0]},"light-surface":{"path":"logos/svg/faifa-symbol-light-surface-proposal.svg","background":"light","viewBox":[112.0,63.0,800.0,900.0]},"mono-forest":{"path":"logos/svg/faifa-symbol-mono-forest-proposal.svg","background":"light","viewBox":[112.0,63.0,800.0,900.0]},"mono-white":{"path":"logos/svg/faifa-symbol-mono-white-proposal.svg","background":"dark","viewBox":[112.0,63.0,800.0,900.0]}}},"lockup-ar-horizontal":{"name":"عربي أفقي","samples":[128,160,220],"variants":{"signature":{"path":"logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg","background":"dark","viewBox":[0.0,0.0,2884.172,1108.5]},"light-surface":{"path":"logos/svg/faifa-lockup-ar-horizontal-light-surface-proposal.svg","background":"light","viewBox":[0.0,0.0,2884.172,1108.5]},"mono-forest":{"path":"logos/svg/faifa-lockup-ar-horizontal-mono-forest-proposal.svg","background":"light","viewBox":[0.0,0.0,2884.172,1108.5]},"mono-white":{"path":"logos/svg/faifa-lockup-ar-horizontal-mono-white-proposal.svg","background":"dark","viewBox":[0.0,0.0,2884.172,1108.5]}}},"lockup-ar-vertical":{"name":"عربي رأسي","samples":[84,112,152],"variants":{"signature":{"path":"logos/svg/faifa-lockup-ar-vertical-signature-proposal.svg","background":"dark","viewBox":[0.0,0.0,1721.606,1448.44]},"light-surface":{"path":"logos/svg/faifa-lockup-ar-vertical-light-surface-proposal.svg","background":"light","viewBox":[0.0,0.0,1721.606,1448.44]},"mono-forest":{"path":"logos/svg/faifa-lockup-ar-vertical-mono-forest-proposal.svg","background":"light","viewBox":[0.0,0.0,1721.606,1448.44]},"mono-white":{"path":"logos/svg/faifa-lockup-ar-vertical-mono-white-proposal.svg","background":"dark","viewBox":[0.0,0.0,1721.606,1448.44]}}},"lockup-en-horizontal":{"name":"إنجليزي أفقي","samples":[140,185,245],"variants":{"signature":{"path":"logos/svg/faifa-lockup-en-horizontal-signature-proposal.svg","background":"dark","viewBox":[0.0,0.0,3429.74,1108.5]},"light-surface":{"path":"logos/svg/faifa-lockup-en-horizontal-light-surface-proposal.svg","background":"light","viewBox":[0.0,0.0,3429.74,1108.5]},"mono-forest":{"path":"logos/svg/faifa-lockup-en-horizontal-mono-forest-proposal.svg","background":"light","viewBox":[0.0,0.0,3429.74,1108.5]},"mono-white":{"path":"logos/svg/faifa-lockup-en-horizontal-mono-white-proposal.svg","background":"dark","viewBox":[0.0,0.0,3429.74,1108.5]}}},"lockup-en-vertical":{"name":"إنجليزي رأسي","samples":[96,140,190],"variants":{"signature":{"path":"logos/svg/faifa-lockup-en-vertical-signature-proposal.svg","background":"dark","viewBox":[0.0,0.0,2445.012,1433.66]},"light-surface":{"path":"logos/svg/faifa-lockup-en-vertical-light-surface-proposal.svg","background":"light","viewBox":[0.0,0.0,2445.012,1433.66]},"mono-forest":{"path":"logos/svg/faifa-lockup-en-vertical-mono-forest-proposal.svg","background":"light","viewBox":[0.0,0.0,2445.012,1433.66]},"mono-white":{"path":"logos/svg/faifa-lockup-en-vertical-mono-white-proposal.svg","background":"dark","viewBox":[0.0,0.0,2445.012,1433.66]}}},"lockup-ar-en-horizontal":{"name":"ثنائي اللغة أفقي","samples":[160,200,250],"variants":{"signature":{"path":"logos/svg/faifa-lockup-ar-en-horizontal-signature-proposal.svg","background":"dark","viewBox":[0.0,0.0,2857.185,1108.5]},"light-surface":{"path":"logos/svg/faifa-lockup-ar-en-horizontal-light-surface-proposal.svg","background":"light","viewBox":[0.0,0.0,2857.185,1108.5]},"mono-forest":{"path":"logos/svg/faifa-lockup-ar-en-horizontal-mono-forest-proposal.svg","background":"light","viewBox":[0.0,0.0,2857.185,1108.5]},"mono-white":{"path":"logos/svg/faifa-lockup-ar-en-horizontal-mono-white-proposal.svg","background":"dark","viewBox":[0.0,0.0,2857.185,1108.5]}}}}</script>
+<script>// Build the file displayed by the preview and delivered by its download link.
+const logoExportSvgNamespace = 'http://www.w3.org/2000/svg';
+const logoExportShapes = new Set([
+  'svg', 'defs', 'desc', 'title', 'g', 'path', 'circle', 'ellipse', 'rect',
+  'polygon', 'polyline', 'line', 'linearGradient', 'radialGradient', 'stop',
+  'clipPath', 'mask', 'use'
+]);
+
+function logoExportBackground(background) {
+  if (background == null || background === '') return null;
+  if (!CSS.supports('color', background)) throw new Error('Invalid logo background');
+  // Resolve browser color syntax to standard SVG and canvas color values.
+  const swatch = document.createElement('canvas');
+  swatch.width = swatch.height = 1;
+  const context = swatch.getContext('2d');
+  context.fillStyle = background;
+  context.fillRect(0, 0, 1, 1);
+  const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+  if (!alpha) return null;
+  if (alpha !== 255) throw new Error('The logo background must be opaque');
+  return '#' + [red, green, blue].map(value => value.toString(16).padStart(2, '0')).join('');
+}
+
+function logoExportSvgMarkup(source) {
+  const comma = source.indexOf(',');
+  const metadata = source.slice(0, comma);
+  const payload = source.slice(comma + 1);
+  const markup = /;base64$/i.test(metadata)
+    ? new TextDecoder('utf-8', {fatal:true}).decode(Uint8Array.from(atob(payload), ch => ch.charCodeAt(0)))
+    : decodeURIComponent(payload);
+  const parsed = new DOMParser().parseFromString(markup, 'image/svg+xml');
+  const svg = parsed.documentElement;
+  if (parsed.doctype || svg.localName !== 'svg' || svg.namespaceURI !== logoExportSvgNamespace) {
+    throw new Error('Invalid logo SVG');
+  }
+  const viewBox = svg.getAttribute('viewBox')?.trim().split(/[\s,]+/).map(Number);
+  if (viewBox?.length !== 4 || viewBox.some(value => !Number.isFinite(value)) || viewBox[2] <= 0 || viewBox[3] <= 0) {
+    throw new Error('The logo SVG requires a valid viewBox');
+  }
+  // Export only static, self-contained artwork from the identity library.
+  for (const element of [svg, ...svg.querySelectorAll('*')]) {
+    if (element.namespaceURI !== logoExportSvgNamespace || !logoExportShapes.has(element.localName)) {
+      throw new Error('The logo SVG contains an unsupported element');
+    }
+    for (const attribute of element.attributes) {
+      const name = attribute.localName.toLowerCase();
+      if (name === 'style' || name.startsWith('on') ||
+          (name === 'href' && !/^#[\w.-]+$/.test(attribute.value))) {
+        throw new Error('The logo SVG contains an unsupported attribute');
+      }
+      for (const reference of attribute.value.matchAll(/url\(\s*([^)]*?)\s*\)/gi)) {
+        if (!/^#[\w.-]+$/.test(reference[1])) {
+          throw new Error('The logo SVG refers to an external resource');
+        }
+      }
+    }
+  }
+  return svg;
+}
+
+function logoExportVector(source, width, height, background) {
+  const namespace = logoExportSvgNamespace;
+  const original = logoExportSvgMarkup(source);
+  const result = document.implementation.createDocument(namespace, 'svg');
+  const root = result.documentElement;
+  root.setAttribute('width', width);
+  root.setAttribute('height', height);
+  root.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  if (background) {
+    const rectangle = result.createElementNS(namespace, 'rect');
+    rectangle.setAttribute('width', width);
+    rectangle.setAttribute('height', height);
+    rectangle.setAttribute('fill', background);
+    root.append(rectangle);
+  }
+
+  // The nested viewport preserves the original viewBox, framing and gradients.
+  const artwork = result.importNode(original, true);
+  artwork.setAttribute('x', '0');
+  artwork.setAttribute('y', '0');
+  artwork.setAttribute('width', width);
+  artwork.setAttribute('height', height);
+  artwork.setAttribute('overflow', 'hidden');
+  root.append(artwork);
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(root));
+}
+
+async function buildLogoExport({source, format, width, height, background}) {
+  const svg = typeof source === 'string' && /^data:image\/svg\+xml(?:;charset=utf-8)?(?:;base64)?,/i.test(source);
+  const png = typeof source === 'string' && /^data:image\/png;base64,iVBORw0KGgo/i.test(source);
+  if (!svg && !png) throw new Error('Unsupported logo source');
+  const requested = String(format).toLowerCase();
+  if (!['svg', 'png'].includes(requested) || (requested === 'svg' && !svg)) {
+    throw new Error('Unsupported logo export format');
+  }
+  if (![width, height].every(value => Number.isInteger(value) && value > 0 && value <= 4096)) {
+    throw new Error('Invalid logo export dimensions');
+  }
+
+  const color = logoExportBackground(background);
+  const artwork = svg ? logoExportVector(source, width, height, color) : source;
+  if (requested === 'svg') return {dataUrl:artwork, mime:'image/svg+xml'};
+
+  const image = new Image();
+  image.src = artwork;
+  await image.decode();
+  if (png && !color && image.naturalWidth === width && image.naturalHeight === height) {
+    return {dataUrl:source, mime:'image/png'};
+  }
+
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  try {
+    const context = canvas.getContext('2d');
+    if (png && color) {
+      context.fillStyle = color;
+      context.fillRect(0, 0, width, height);
+    }
+    const scale = Math.min(width / image.naturalWidth, height / image.naturalHeight);
+    const fittedWidth = image.naturalWidth * scale;
+    const fittedHeight = image.naturalHeight * scale;
+    context.drawImage(image, (width - fittedWidth) / 2, (height - fittedHeight) / 2, fittedWidth, fittedHeight);
+    const dataUrl = canvas.toDataURL('image/png');
+    if (!dataUrl.startsWith('data:image/png;base64,')) throw new Error('Unable to encode logo PNG');
+    return {dataUrl, mime:'image/png'};
+  } finally {
+    canvas.width = canvas.height = 1;
+  }
+}
+</script>
+<script>
+const kind = document.querySelector('#kind');
+const tone = document.querySelector('#tone');
+const cards = [...document.querySelectorAll('.asset')];
+const status = document.querySelector('#asset-status');
+const labLayout = document.querySelector('#lab-layout');
+const labTone = document.querySelector('#lab-tone');
+const labSurface = document.querySelector('#lab-surface');
+const dimensions = JSON.parse(document.querySelector('#comparison-data').textContent);
+const sampleLabels = ['أصغر من الحد المقترح', 'الحد المقترح', 'حجم أوسع'];
+const localDownloads = new Map(
+  [...document.querySelectorAll('script[data-download-path]')].map(payload => [payload.dataset.downloadPath, payload])
+);
+
+if(location.protocol === 'file:'){
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[download]');
+    const path = link?.getAttribute('href');
+    const asset = localDownloads.get(path);
+    if(!asset || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    // The offline browser can save bundled bytes even when it displays file:// images inline.
+    const bytes = Uint8Array.from(atob(asset.textContent), character => character.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], {type:asset.dataset.mime}));
+    const download = link.getAttribute('download');
+    link.href = url;
+    link.download = path.split('/').at(-1);
+    setTimeout(() => {
+      link.setAttribute('href', path);
+      link.setAttribute('download', download);
+      URL.revokeObjectURL(url);
+    }, 1500);
+  });
+}
+
+function update(){
+  let shown = 0;
+  for(const card of cards){
+    card.hidden=(kind.value!=='all'&&card.dataset.kind!==kind.value)||(tone.value!=='all'&&card.dataset.tone!==tone.value);
+    if(!card.hidden)shown++;
+  }
+  status.textContent=shown?`${shown} أصلًا معروضًا`:'لا توجد نسخة بهذا الاختيار. غيّر التركيبة أو المعالجة.';
+}
+kind.addEventListener('change',update);
+tone.addEventListener('change',update);
+document.querySelector('#clear').addEventListener('click',()=>{kind.value='all';tone.value='all';update();});
+update();
+
+function revealLinkedAsset(){
+  for(const card of cards) card.removeAttribute('data-linked');
+  const id = location.hash.slice(1).replace(/-proposal$/, '');
+  const card = document.getElementById(id);
+  if(!card?.matches('.asset')) return;
+  if(card.hidden){
+    kind.value = card.dataset.kind;
+    tone.value = card.dataset.tone === 'original' ? 'all' : card.dataset.tone;
+    update();
+  }
+  card.setAttribute('data-linked', '');
+  requestAnimationFrame(() => {
+    card.scrollIntoView({block:'start'});
+    card.querySelector('.asset-button').focus({preventScroll:true});
+  });
+}
+
+window.addEventListener('hashchange', revealLinkedAsset);
+revealLinkedAsset();
+
+const logoBackgrounds = {
+  light: ['عاجي مدمج', '#F2EFE7'],
+  dark: ['أخضر عميق مدمج', '#0A2E22'],
+  transparent: ['شفاف', null],
+  original: ['خلفية الصورة الأصلية', null],
+};
+
+async function logoSource(card) {
+  const asset = localDownloads.get(card.dataset.logoSource);
+  if (asset) return 'data:' + asset.dataset.mime + ';base64,' + asset.textContent;
+  const url = card.querySelector('.art img').src;
+  if (url.startsWith('data:')) return url;
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('Unable to read logo source');
+  const bytes = await response.blob();
+  const mime = card.dataset.logoSource.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
+  return new Promise((resolve,reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(new Blob([bytes],{type:mime}));
+  });
+}
+
+function connectLogoExporter(prefix) {
+  const format = document.getElementById(prefix + '-format');
+  const size = document.getElementById(prefix + '-size');
+  const surface = document.getElementById(prefix + '-surface');
+  const image = document.getElementById(prefix === 'lab' ? 'lab-file-image' : 'viewer-image');
+  const stage = image.parentElement;
+  const link = document.getElementById(prefix + '-download');
+  const status = document.getElementById(prefix + '-export-status');
+  const qualityHint = document.getElementById(prefix + '-quality-hint');
+  let card;
+  let revision = 0;
+
+  async function update() {
+    if (!card) return;
+    const ticket = ++revision;
+    const original = card.dataset.kind === 'original';
+    const name = card.id;
+    const exportFormat = format.value;
+    const [width,height] = size.value.split('x').map(Number);
+    const background = original ? 'original' : surface.value === 'recommended'
+      ? card.dataset.exportSurface : surface.value;
+    const [label,color] = logoBackgrounds[background];
+    stage.dataset.surface = background;
+    stage.setAttribute('aria-busy','true');
+    image.hidden = true;
+    link.removeAttribute('href');
+    link.removeAttribute('download');
+    link.setAttribute('aria-disabled','true');
+    link.textContent = 'جاري تجهيز الملف…';
+    try {
+      const source = await logoSource(card);
+      if (ticket !== revision) return;
+      const {dataUrl} = await buildLogoExport({source,format:exportFormat,width,height,background:color});
+      if (ticket !== revision) return;
+      image.src = dataUrl;
+      await image.decode();
+      if (ticket !== revision) return;
+      const suffix = original ? 'reference' : background;
+      link.href = dataUrl;
+      link.download = name + '--' + suffix + '-' + width + 'x' + height + '.' + exportFormat;
+      link.textContent = 'تنزيل ' + exportFormat.toUpperCase();
+      link.removeAttribute('aria-disabled');
+      const measure = document.createElement('bdi');
+      measure.dir = 'ltr';
+      measure.textContent = width + ' × ' + height + ' px';
+      status.replaceChildren(label + ' · ',measure);
+      image.hidden = false;
+    } catch (error) {
+      if (ticket !== revision) return;
+      status.textContent = 'تعذّر تجهيز الملف. غيّر المقاس أو الصيغة وأعد المحاولة.';
+      link.textContent = 'التنزيل غير متاح';
+      console.warn(error);
+    } finally {
+      if (ticket === revision) stage.setAttribute('aria-busy','false');
+    }
+  }
+
+  function select(nextCard,{keep = false,preset,formatChoice,sizeChoice} = {}) {
+    const prior = sizeChoice ?? (keep ? size.value : '');
+    const original = nextCard.dataset.kind === 'original';
+    const choices = nextCard.dataset.exportSizes.split(' ');
+    const highResolution = choices.find(value => value.split('x').includes('4096'));
+    card = nextCard;
+    format.querySelector('[value="svg"]').disabled = original;
+    if (original) format.value = 'png';
+    else if (formatChoice) format.value = formatChoice;
+    else if (!keep) format.value = 'png';
+    if (preset) surface.value = preset;
+    surface.disabled = original;
+    qualityHint.textContent = original
+      ? 'الصورة المرجعية متاحة بأبعادها الأصلية.'
+      : 'اختر SVG للتكبير والطباعة، أو PNG بدقة 4K للمشاركة كصورة.';
+    size.replaceChildren(...choices.map((value,index)=>{
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = value.replace('x',' × ') + ' px' + (value === highResolution ? ' · 4K' : index === 0 ? ' · الأصل' : '');
+      return option;
+    }));
+    if (choices.includes(prior)) size.value = prior;
+    else if (prefix === 'viewer' && highResolution) size.value = highResolution;
+    update();
+  }
+
+  format.addEventListener('change',update);
+  size.addEventListener('change',update);
+  if (prefix !== 'lab') surface.addEventListener('change',update);
+  return {select};
+}
+
+
+function makeSample(variant, size, axis, surface, index){
+  const figure = document.createElement('figure');
+  figure.className = 'scale-sample';
+  figure.classList.toggle('is-min', index === 1);
+  const frame = document.createElement('div');
+  frame.className = 'scale-art';
+  frame.dataset.tone = surface;
+  const image = document.createElement('img');
+  image.src = variant.path;
+  image.alt = '';
+  image.style[axis] = `${size}px`;
+  frame.append(image);
+  const caption = document.createElement('figcaption');
+  const measure = document.createElement('bdi');
+  measure.dir = 'ltr';
+  measure.textContent = `${size} px`;
+  const label = document.createElement('span');
+  label.textContent = sampleLabels[index];
+  caption.append(measure, label);
+  figure.append(frame, caption);
+  return figure;
+}
+
+function setOutline(selector, values){
+  const outline = document.querySelector(selector);
+  for(const [name,value] of Object.entries(values)) outline.setAttribute(name, value);
+}
+
+function drawSafety(variant, layout, surface){
+  const isSymbol = layout === 'symbol';
+  const isCircle = layout === 'symbol-circle';
+  const isStandalone = isSymbol || isCircle;
+  const [viewX,viewY,viewWidth,viewHeight] = variant.viewBox;
+  // The derivative paths share this measured visible symbol box in source units.
+  const mark = isCircle
+    ? {x:viewX, y:viewY, width:viewWidth, height:viewHeight}
+    : {x:194, y:143, width:637, height:739};
+  const safe = mark.height / 4;
+  const width = isStandalone ? mark.width + 2 * safe : viewWidth;
+  const height = isStandalone ? mark.height + 2 * safe : viewHeight;
+  const fileX = isStandalone ? safe - (mark.x - viewX) : 0;
+  const fileY = isStandalone ? safe - (mark.y - viewY) : 0;
+  const diagram = document.querySelector('#diagram');
+  diagram.dataset.stack = String(isStandalone || layout.endsWith('vertical'));
+  diagram.style.aspectRatio = `${width} / ${height}`;
+  document.querySelector('#safe-art').dataset.tone = surface;
+  const image = document.querySelector('#diagram-img');
+  image.src = variant.path;
+  image.style.left = `${fileX / width * 100}%`;
+  image.style.top = `${fileY / height * 100}%`;
+  image.style.width = `${viewWidth / width * 100}%`;
+  image.style.height = `${viewHeight / height * 100}%`;
+  document.querySelector('#diagram-overlay').setAttribute('viewBox', `0 0 ${width} ${height}`);
+  setOutline('#ink-bound', {x:safe, y:safe, width:width - 2 * safe, height:height - 2 * safe});
+  setOutline('#file-bound', {x:fileX, y:fileY, width:viewWidth, height:viewHeight});
+  if(isCircle) setOutline('#circle-bound', {cx:width / 2, cy:height / 2, r:mark.height / 2});
+  document.querySelector('#ink-bound').toggleAttribute('hidden', isCircle);
+  document.querySelector('#circle-bound').toggleAttribute('hidden', !isCircle);
+  document.querySelector('#file-bound').toggleAttribute('hidden', !isSymbol);
+  document.querySelector('#file-bound-legend').hidden = !isSymbol;
+  document.querySelector('#ink-legend').textContent = isCircle ? 'حافة الدائرة' : 'حدود الرسم والاسم';
+  let safeCaption = 'تتضمّن حاوية هذه التركيبة مساحة الأمان من الجهات الأربع. احتفظ بها عند وضع الملف في التصميم.';
+  if(isSymbol) safeCaption = 'يبيّن الخط المنقّط حدود ملف الرمز. أبقِ الفراغ حتى الحدّ الخارجي المتقطّع عند وضعه في التصميم.';
+  if(isCircle) safeCaption = 'يُقاس ارتفاع الرمز هنا من كامل قطر الدائرة. اترك حولها ربع قطرها عند وضعها بجانب نص أو شعار.';
+  document.querySelector('#safe-caption').textContent = safeCaption;
+}
+
+function updateComparison(exportOptions={}){
+  const layout = labLayout.value;
+  const series = dimensions[layout];
+  for(const option of labTone.options) option.disabled = !series.variants[option.value];
+  if(!series.variants[labTone.value]) labTone.value = Object.keys(series.variants)[0];
+  const variant = series.variants[labTone.value];
+  const surface = ['light','dark'].includes(labSurface.value) ? labSurface.value : variant.background;
+  const isSymbol = layout === 'symbol';
+  const isCircle = layout === 'symbol-circle';
+  const axis = isSymbol || isCircle ? 'height' : 'width';
+  const samples = document.querySelector('#scale-results');
+  samples.dataset.axis = axis;
+  samples.style.setProperty('--sample-track', `${axis === 'height' ? 104 : Math.max(...series.samples) + 26}px`);
+  samples.replaceChildren(...series.samples.map((size,index) => makeSample(variant, size, axis, surface, index)));
+  let sampleAxis = 'المقاس هو عرض حاوية SVG، ببكسل CSS.';
+  if(isSymbol) sampleAxis = 'المقاس هو ارتفاع حاوية SVG، ببكسل CSS.';
+  if(isCircle) sampleAxis = 'المقاس هو قطر الدائرة، ببكسل CSS.';
+  document.querySelector('#sample-axis').textContent = sampleAxis;
+  drawSafety(variant, layout, surface);
+  const card = cards.find(item => item.dataset.layout === layout && item.dataset.tone === labTone.value);
+  const spec = document.querySelector('#lab-spec');
+  spec.replaceChildren(`${series.name} · `, ...[...card.querySelector('.asset-size').childNodes].map(node => node.cloneNode(true)));
+  const transparentFile = labSurface.value === 'transparent' ||
+    (labSurface.value === 'recommended' && card.dataset.exportSurface === 'transparent');
+  document.querySelector('#surface-status').textContent = transparentFile
+    ? 'الملف بخلفية شفافة. تظهر أدلة القياس على سطح للعرض.'
+    : surface === variant.background
+    ? `سطح العرض الموصى به · ${surface === 'dark' ? 'أخضر عميق' : 'عاجي'}`
+    : 'سطح الاختبار خارج المعالجة الموصى بها لهذه النسخة.';
+  labExporter.select(card,{keep:true,...exportOptions});
+}
+
+const labExporter = connectLogoExporter('lab');
+const viewerExporter = connectLogoExporter('viewer');
+for(const control of [labLayout, labTone, labSurface]) control.addEventListener('change',()=>updateComparison());
+updateComparison();
+
+const dialog=document.querySelector('#viewer');
+const compareCurrent = document.querySelector('#compare-current');
+let currentCard;
+
+function openLogo(card,preset='recommended') {
+  if (!card) return;
+  currentCard = card;
+  document.querySelector('#viewer-title').textContent=card.querySelector('strong').textContent;
+  document.querySelector('#viewer-approval').textContent=card.querySelector('.asset-approval').textContent;
+  document.querySelector('#viewer-image').alt=card.querySelector('strong').textContent;
+  document.querySelector('#viewer-spec').textContent=card.querySelector('.asset-color').textContent;
+  compareCurrent.hidden = card.dataset.kind === 'original';
+  if (!dialog.open) dialog.showModal();
+  viewerExporter.select(card,{preset});
+}
+
+for(const button of document.querySelectorAll('.asset-button')){
+  button.addEventListener('click',()=>openLogo(button.closest('.asset')));
+}
+
+for(const button of document.querySelectorAll('[data-open-logo]')){
+  button.addEventListener('click',()=>openLogo(document.getElementById(button.dataset.openLogo),button.dataset.exportSurface));
+}
+
+compareCurrent.addEventListener('click',()=>{
+  labLayout.value = currentCard.dataset.layout;
+  labTone.value = currentCard.dataset.tone;
+  labSurface.value = document.querySelector('#viewer-surface').value;
+  updateComparison({
+    formatChoice:document.querySelector('#viewer-format').value,
+    sizeChoice:document.querySelector('#viewer-size').value,
+  });
+  dialog.close();
+  labLayout.focus({preventScroll:true});
+  document.querySelector('#comparison').scrollIntoView({block:'start'});
+});
+for(const button of document.querySelectorAll('[data-color]')){
+  button.addEventListener('click',async()=>{
+    const value=button.dataset.color;
+    const notice=document.querySelector('#color-status');
+    try{await navigator.clipboard.writeText(value);notice.textContent=`تم نسخ ${value}`;}
+    catch{notice.textContent=`قيمة اللون ${value}`;}
+  });
+}
+</script>
+</body>
+</html>

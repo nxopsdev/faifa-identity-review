@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أصول المنصات | دليل جبال فيفاء</title>
+<link rel="icon" href="web/faifa-favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../../fonts/plex.css">
+<link rel="stylesheet" href="../tokens.css">
+<style>
+  *,*::before,*::after { box-sizing: border-box; }
+  body { margin: 0; color: var(--faifa-text); background: var(--faifa-canvas); font: 16px/1.65 var(--faifa-font-ar); }
+  img { display: block; max-width: 100%; }
+  h1,h2,h3,p,figure { margin: 0; }
+  h1,h2,h3 { line-height: 1.24; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 7vw, 78px); }
+  h2 { font-size: clamp(28px, 4vw, 46px); }
+  h3 { font-size: 19px; }
+  a { color: inherit; text-underline-offset: .24em; }
+  button { cursor: pointer; font: inherit; }
+  [dir=ltr],code { font-family: var(--faifa-font-latn); }
+  :focus-visible { outline: 3px solid var(--faifa-focus); outline-offset: 4px; }
+  .shell { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+  .skip { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; transform: translateY(-200%); background: var(--faifa-surface); z-index: 4; padding: 8px 12px; }
+  .skip:focus { transform: none; }
+  .header { background: var(--faifa-surface); border-bottom: 1px solid var(--faifa-divider); }
+  .header .shell { min-block-size: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+  .word { display: inline-flex; gap: 10px; align-items: center; font-weight: 700; text-decoration: none; }
+  .word img { inline-size: 38px; block-size: 38px; border-radius: 8px; }
+  .header a:last-child { min-block-size: 44px; display: inline-flex; align-items: center; }
+  .hero { color: #fff; background: #06231a; position: relative; isolation: isolate; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 53% 46%; z-index: -2; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(270deg,#06231afd 0%,#06231af5 28%,#06231aa8 52%,#06231a25 90%),linear-gradient(0deg,#06231a93,transparent 55%); }
+  .hero .shell { min-block-size: clamp(350px, 37vw, 465px); padding-block: clamp(30px, 6vw, 72px); display: grid; align-content: center; justify-items: start; gap: 12px; }
+  .hero p { max-inline-size: 44ch; color: #f6e7c8; font-size: clamp(16px, 2vw, 20px); }
+  .hero .status { border: 1px solid #d9b26f; border-radius: 999px; padding: 2px 10px; color: #f6e7c8; font-size: 13px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-block: 12px; }
+  .nav a, .button { min-block-size: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  .nav a { font-weight: 600; text-decoration-color: var(--faifa-gold-600); }
+  .section { padding-block: 34px 42px; border-block-start: 1px solid var(--faifa-divider); }
+  .section > header { display: grid; gap: 8px; margin-block-end: 17px; }
+  .section p, .hint { max-inline-size: 75ch; }
+  .muted, .hint, .meta { color: var(--faifa-text-muted); }
+  .hint { margin-block-start: 12px; font-size: 14px; }
+  .assets { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+  .assets.launch { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .asset, .share-card, .settings, .publish { background: var(--faifa-surface); border: 1px solid var(--faifa-divider); border-radius: var(--faifa-radius-card-large); overflow: hidden; min-inline-size: 0; }
+  .asset { display: grid; grid-template-rows: max-content 1fr; }
+  .icon-sample { display: grid; place-items: center; min-block-size: 114px; background: var(--faifa-surface-soft); }
+  .icon-sample img { inline-size: 64px; block-size: 64px; object-fit: contain; }
+  .favicon-sample { display: grid; place-items: center; min-block-size: 114px; background: linear-gradient(90deg,#06231a 0%,#06231a 50%,var(--faifa-surface-soft) 50%,var(--faifa-surface-soft)); }
+  .favicon-sample img { grid-area: 1/1; max-inline-size: none; }
+  .asset .details { padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+  .meta { font-size: 14px; }
+  .button { inline-size: fit-content; padding: 7px 13px; border: 1px solid var(--faifa-control-border); border-radius: var(--faifa-radius-input); background: var(--faifa-surface); color: var(--faifa-text); text-decoration: none; font-weight: 600; line-height: 1.5; }
+  .button:hover { text-decoration: underline; }
+  .button.primary { background: var(--faifa-action); border-color: var(--faifa-action); color: var(--faifa-action-text); }
+  .store-visual { min-block-size: 166px; }
+  .store-visual.ios img { inline-size: 100px; block-size: 100px; border-radius: 22px; }
+  .mask { position: relative; display: grid; width: 106px; height: 106px; overflow: hidden; border-radius: 22%; }
+  .mask[data-shape=circle] { border-radius: 50%; }
+  .mask[data-shape=square] { border-radius: 0; }
+  .mask img { grid-area: 1/1; width: 106px; height: 106px; }
+  .mask .layer { transform: scale(1.34); }
+  .mask-controls, .action-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mask-controls button[aria-pressed=true] { background: var(--faifa-action); border-color: var(--faifa-action); color: var(--faifa-action-text); }
+  .share-card { max-inline-size: 900px; }
+  .share-card > img { width: 100%; height: auto; }
+  .share-card figcaption { padding: 15px 18px; display: grid; gap: 8px; }
+  .settings { padding: 16px; margin-block-start: 15px; }
+  .settings summary { min-block-size: 44px; cursor: pointer; font-weight: 700; }
+  .settings pre { padding: 9px; background: var(--faifa-surface-soft); overflow: auto; direction: ltr; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .publish { padding: 16px; display: grid; gap: 10px; }
+  .publish ol { margin: 0; padding-inline-start: 22px; }
+  footer { padding-block: 24px 34px; font-size: 14px; color: var(--faifa-text-muted); border-block-start: 1px solid var(--faifa-divider); }
+  @media (max-width: 730px) {
+    .assets { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .hero::after { background: linear-gradient(270deg,#06231af1 0%,#06231ac9 61%,#06231a73 100%),linear-gradient(0deg,#06231a9c,transparent 54%); }
+  }
+  @media (max-width: 460px) {
+    .shell { width: calc(100% - 28px); }
+    .assets.launch { grid-template-columns: minmax(0,1fr); }
+    .asset .details { padding: 12px; }
+    .asset h3 { font-size: 17px; }
+  }
+  @media print {
+    .skip,.header,.nav,.button,.mask-controls { display: none !important; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .asset,.share-card,.publish { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">انتقل إلى المحتوى</a>
+<header class="header"><div class="shell"><a class="word" href="../../index.html"><img src="../../references/faifa-mark-reference.png" width="38" height="38" alt="">دليل جبال فيفاء</a><a href="../../index.html">دليل الهوية</a></div></header>
+<main id="main">
+  <header class="hero">
+    <img src="../../references/faifa-hero-reference.png" width="1280" height="720" alt="">
+    <div class="shell"><span class="status">نسخ مقترحة للاعتماد</span><h1>أصول المنصات</h1><p>أيقونات للموقع والتطبيق، وصورة مشاركة من مشهد فيفاء المستخدم في الموقع. افتح كل ملف بالحجم الفعلي قبل اعتماد استخدامه.</p></div>
+  </header>
+  <div class="shell">
+    <nav class="nav" aria-label="أقسام الأصول"><a href="#web">أيقونات الموقع</a><a href="#app"><bdi dir="ltr">iOS</bdi>&nbsp;و<bdi dir="ltr">Android</bdi></a><a href="#share">مشاركة الرابط</a><a href="#handoff">التسليم للمطور</a></nav>
+    <section id="web" class="section" aria-labelledby="web-title">
+      <header><h2 id="web-title">الموقع وواجهة الويب القابلة للتثبيت</h2><p class="muted">تظهر أيقونات التبويب هنا بمقاساتها الفعلية. تضم الحزمة كذلك صيغًا للشاشة الرئيسية والقص التلقائي.</p></header>
+      <div class="assets">
+        <article class="asset">
+          <div class="favicon-sample"><img src="web/faifa-favicon-16.png" width="16" height="16" alt=""></div>
+          <div class="details"><h3>أيقونة التبويب</h3><p class="meta"><bdi dir="ltr">PNG · 16 × 16</bdi></p><a class="button" href="web/faifa-favicon-16.png" download aria-label="تنزيل PNG بحجم 16 × 16">تنزيل</a></div>
+        </article>
+        <article class="asset">
+          <div class="favicon-sample"><img src="web/faifa-favicon-32.png" width="32" height="32" alt=""></div>
+          <div class="details"><h3>أيقونة التبويب</h3><p class="meta"><bdi dir="ltr">PNG · 32 × 32</bdi></p><a class="button" href="web/faifa-favicon-32.png" download aria-label="تنزيل PNG بحجم 32 × 32">تنزيل</a></div>
+        </article>
+        <article class="asset">
+          <div class="favicon-sample"><img src="web/faifa-favicon-48.png" width="48" height="48" alt=""></div>
+          <div class="details"><h3>أيقونة التبويب</h3><p class="meta"><bdi dir="ltr">PNG · 48 × 48</bdi></p><a class="button" href="web/faifa-favicon-48.png" download aria-label="تنزيل PNG بحجم 48 × 48">تنزيل</a></div>
+        </article>
+        <article class="asset">
+          <div class="icon-sample"><img src="web/faifa-apple-touch-180.png" width="180" height="180" alt=""></div>
+          <div class="details"><h3>Apple Touch</h3><p class="meta"><bdi dir="ltr">PNG · 180 × 180</bdi></p><a class="button" href="web/faifa-apple-touch-180.png" download aria-label="تنزيل أيقونة Apple Touch">تنزيل</a></div>
+        </article>
+        <article class="asset">
+          <div class="icon-sample"><img src="web/faifa-pwa-512.png" width="512" height="512" alt=""></div>
+          <div class="details"><h3>أيقونة PWA العامة</h3><p class="meta"><bdi dir="ltr">PNG · 192 / 512</bdi></p><div class="action-row"><a class="button" href="web/faifa-pwa-192.png" download>نزّل 192</a><a class="button" href="web/faifa-pwa-512.png" download>نزّل 512</a></div></div>
+        </article>
+        <article class="asset">
+          <div class="icon-sample"><img src="web/faifa-pwa-maskable-512.png" width="512" height="512" alt=""></div>
+          <div class="details"><h3>أيقونة PWA للقص</h3><p class="meta"><bdi dir="ltr">Maskable PNG · 192 / 512</bdi></p><div class="action-row"><a class="button" href="web/faifa-pwa-maskable-192.png" download>نزّل 192</a><a class="button" href="web/faifa-pwa-maskable-512.png" download>نزّل 512</a></div></div>
+        </article>
+      </div>
+      <p class="hint">تعتمد الملفات العامة على الأيقونة المرفقة. نسختا <bdi dir="ltr">maskable</bdi> تستخدمان الرمز المشتق مع مساحة آمنة للقص. مراجع المقارنة المنشورة متاحة من الموقع. <a href="https://faifa.app/icon-192.png">أيقونة الموقع 192</a> · <a href="https://faifa.app/icon-512.png">أيقونة الموقع 512</a></p>
+    </section>
+    <section id="app" class="section" aria-labelledby="app-title">
+      <header><h2 id="app-title">أيقونات التطبيق</h2><p class="muted">مرشحات للأيقونة الأساسية وأيقونة المشغّل. تظهر الزوايا والقص في المعاينة لمراجعة الرمز على أشكال مختلفة.</p></header>
+      <div class="assets launch">
+        <article class="asset">
+          <div class="icon-sample store-visual ios"><img src="ios/faifa-ios-app-icon-1024.png" width="1024" height="1024" alt="أيقونة فيفاء على خلفية خضراء مع معاينة بزوايا دائرية"></div>
+          <div class="details"><h3>أيقونة iOS</h3><p>نسخة مطابقة للمرجع المرفق بمقاس <bdi dir="ltr">1024 × 1024</bdi> وبلا شفافية. ملفها مربع وتظهر الزوايا الدائرية في المعاينة فقط.</p><div class="action-row"><a class="button" href="ios/faifa-ios-app-icon-1024.png" download>تنزيل PNG</a><a class="button" href="https://apps.apple.com/sa/app/id6830892124">صفحة التطبيق</a></div></div>
+        </article>
+        <article class="asset">
+          <div class="icon-sample store-visual">
+            <div id="android-mask" class="mask" data-shape="rounded" role="img" aria-label="معاينة قص طبقات أيقونة Android"><img src="android/faifa-adaptive-background-432.png" width="432" height="432" alt=""><img class="layer" src="android/faifa-adaptive-foreground-432.png" width="432" height="432" alt=""></div>
+          </div>
+          <div class="details"><h3>أيقونة Android التكيّفية</h3><p>أمام شفاف وخلفية خضراء وطبقة أحادية، كلها بمقاس <bdi dir="ltr">432 × 432</bdi>. اختر شكل القص لمعاينة مساحة الرمز.</p>
+            <div class="mask-controls" role="group" aria-label="شكل قص الأيقونة"><button class="button" type="button" data-mask="rounded" aria-pressed="true">مستدير</button><button class="button" type="button" data-mask="circle" aria-pressed="false">دائرة</button><button class="button" type="button" data-mask="square" aria-pressed="false">مربع</button></div>
+            <div class="action-row"><a class="button" href="android/faifa-adaptive-foreground-432.png" download>الأمام</a><a class="button" href="android/faifa-adaptive-background-432.png" download>الخلفية</a><a class="button" href="android/faifa-adaptive-monochrome-432.png" download>الأحادية</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="hint">تُراجع التركيبات عند إدراجها في ملفات التطبيق، ثم تُعاين على الجهاز الفعلي. <a href="https://play.google.com/store/apps/details?id=com.fifaguide.app">صفحة Google Play</a> · <a href="https://developer.android.com/develop/ui/compose/system/icon_design_adaptive">مواصفات Android</a> · <a href="https://developer.apple.com/design/human-interface-guidelines/app-icons">مواصفات Apple</a></p>
+    </section>
+    <section id="share" class="section" aria-labelledby="share-title">
+      <header><h2 id="share-title">صورة مشاركة الرابط</h2><p class="muted">بطاقة Open Graph مقترحة بمقاس <bdi dir="ltr">1200 × 630</bdi>. صورتها مأخوذة من المشهد المرفق المطابق لتكوين غلاف الموقع.</p></header>
+      <figure class="share-card"><img src="share/faifa-og-1200x630.png" width="1200" height="630" alt="دليل جبال فيفاء، اكتشف فيفاء من مطلاتها. صورة جبال وقرى وسط الغيوم"><figcaption><p>تُوضع في وسوم المشاركة بعد اعتماد العبارة وحقوق الصورة. اختبر موضع العنوان في التطبيقات التي تقتص البطاقة.</p><div class="action-row"><a class="button primary" href="share/faifa-og-1200x630.png" download>تنزيل PNG</a><a class="button" href="sources/share.html">فتح مصدر البطاقة</a><a class="button" href="https://faifa.app/fifa.webp">صورة الغلاف المنشورة</a></div></figcaption></figure>
+    </section>
+    <section id="handoff" class="section" aria-labelledby="handoff-title">
+      <header><h2 id="handoff-title">التسليم للمطور</h2><p class="muted">هذه الملفات نسخ مراجعة للربط بعد اعتمادها. استخدم الأصول بحسب الغرض الموضح لكل منصّة.</p></header>
+      <div class="publish">
+        <ol>
+          <li>أضف PNGs للتبويب بمقاساتها. يتضمن ملف <bdi dir="ltr">ICO</bdi> المقاسات الثلاثة عند الحاجة.</li>
+          <li>استخدم <bdi dir="ltr">apple-touch-icon</bdi> لملف 180. اربط ملفات PWA في البيان الفعلي مع الأغراض <bdi dir="ltr">any</bdi> و<bdi dir="ltr">maskable</bdi>.</li>
+          <li>سلّم ملف iOS المربع وطبقات Android إلى مشروعَي التطبيق، وراجع نتائج القص على الأجهزة.</li>
+          <li>بعد نشر صورة المشاركة في المسار المعتمد، استخدم رابط <bdi dir="ltr">HTTPS</bdi> كاملًا في <bdi dir="ltr">og:image</bdi> واختبر معاينة الرابط.</li>
+        </ol>
+        <div class="action-row"><a class="button" href="web/faifa-favicon.ico" download>تنزيل ICO</a><a class="button" href="web/faifa-manifest.example.webmanifest" download>ملف بيان PWA كمثال</a><a class="button" href="sources/build-icons.py" download>مصدر توليد الأيقونات</a></div>
+      </div>
+      <details class="settings"><summary>مثال ربط ملفات الموقع</summary><pre><code>&lt;link rel="icon" href="/assets/platform/faifa-favicon-32.png" sizes="32x32" type="image/png"&gt;
+&lt;link rel="apple-touch-icon" href="/assets/platform/faifa-apple-touch-180.png" sizes="180x180"&gt;
+&lt;meta property="og:image" content="https://faifa.app/assets/platform/faifa-og-1200x630.png"&gt;
+&lt;meta property="og:image:width" content="1200"&gt;
+&lt;meta property="og:image:height" content="630"&gt;</code></pre><p class="hint">المسارات تمثيلية وتُستبدل بمسارات النشر المعتمدة. <a href="https://web.dev/learn/pwa/web-app-manifest">دليل إعداد بيان PWA</a></p></details>
+      <p class="hint">المرجع المرفق محفوظ في <a href="../../references/faifa-mark-reference.png">ملف الأيقونة الأصلي</a>. ملفات لأغراض المعاينة داخل الحزمة، ويمر استخدامها في المتاجر والموقع بمراجعة المالك.</p>
+    </section>
+  </div>
+</main>
+<footer><div class="shell"><a href="../../index.html">العودة إلى دليل الهوية</a> · <a href="https://faifa.app/">موقع دليل جبال فيفاء</a></div></footer>
+<script>
+  const mask = document.getElementById('android-mask');
+  const choices = document.querySelectorAll('[data-mask]');
+  choices.forEach((button) => {
+    button.addEventListener('click', () => {
+      mask.dataset.shape = button.dataset.mask;
+      choices.forEach((choice) => choice.setAttribute('aria-pressed', String(choice === button)));
+    });
+  });
+</script>
+</body>
+</html>

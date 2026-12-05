@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a2e22">
+  <title>رحلة المنتج في المتجرين · دليل جبال فيفاء</title>
+  <link rel="stylesheet" href="../fonts/plex.css">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: 1rem/1.68 var(--faifa-font-ar); color: var(--faifa-text); background: var(--faifa-canvas); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.25; }
+    a { color: var(--faifa-forest-700); text-underline-offset: .23em; }
+    a:focus-visible { outline: 3px solid #85520e; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    [lang=en] { font-family: var(--faifa-font-latn); }
+    .wrap { inline-size: min(1180px, calc(100% - 44px)); margin-inline: auto; }
+    .top { background: white; border-block-end: 1px solid var(--faifa-divider); }
+    .top .wrap, .top-links, .store-head, .jump, .sources { display: flex; align-items: center; flex-wrap: wrap; }
+    .top .wrap { min-block-size: 61px; justify-content: space-between; column-gap: 20px; padding-block: 6px; }
+    .top-links { column-gap: 16px; }
+    .top a, .jump a, .store-head > a { min-block-size: 44px; display: inline-flex; align-items: center; }
+    .top a { font-size: .94rem; font-weight: 600; }
+    .top .brand { gap: 8px; font-weight: 700; text-decoration: none; }
+    .brand img { inline-size: 34px; block-size: 34px; border-radius: 8px; }
+    .hero { padding-block: clamp(44px, 8vw, 87px); background: linear-gradient(270deg,#0a2e22,#0a2e22d9), url('visual/terraces-pattern.svg') center / cover; color: #f8f6f1; }
+    .hero h1 { margin-block: 6px 10px; font-size: clamp(2.4rem, 7.4vw, 5.15rem); }
+    .hero p { max-inline-size: 60ch; color: #eef2ee; font-size: clamp(1rem, 1.9vw, 1.16rem); }
+    .hero .eyebrow { color: #e9c98e; font-weight: 700; font-size: .93rem; }
+    .jump { gap: 0 18px; padding-block: 6px; border-block-end: 1px solid var(--faifa-divider); }
+    .jump a { font-weight: 700; }
+    .store { padding-block: 27px 34px; scroll-margin-block-start: 12px; }
+    .store + .store { border-block-start: 1px solid var(--faifa-divider); }
+    .store-head { justify-content: space-between; align-items: end; gap: 7px 20px; margin-block-end: 16px; }
+    .store-head h2 { font-size: clamp(1.8rem, 4.1vw, 2.65rem); }
+    .store-head p { color: var(--faifa-text-muted); }
+    .store-head > a { border: 1px solid #c4cfc6; border-radius: 9px; padding-inline: 12px; background: #fff; font-weight: 600; text-decoration: none; }
+    .store-head > a:hover { text-decoration: underline; }
+    .gallery { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); align-items: stretch; gap: 14px; }
+    .frame { min-inline-size: 0; display: flex; flex-direction: column; border: 1px solid var(--faifa-divider); border-radius: 13px; overflow: hidden; background: white; }
+    .screen { display: grid; place-content: stretch; aspect-ratio: 9 / 13; overflow: hidden; background: #203129; }
+    .image-link { min-block-size: 0; display: grid; grid-template-rows: minmax(0,1fr); }
+    .image-link:focus-visible { outline: 3px solid #e9c98e; outline-offset: -3px; }
+    .screen img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
+    .fallback { display: grid; place-content: center; color: #f8f6f1; padding: 10px; text-align: center; }
+    .fallback:focus-visible { outline-color: #e9c98e; outline-offset: -3px; }
+    .caption { display: grid; gap: 6px; padding: 12px 14px 15px; }
+    .caption h3 { font-size: 1.08rem; }
+    .caption p { font-size: .91rem; color: var(--faifa-text-muted); }
+    .review { padding: 17px 21px 19px; margin-block: 2px 36px; border: 1px solid var(--faifa-divider); border-inline-start: 4px solid #a87632; border-radius: 10px; background: #fff; }
+    .review h2 { font-size: 1.2rem; margin-block-end: 5px; }
+    .review p { max-inline-size: 82ch; color: var(--faifa-text-muted); }
+    .sources { gap: 4px 15px; margin-block-start: 8px; font-size: .91rem; }
+    @media (max-width: 920px) { .gallery { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+    @media (max-width: 620px) {
+      .wrap { inline-size: calc(100% - 24px); }
+      .gallery { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+      .store-head { align-items: start; }
+      .caption { padding: 9px 10px 11px; }
+      .caption h3 { font-size: .98rem; }
+      .caption p { font-size: .84rem; }
+    }
+    @media print { .top, .jump { display: none; } .frame { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a href="../index.html" class="brand"><img src="../references/faifa-mark-reference.png" alt="">دليل جبال فيفاء</a>
+      <nav class="top-links" aria-label="صفحات مرتبطة"><a href="product.html">نظام هوية المنتج</a><a href="digital.html">المكوّنات الرقمية</a></nav>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">جبال فيفاء · <bdi lang="en" dir="ltr">Faifa Mountains</bdi></p>
+      <h1>رحلة المنتج في المتجرين</h1>
+      <p>تُظهر اللقطات المنشورة ما يراه الزائر عند التعرّف على التطبيق، من مدخل الدليل والخريطة إلى الصور والخدمات. تظهر الصور بترتيب كل متجر عند الاتصال.</p>
+    </div>
+  </div>
+  <main class="wrap">
+    <nav aria-label="اختر متجر التطبيقات" class="jump">
+      <a href="#ios" lang="en" dir="ltr">App Store</a>
+      <a href="#android" lang="en" dir="ltr">Google Play</a>
+    </nav>
+    <section id="ios" class="store" aria-labelledby="ios-title">
+      <header class="store-head">
+        <div><h2 id="ios-title"><bdi lang="en" dir="ltr">App Store</bdi></h2><p>سبع لقطات منشورة لـ<bdi lang="en" dir="ltr">iPhone</bdi> · الإصدار المتاح <bdi dir="ltr">1.1.0</bdi></p></div>
+        <a href="https://apps.apple.com/sa/app/id6830892124?l=ar">افتح صفحة التطبيق في المتجر السعودي</a>
+      </header>
+      <div class="gallery">
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/da/85/9e/da859e5e-a3fb-44bf-162c-6e53b9d23b58/01.png/320x480bb.jpg" aria-label="معاينة الصورة · مدخل التطبيق">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/da/85/9e/da859e5e-a3fb-44bf-162c-6e53b9d23b58/01.png/320x480bb.jpg" alt="مدخل التطبيق كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://apps.apple.com/sa/app/id6830892124?l=ar" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>مدخل التطبيق</h3><p>يجمع الغلاف المشهد الجبلي واسم التطبيق، وتظهر فئات التصفّح أسفل المشهد.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/22/a7/ca/22a7ca3b-8b17-4045-fa16-1cc0ced07bf1/02.png/320x480bb.jpg" aria-label="معاينة الصورة · معرض الصور">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/22/a7/ca/22a7ca3b-8b17-4045-fa16-1cc0ced07bf1/02.png/320x480bb.jpg" alt="معرض الصور كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://apps.apple.com/sa/app/id6830892124?l=ar" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>معرض الصور</h3><p>تأخذ صور المكان الحيّز الأكبر. يظهر اسم المعرض فوق شبكة اللقطات.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/09/8e/e6098e95-3251-ee95-4f95-8f6e1331585a/03.png/320x480bb.jpg" aria-label="معاينة الصورة · أداة الشاشة الرئيسية">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e6/09/8e/e6098e95-3251-ee95-4f95-8f6e1331585a/03.png/320x480bb.jpg" alt="أداة الشاشة الرئيسية كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://apps.apple.com/sa/app/id6830892124?l=ar" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>أداة الشاشة الرئيسية</h3><p>تجمع الأداة الطقس ووقت الصلاة والتاريخ الهجري في مساحة واحدة على iPhone.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d4/c8/fd/d4c8fd1a-fd0b-3c34-9993-0137f52cf24d/04.png/320x480bb.jpg" aria-label="معاينة الصورة · فيفاء على الخريطة">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d4/c8/fd/d4c8fd1a-fd0b-3c34-9993-0137f52cf24d/04.png/320x480bb.jpg" alt="فيفاء على الخريطة كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://apps.apple.com/sa/app/id6830892124?l=ar" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>فيفاء على الخريطة</h3><p>تظهر العلامات الملوّنة فوق الخريطة وتليها قائمة بالأماكن والخدمات.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/31/ce/90/31ce9068-37d6-4ace-8c45-1303921becb3/05.png/320x480bb.jpg" aria-label="معاينة الصورة · المطاعم والمشاريع">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/31/ce/90/31ce9068-37d6-4ace-8c45-1303921becb3/05.png/320x480bb.jpg" alt="المطاعم والمشاريع كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://apps.apple.com/sa/app/id6830892124?l=ar" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>المطاعم والمشاريع</h3><p>تفصل مرشحات الفئات بين أنواع الأنشطة وتعرض الأسماء والصور في صفوف.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ec/10/24/ec102493-0074-83e8-4edf-bfceafcb1f3a/06.png/320x480bb.jpg" aria-label="معاينة الصورة · الخدمات العامة">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ec/10/24/ec102493-0074-83e8-4edf-bfceafcb1f3a/06.png/320x480bb.jpg" alt="الخدمات العامة كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://apps.apple.com/sa/app/id6830892124?l=ar" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>الخدمات العامة</h3><p>تظهر أرقام الطوارئ تحت عنوان مستقل، وتليها فئات الخدمات العامة.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2d/c0/fe/2dc0fe01-570a-cb2a-da7f-6c6ea27e8667/07.png/320x480bb.jpg" aria-label="معاينة الصورة · حكاية الجبل">
+                <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2d/c0/fe/2dc0fe01-570a-cb2a-da7f-6c6ea27e8667/07.png/320x480bb.jpg" alt="حكاية الجبل كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://apps.apple.com/sa/app/id6830892124?l=ar" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>حكاية الجبل</h3><p>تفتتح صورة الجبال صفحة التراث والثقافة، ويظهر بعدها محتوى منظم للقراءة.</p></div>
+          </article>
+      </div>
+    </section>
+    <section id="android" class="store" aria-labelledby="android-title">
+      <header class="store-head">
+        <div><h2 id="android-title"><bdi lang="en" dir="ltr">Google Play</bdi></h2><p>سبع لقطات منشورة لـ<bdi lang="en" dir="ltr">Android</bdi> · الإصدار المتاح <bdi dir="ltr">1.1.0</bdi></p></div>
+        <a href="https://play.google.com/store/apps/details?id=com.fifaguide.app&amp;hl=ar&amp;gl=SA">افتح صفحة التطبيق في المتجر السعودي</a>
+      </header>
+      <div class="gallery">
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://play-lh.googleusercontent.com/hs_5Jfpk3390dLsF4GID5n7n0inEKCUQ0ZPi0hoO11HlsM4S5wa_HiRCc96fACLuSqqvJZxjWs6qHffWAGSSaw=w560" aria-label="معاينة الصورة · صور فيفاء">
+                <img src="https://play-lh.googleusercontent.com/hs_5Jfpk3390dLsF4GID5n7n0inEKCUQ0ZPi0hoO11HlsM4S5wa_HiRCc96fACLuSqqvJZxjWs6qHffWAGSSaw=w560" alt="صور فيفاء كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://play.google.com/store/apps/details?id=com.fifaguide.app&amp;hl=ar&amp;gl=SA" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>صور فيفاء</h3><p>يحصل المشهد الفوتوغرافي على المساحة الأكبر في المعرض.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://play-lh.googleusercontent.com/ipwgmlcrAItXonmEkrTrFguAFvDg_RcPw-fqHjYoDxNy0Q7rZy28yueAVoPh1A51CVYrx9N-y8I2oq-4beDNlQ=w560" aria-label="معاينة الصورة · مدخل الدليل">
+                <img src="https://play-lh.googleusercontent.com/ipwgmlcrAItXonmEkrTrFguAFvDg_RcPw-fqHjYoDxNy0Q7rZy28yueAVoPh1A51CVYrx9N-y8I2oq-4beDNlQ=w560" alt="مدخل الدليل كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://play.google.com/store/apps/details?id=com.fifaguide.app&amp;hl=ar&amp;gl=SA" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>مدخل الدليل</h3><p>تجمع الصفحة الرئيسية الأقسام التي يحتاجها الزائر. يعرّف المشهد الافتتاحي بالمكان.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://play-lh.googleusercontent.com/O2_ccmQgfpp2mmCUfyZYtBd28JRSnlcz1RPIFK3z0ceMK02l6W-abgvr_WzkxXHRhso8TgpUBLIdodHq3OZRGiY=w560" aria-label="معاينة الصورة · الخدمات العامة">
+                <img src="https://play-lh.googleusercontent.com/O2_ccmQgfpp2mmCUfyZYtBd28JRSnlcz1RPIFK3z0ceMK02l6W-abgvr_WzkxXHRhso8TgpUBLIdodHq3OZRGiY=w560" alt="الخدمات العامة كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://play.google.com/store/apps/details?id=com.fifaguide.app&amp;hl=ar&amp;gl=SA" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>الخدمات العامة</h3><p>تعرض قائمة مختصرة أنواع الخدمات بترتيب متّسق.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://play-lh.googleusercontent.com/arY8UXWeXzzBFGKO_7RVhd_8U5WXE9QGlsltIEGWOB453Z_VDV-BtnTmHZJA9uOM2rZ2iZl44DLLUklMh-Kh=w560" aria-label="معاينة الصورة · تراث المكان">
+                <img src="https://play-lh.googleusercontent.com/arY8UXWeXzzBFGKO_7RVhd_8U5WXE9QGlsltIEGWOB453Z_VDV-BtnTmHZJA9uOM2rZ2iZl44DLLUklMh-Kh=w560" alt="تراث المكان كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://play.google.com/store/apps/details?id=com.fifaguide.app&amp;hl=ar&amp;gl=SA" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>تراث المكان</h3><p>يجمع المحتوى المقروء بين عنوان واضح وصورة مرتبطة بالمعلَم.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://play-lh.googleusercontent.com/UtQgE1LQJWpAUMQ4p_xA7RZE0yWVS6IbQRyqZqjcR9gtx5yZOIml_DZKUXbnuxVNmYyz3EhvtZ2vndrwb9OwEQ=w560" aria-label="معاينة الصورة · الأعمال المحلية">
+                <img src="https://play-lh.googleusercontent.com/UtQgE1LQJWpAUMQ4p_xA7RZE0yWVS6IbQRyqZqjcR9gtx5yZOIml_DZKUXbnuxVNmYyz3EhvtZ2vndrwb9OwEQ=w560" alt="الأعمال المحلية كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://play.google.com/store/apps/details?id=com.fifaguide.app&amp;hl=ar&amp;gl=SA" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>الأعمال المحلية</h3><p>تُظهر قائمة المطاعم والمقاهي الأسماء والفئات والصور في مساحة منظّمة.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://play-lh.googleusercontent.com/4DAJun5bGSpBPHdXnmfFbDVwlBphleV4zZZJb3osLF57SG-qTE3GMXiMmQFccfzvg6V1Ke_BIc9yJ1wpRnj53g=w560" aria-label="معاينة الصورة · الطقس والمواقيت">
+                <img src="https://play-lh.googleusercontent.com/4DAJun5bGSpBPHdXnmfFbDVwlBphleV4zZZJb3osLF57SG-qTE3GMXiMmQFccfzvg6V1Ke_BIc9yJ1wpRnj53g=w560" alt="الطقس والمواقيت كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://play.google.com/store/apps/details?id=com.fifaguide.app&amp;hl=ar&amp;gl=SA" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>الطقس والمواقيت</h3><p>تجمع بطاقات المعلومات اليومية بيانات سريعة القراءة في الصفحة.</p></div>
+          </article>
+          <article class="frame">
+            <div class="screen">
+              <a class="image-link" href="https://play-lh.googleusercontent.com/VfempLVOocdsQWLTY28mAlU-RIpysQ_D2SeJPu1Zw_hT2yNHUYvfSkCKJTP5kqb9ppxcUWlLi8bY3YE05OXY63E=w560" aria-label="معاينة الصورة · الخريطة">
+                <img src="https://play-lh.googleusercontent.com/VfempLVOocdsQWLTY28mAlU-RIpysQ_D2SeJPu1Zw_hT2yNHUYvfSkCKJTP5kqb9ppxcUWlLi8bY3YE05OXY63E=w560" alt="الخريطة كما يظهر في لقطة المتجر" loading="lazy" referrerpolicy="no-referrer">
+              </a>
+              <a class="fallback" href="https://play.google.com/store/apps/details?id=com.fifaguide.app&amp;hl=ar&amp;gl=SA" hidden>شاهد الصور في المتجر</a>
+            </div>
+            <div class="caption"><h3>الخريطة</h3><p>تدعم الخريطة الانتقال من التعرّف على المكان إلى تحديد موقعه.</p></div>
+          </article>
+      </div>
+    </section>
+    <aside class="review" aria-labelledby="review-title">
+      <h2 id="review-title">مصدر اللقطات وبيانات التحقق</h2>
+      <p>تؤخذ أرقام الإصدار من بيانات المتجرين العامة. تُستخدم الصور مرجعًا بصريًا منفصلًا كما نُشرت في المتجر. بيانات نسخة التطبيق المحلية على <bdi lang="en" dir="ltr">Mac</bdi> هي <bdi dir="ltr">1.1.0 (21)</bdi>، وتعذّر التقاط واجهتها أثناء الفحص.</p>
+      <div class="sources"><a href="https://itunes.apple.com/lookup?id=6830892124&amp;country=sa">بيانات إصدار Apple</a><a href="https://play.google.com/store/apps/details?id=com.fifaguide.app&amp;hl=ar&amp;gl=SA">بيانات Google Play</a><a href="product.html">الرحلات الفعلية في الدليل</a></div>
+    </aside>
+  </main>
+  <script>
+    for (const image of document.querySelectorAll('.image-link img')) {
+      const showFallback = () => {
+        image.parentElement.hidden = true;
+        image.parentElement.nextElementSibling.hidden = false;
+      };
+      if (image.complete && !image.naturalWidth) showFallback();
+      else image.addEventListener('error', showFallback, { once: true });
+    }
+  </script>
+</body>
+</html>

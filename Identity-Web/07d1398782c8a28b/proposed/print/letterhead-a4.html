@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ورق المراسلات A4 · دليل جبال فيفاء</title>
+<link rel="stylesheet" href="print-kit.css">
+<style>@page { size: 216mm 303mm; margin: 0; }</style>
+<script src="edit.js" defer></script>
+</head>
+<body class="letterhead">
+<header class="view-header">
+  <a href="index.html">العودة إلى مكتبة الطباعة</a>
+  <h1>ورق المراسلات</h1>
+  <p>قالب مقترح · <bdi class="measure">A4 · 210 × 297 mm</bdi> بعد القص</p>
+</header>
+<main class="workspace">
+  <div class="controls">
+    <button class="primary" id="print-proof" type="button">طباعة أو حفظ PDF</button>
+    <button id="reset-example" type="button">استعادة المثال</button>
+    <label class="guides-control"><input type="checkbox" id="guides"> إظهار حدود القص والأمان</label>
+  </div>
+  <p class="instructions">اضغط على بيانات المخاطبة أو نص الخطاب لتحريرها. احتفظ بالمحتوى في صفحة واحدة، وراجع معاينة الطباعة قبل الحفظ.</p>
+  <p id="print-status" aria-live="polite"></p>
+  <div class="stage">
+    <figure class="paper-figure">
+      <div class="paper-frame">
+        <article class="sheet letter-page" aria-label="وجه ورق المراسلات">
+          <header class="letter-band">
+            <img class="contours" src="../visual/terraces-pattern.svg" alt="">
+            <img class="brand-logo" src="../logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg" alt="دليل جبال فيفاء">
+            <p class="band-note">المراسلات</p>
+          </header>
+          <section class="letter-content">
+            <dl class="letter-details">
+              <div><dt>إلى</dt><dd contenteditable="plaintext-only" role="textbox" aria-label="اسم الجهة" data-field="recipient" data-max="38">[اسم الجهة أو المستلم]</dd></div>
+              <div><dt>التاريخ</dt><dd contenteditable="plaintext-only" role="textbox" aria-label="التاريخ" data-field="date" data-max="20">[يوم / شهر / سنة]</dd></div>
+              <div><dt>المرجع</dt><dd contenteditable="plaintext-only" role="textbox" aria-label="مرجع الخطاب" data-field="reference" data-max="28">[مرجع الخطاب]</dd></div>
+            </dl>
+            <h2 class="letter-title" contenteditable="plaintext-only" role="textbox" aria-label="موضوع الخطاب" data-field="subject" data-max="62">مقترح للتعاون مع دليل جبال فيفاء</h2>
+            <p class="letter-copy" contenteditable="plaintext-only" role="textbox" aria-label="نص الخطاب" aria-multiline="true" data-field="body" data-multiline data-max="900" data-lines="14">السلام عليكم ورحمة الله وبركاته،
+
+يسعدنا التواصل معكم لمناقشة سبل إتاحة معلومات تساعد أهالي فيفاء وزوّارها على التعرّف إلى الأماكن والخدمات المحلية. نرجو تزويدنا باسم المشروع ووسيلة التواصل المناسبة لاستكمال التنسيق.
+
+مع التحية،</p>
+            <p class="letter-sign" contenteditable="plaintext-only" role="textbox" aria-label="اسم المرسل وصفته" aria-multiline="true" data-field="signature" data-multiline data-max="62" data-lines="2">[اسم المرسل وصفته]</p>
+          </section>
+          <footer class="letter-footer">
+            <strong>دليل جبال فيفاء</strong>
+            <div class="contact" dir="ltr"><a href="https://faifa.app/">faifa.app</a><a href="mailto:info@faifa.app">info@faifa.app</a></div>
+          </footer>
+        </article>
+      </div>
+      <figcaption>وجه واحد · نزف 3 مم حول القص</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

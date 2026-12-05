@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بطاقة التواصل · دليل جبال فيفاء</title>
+<link rel="stylesheet" href="print-kit.css">
+<style>@page { size: 91mm 61mm; margin: 0; }</style>
+<script src="edit.js" defer></script>
+</head>
+<body class="business">
+<header class="view-header">
+  <a href="index.html">العودة إلى مكتبة الطباعة</a>
+  <h1>بطاقة تواصل للأعمال</h1>
+  <p>قالب مقترح بوجهين · <bdi class="measure">85 × 55 mm</bdi> بعد القص</p>
+</header>
+<main class="workspace">
+  <div class="controls">
+    <button class="primary" id="print-proof" type="button">طباعة أو حفظ PDF</button>
+    <button id="reset-example" type="button">استعادة المثال</button>
+    <label class="guides-control"><input type="checkbox" id="guides"> إظهار حدود القص والأمان</label>
+  </div>
+  <p class="instructions">عدّل اسم الممثل وصفته على الظهر قبل الطباعة. البريد والموقع هما عنوانا التواصل العام للدليل.</p>
+  <p id="print-status" aria-live="polite"></p>
+  <div class="stage">
+    <figure class="paper-figure">
+      <div class="paper-frame">
+        <article class="sheet business-front" aria-label="وجه بطاقة التواصل">
+          <img class="contours" src="../visual/terraces-pattern.svg" alt="">
+          <img class="brand-logo" src="../logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg" alt="دليل جبال فيفاء">
+          <div class="front-line">دليل محلي لفيفاء</div>
+        </article>
+      </div>
+      <figcaption>الوجه</figcaption>
+    </figure>
+    <figure class="paper-figure">
+      <div class="paper-frame">
+        <article class="sheet business-back" aria-label="ظهر بطاقة التواصل">
+          <img class="brand-logo" src="../logos/svg/faifa-symbol-light-surface-proposal.svg" alt="">
+          <h2 class="person" contenteditable="plaintext-only" role="textbox" aria-label="اسم الممثل" data-field="name" data-max="24">[اسم الممثل]</h2>
+          <p class="position" contenteditable="plaintext-only" role="textbox" aria-label="الصفة الوظيفية" data-field="position" data-max="36">[الصفة الوظيفية]</p>
+          <span class="small-mark" aria-hidden="true"></span>
+          <p class="contact" dir="ltr"><a href="mailto:info@faifa.app">info@faifa.app</a></p>
+          <p class="contact" dir="ltr"><a href="https://faifa.app/">faifa.app</a></p>
+        </article>
+      </div>
+      <figcaption>الظهر</figcaption>
+    </figure>
+  </div>
+</main>
+</body>
+</html>

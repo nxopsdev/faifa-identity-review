@@ -1,0 +1,91 @@
+{
+  "brand": "دليل جبال فيفاء",
+  "version": "1.7",
+  "date": "2026-12-05",
+  "status": "review",
+  "assetRegister": "asset-register.csv",
+  "entry": "START-HERE.html",
+  "library": "index.html",
+  "ownerPresentation": "proposed/presentation/faifa-owner-review.pdf",
+  "referenceCard": "faifa-identity-card.pdf",
+  "productEvidence": {
+    "website": "https://faifa.app/",
+    "storeVersion": "1.1.0",
+    "storeReleaseDate": "2026-12-02",
+    "installedMacBuild": "21; app process observed; UI capture unavailable"
+  },
+  "moonCampaign": {
+    "entry": "proposed/moon.html",
+    "status": "proposed",
+    "photoPolicy": "https://faifa.app/privacy.html",
+    "formats": {
+      "cover": "proposed/moon/faifa-moon-cover.png",
+      "story": "proposed/moon/faifa-moon-story.png",
+      "post": "proposed/moon/faifa-moon-post.png"
+    },
+    "photos": [
+      {
+        "credit": "Eyad",
+        "source": "https://faifa.app/p/phe00b09bad554"
+      },
+      {
+        "credit": "Mlk.",
+        "source": "https://faifa.app/p/ph125910638577"
+      },
+      {
+        "credit": "Ayoub alfaifi",
+        "source": "https://faifa.app/p/ph6fb1f745bdc4"
+      },
+      {
+        "credit": "Zainab",
+        "source": "https://faifa.app/p/phebf9fb9963bf"
+      },
+      {
+        "credit": "سالم العبدلي",
+        "source": "https://faifa.app/p/phcc2b3973dc6e"
+      },
+      {
+        "credit": "داحـم",
+        "source": "https://faifa.app/p/ph43713cfe752a"
+      }
+    ]
+  },
+  "downloads": [
+    {
+      "path": "downloads/faifa-core-marks.zip",
+      "files": 9,
+      "bytes": 675609,
+      "sha256": "f0a4e06d70e8baaae76fcfcb98eea4708e67499d61d88d393ca13e4754983a32"
+    },
+    {
+      "path": "downloads/faifa-logos.zip",
+      "files": 51,
+      "bytes": 1077434,
+      "sha256": "9788c05885ec3afaeca8487c31b15259c88c66d8d27617d20a02b329835a3dec"
+    },
+    {
+      "path": "downloads/faifa-platform-assets.zip",
+      "files": 16,
+      "bytes": 1218954,
+      "sha256": "85beb5fa62fa4efb298cdef032a80821b12e2ad4379f1b0fdc0e9d7429c7283d"
+    }
+  ],
+  "verification": {
+    "local": [
+      "archive integrity",
+      "relative links",
+      "asset hashes",
+      "responsive and keyboard checks"
+    ],
+    "ownerApproval": [
+      "vector master and proposed variants",
+      "media rights by channel",
+      "actual platform integration and printed proofs"
+    ]
+  },
+  "identity": {
+    "source": "references/faifa-mark-reference.png",
+    "sourceType": "attached PNG; visibly corresponds to published badge",
+    "artwork": "proposed redraws; archive contains no original vector master"
+  }
+}

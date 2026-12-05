@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A2E22">
+  <title>قوالب دليل جبال فيفاء</title>
+  <link rel="stylesheet" href="../fonts/plex.css">
+  <style id="template-styles">
+    :root {
+      color-scheme: light;
+      --pine: #0a2e22;
+      --green: #0f4a36;
+      --gold: #d9b26f;
+      --fog: #f8f6f1;
+      --ink: #14231d;
+      --muted: #5a6761;
+      --line: #d8dfd8;
+      --photo: url('../previews/owner-cover.jpg');
+      font-family: 'IBM Plex Sans Arabic', Tahoma, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fog); color: var(--ink); line-height: 1.75; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { text-wrap: balance; }
+    a { color: var(--green); text-underline-offset: .24em; }
+    a:focus-visible, button:focus-visible, [contenteditable]:focus-visible { outline: 3px solid #85520e; outline-offset: 4px; }
+    button { font: inherit; cursor: pointer; }
+    img { display: block; max-inline-size: 100%; }
+    [hidden] { display: none !important; }
+    .wrap { inline-size: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .mast {
+      padding-block: clamp(36px, 6vw, 72px);
+      color: var(--fog);
+      background-color: #06231a;
+      background-image: linear-gradient(270deg,#06231a 0%,#08291efa 32%,#08291ec9 56%,#08291e19 100%), var(--photo, none);
+      background-position: center, center 41%;
+      background-size: cover;
+    }
+    .mast-inner { border-inline-start: 3px solid var(--gold); padding-inline-start: clamp(14px, 3vw, 27px); }
+    .mast p { max-inline-size: 58ch; }
+    .mast .project { display: flex; align-items: center; gap: 10px; color: #f6e7c8; font-weight: 600; }
+    .mast .project img { inline-size: 36px; block-size: 36px; border-radius: 9px; }
+    .mast h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.17; margin-block: 12px 10px; }
+    .mast .intro { color: #e4ebe5; }
+    .bar { display: grid; gap: 7px; padding-block: 13px; border-block-end: 1px solid var(--line); }
+    .jump { display: flex; flex-wrap: wrap; gap: 5px 7px; }
+    .jump a { min-block-size: 44px; display: inline-flex; align-items: center; padding: 5px 12px; border: 1px solid #bcc9bc; border-radius: 8px; text-decoration: none; font-size: .91rem; font-weight: 600; }
+    .jump a:hover, .jump a:active { background: #e8eee7; text-decoration: underline; }
+    .edit { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .edit p { font-size: .86rem; color: var(--muted); }
+    .edit button { color: var(--green); min-block-size: 44px; padding: 6px 12px; border-radius: 8px; border: 1px solid #8ca193; background: #fff; }
+    .edit button[aria-pressed='true'] { color: #fff; background: var(--green); border-color: var(--green); }
+    .section-heading { display: grid; gap: 4px; margin-block: 34px 14px; }
+    .section-heading p { color: var(--muted); font-size: .93rem; }
+    .section-title { font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.22; scroll-margin-block-start: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .template { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+    .sample { padding: clamp(9px, 2.4vw, 24px); display: grid; place-items: center; background: linear-gradient(150deg,#edf0e9,#e2e9e1); }
+    .template header { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-block-end: 10px; }
+    .info { padding: 16px 20px 19px; }
+    .info h3 { font-size: 1.19rem; line-height: 1.35; }
+    .size { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+    .info dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 12px; margin: 0; font-size: .88rem; }
+    .info dt { color: var(--green); font-weight: 700; }
+    .info dd { margin: 0; color: var(--muted); }
+    .graphic { overflow: hidden; position: relative; inline-size: 100%; display: grid; container-type: inline-size; isolation: isolate; }
+    .graphic p { font-size: 3.8cqi; line-height: 1.6; }
+    .graphic .art-title { font-size: 8cqi; line-height: 1.23; font-weight: 700; text-wrap: balance; }
+    .site-photo [contenteditable]:focus-visible, .photo [contenteditable]:focus-visible, .merchant [contenteditable]:focus-visible, .a6 [contenteditable]:focus-visible { outline-color: var(--gold); }
+    .photo { background-image: linear-gradient(0deg, rgba(5, 31, 22, .95) 0%, rgba(5, 31, 22, .8) 34%, rgba(5, 31, 22, .32) 71%), var(--photo, none); background-size: cover; background-position: center; color: var(--fog); }
+    .sample .photo, .preview-stage .photo { background-color: var(--pine); }
+    .mark { inline-size: 12%; min-inline-size: 25px; max-inline-size: 56px; aspect-ratio: 1; border: 1px solid rgba(248, 246, 241, .38); border-radius: 16%; }
+    .gold { color: var(--gold); }
+    .art-action { display: inline-flex; align-items: center; align-self: flex-start; inline-size: fit-content; max-inline-size: 100%; background: var(--gold); color: var(--pine); border-radius: .42em; padding: .27em .75em .32em; font-size: 3.8cqi; font-weight: 700; }
+    .avatar-backing { inline-size: min(58%, 200px); aspect-ratio: 1; border-radius: 50%; outline: 1px solid var(--pine); outline-offset: 6px; overflow: hidden; background: var(--pine); }
+    .avatar-backing img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+    .cover { aspect-ratio: 3; justify-items: center; background-image: linear-gradient(0deg, rgba(5, 31, 22, .95), rgba(5, 31, 22, .62) 49%, rgba(5, 31, 22, .34)), var(--photo, none); background-position: center 45%; text-align: center; }
+    .cover .cover-contents { display: grid; place-items: center; align-content: center; gap: 1cqi; inline-size: min(66%, 640px); }
+    .cover .mark { max-inline-size: 52px; }
+    .cover .art-title { font-size: clamp(.88rem, 5.35cqi, 3.8rem); }
+    .cover p { font-size: clamp(.66rem, 2.35cqi, 1.3rem); }
+    .square { aspect-ratio: 1; }
+    .portrait { aspect-ratio: 9 / 16; max-inline-size: 290px; background-position: 52% center; }
+    .art-inner { padding: 8cqi; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 4cqi; }
+    .art-copy { display: grid; gap: 2.4cqi; }
+    .square .art-copy { max-inline-size: 88%; }
+    .portrait .art-inner { padding-block: 24.9cqi; }
+    .portrait .art-title { font-size: 10cqi; }
+    .portrait p, .portrait .art-action { font-size: 5cqi; }
+    .merchant { background: var(--pine); color: var(--fog); }
+    .merchant::after { content: ''; position: absolute; z-index: -1; inset: 35% 46% 0 -18%; border-inline-start: 2px solid var(--gold); border-block-start: 2px solid var(--gold); border-start-start-radius: 65%; transform: rotate(24deg); opacity: .4; }
+    .site-photo.merchant.merchant-campaign::before { background: none; }
+    .merchant-campaign { grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); background: linear-gradient(150deg,#123d2e 0%,#0a2e22 48%,#06231a 100%); }
+    .merchant-campaign::after { display: none; }
+    .campaign-content { display: grid; grid-template-rows: auto 1fr auto; gap: 4cqi; padding: 6.1cqi 6.2cqi 6.5cqi 1cqi; min-inline-size: 0; }
+    .campaign-header { display: flex; align-items: center; gap: 1.8cqi; font-size: 3cqi; font-weight: 600; color: #f4e6ca; }
+    .merchant-campaign .mark, .offer .mark { inline-size: 9cqi; min-inline-size: 0; max-inline-size: none; flex: none; }
+    .campaign-message { display: grid; align-content: center; gap: 2.1cqi; }
+    .campaign-message p { max-inline-size: 27ch; }
+    .merchant-campaign .art-title { font-size: 7.9cqi; line-height: 1.15; color: #fffdf7; }
+    .campaign-message .gold { font-size: 3.45cqi; font-weight: 600; }
+    .campaign-message .campaign-summary { font-size: 3.7cqi; color: #e8eee7; }
+    .campaign-action { display: grid; justify-items: start; gap: 1.1cqi; }
+    .campaign-action .art-action { gap: 1.1cqi; font-size: 3.65cqi; }
+    .campaign-action .campaign-link { color: #f4e6ca; font: 500 2.9cqi/1.3 'IBM Plex Sans', Arial, sans-serif; }
+    .campaign-photo { position: relative; isolation: isolate; min-inline-size: 0; margin: 7cqi 0 6.5cqi 5.5cqi; border: 1px solid #b58f5a; border-radius: 18cqi 18cqi 2.5cqi 2.5cqi; overflow: hidden; background: radial-gradient(ellipse at 41% 100%, #b18b52 0 13%, #3b6852 13.4% 25%, #184b37 25.4% 38%, #32624a 38.4% 48%, #123d2e 48.4% 63%, #2a5b43 63.4% 74%, #133a2e 74.4% 87%, #0a2e22 87.4%); }
+    .campaign-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg,#06231a61,transparent 34%,transparent 85%,#06231a37); }
+    .merchant-campaign .campaign-photo .site-picture { z-index: -1; object-position: 53% 49%; }
+    .offer { background: #f1eee3; color: var(--pine); }
+    .offer-layout { display: grid; grid-template-rows: auto 1fr auto; gap: 2.9cqi; padding: 6cqi; }
+    .offer-brand { display: flex; align-items: center; justify-content: space-between; gap: 3cqi; font-size: 3.45cqi; font-weight: 600; }
+    .offer-brand .mark { border-color: #56725d; }
+    .offer-sheet { display: grid; grid-template-rows: 1fr auto; border-radius: 2.7cqi 2.7cqi 8cqi 2.7cqi; border: 1px solid #aabdac; border-block-start: .7cqi solid #af8143; background: #fffdf7; overflow: hidden; }
+    .offer-title { display: grid; align-content: center; justify-items: start; gap: 1.55cqi; padding: 5.2cqi 4.6cqi 3.6cqi; }
+    .offer-title .business-name { color: #41604e; font-size: 4cqi; font-weight: 600; }
+    .offer .art-title { font-size: 9.4cqi; line-height: 1.12; }
+    .offer-data { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 3.1cqi 4.6cqi 4.4cqi; gap: 3.7cqi; border-block-start: 1px dashed #aabdac; }
+    .offer-data > div + div { padding-inline-start: 3.3cqi; border-inline-start: 1px solid #d8dfd8; }
+    .offer-data .field-label { color: #41604e; font-size: 3.3cqi; }
+    .offer-data .field-value { font-size: 3.6cqi; font-weight: 600; }
+    .offer-end { display: flex; justify-content: space-between; align-items: center; gap: 3cqi; }
+    .offer .art-action { background: var(--green); color: var(--fog); }
+    .offer-end .offer-link { color: #41604e; font: 500 3.2cqi/1.3 'IBM Plex Sans', Arial, sans-serif; }
+    .a6 { aspect-ratio: 105 / 148; max-inline-size: 310px; background: var(--pine); color: var(--fog); }
+    .a6 .card-photo { min-block-size: 41cqi; background-color: var(--pine); background-image: var(--photo, none); background-position: center 43%; background-size: cover; }
+    .a6 .art-inner { gap: 4cqi; padding: 7cqi; }
+    .a6 .art-copy p:not(.art-title) { font-size: 4.6cqi; }
+    .a6 .address { color: var(--gold); font-size: 4.8cqi; font-weight: 600; text-decoration: none; }
+    .a6 .address:focus-visible { outline-color: var(--gold); }
+    .email { background: #fff; inline-size: 100%; max-inline-size: 455px; padding: 18px; border: 1px solid var(--line); }
+    .site-photo { isolation: isolate; }
+    .site-photo .site-picture { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--crop, center); }
+    .site-photo:not(.card-photo)::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#061c14fa 0%,#08271dde 39%,#08271d1c 76%), linear-gradient(270deg,#08271d61 0%,transparent 70%); }
+    .site-photo.site-cover::before { background: linear-gradient(0deg,#061c14f2 4%,#08271dc4 46%,#08271d33 100%); }
+    .site-cover { --crop: 50% 48%; }
+    .site-places { --crop: 52% center; }
+    .site-weather { --crop: center 45%; }
+    .site-map { --crop: 58% center; }
+    .site-map::after, .site-merchant::after { display: none; }
+    .a6 .card-photo.site-photo { position: relative; min-block-size: 41cqi; }
+    .photo-credit { margin-block-start: 12px; font-size: .85rem; color: var(--muted); }
+    .gallery-note { margin-block-start: 15px; }
+    .preview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; padding: 8px clamp(9px, 2.4vw, 24px); border-block-end: 1px solid var(--line); background: #fafbf8; }
+    .preview-controls button, .sample-download button { min-block-size: 44px; padding: 5px 9px; border: 1px solid #8ca193; border-radius: 8px; background: #fff; color: var(--green); font-size: .85rem; font-weight: 600; }
+    .preview-controls button[aria-pressed='true'] { background: var(--green); color: #fff; border-color: var(--green); }
+    .preview-controls p { flex: 1 1 100%; color: var(--muted); font-size: .82rem; }
+    .preview-trigger { min-block-size: 44px; margin-block-start: 12px; padding: 6px 11px; border: 1px solid #8ca193; border-radius: 8px; color: var(--green); background: #fff; font-weight: 600; font-size: .86rem; }
+    .preview-trigger:hover { background: #e8eee7; }
+    #template-preview { inline-size: min(830px, calc(100% - 26px)); max-block-size: calc(100% - 32px); border: 1px solid var(--line); border-radius: 16px; padding: 0; background: #fff; color: var(--ink); }
+    #template-preview::backdrop { background: #061c14be; }
+    .preview-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-block-end: 1px solid var(--line); }
+    .preview-bar h2 { font-size: clamp(1rem, 3vw, 1.4rem); }
+    .preview-bar button { min-block-size: 44px; padding-inline: 13px; border: 1px solid #8ca193; border-radius: 8px; background: #fff; color: var(--green); }
+    .preview-stage .graphic { max-inline-size: min(100%, 680px); }
+    .preview-stage .graphic.portrait, .preview-stage .graphic.a6 { max-inline-size: min(100%, 330px); }
+    #preview-source { margin: 0; padding: 10px 14px; }
+    .closing { padding-block: 22px 32px; color: var(--muted); font-size: .9rem; }
+    .closing a + a { margin-inline-start: 13px; }
+    @media (max-width: 700px) { .grid { grid-template-columns: minmax(0,1fr); } .wrap { inline-size: calc(100% - 24px); } .mast { background-position: center 48%; } }
+    @media print {
+      .bar, .preview-controls, .sample-download, .preview-trigger, #template-preview { display: none; }
+      .template { break-inside: avoid; }
+      * { print-color-adjust: exact; }
+    }
+  .edit{flex-wrap:wrap}.edit button{min-height:44px}.edit p{flex:1 1 100%}.sample [data-edit]{white-space:pre-line}#signature-status{font-size:.85rem;color:#43574b}
+  
+    .png-trigger,#png-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:7px 16px;margin:12px 0 0 8px;border:1px solid #0f4a36;border-radius:8px;color:#fff;background:#0f4a36;font:600 .91rem/1.5 'IBM Plex Sans Arabic',Tahoma,sans-serif;text-decoration:none}
+    #png-dialog{width:min(700px,calc(100% - 24px));max-height:calc(100% - 28px);overflow:auto;padding:0;border:1px solid #bccbc0;border-radius:14px;background:#fff;color:#14231d}
+    #png-dialog::backdrop{background:#061c14c9}.png-body{padding:14px 18px 18px}.png-body p{margin:4px 0;font-size:.92rem}.png-body bdi{font-family:'IBM Plex Sans',Arial,sans-serif;color:#526259}
+    #png-result{margin:12px auto 0;max-height:51vh;max-width:100%;width:auto;height:auto;border-radius:5px}#png-dialog [hidden]{display:none!important}
+    @media print{.png-trigger,#png-dialog{display:none}}
+    .lunar-feature {
+      display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+      align-items: center; gap: clamp(18px,3vw,40px); margin-block: 18px 26px;
+      padding: clamp(15px,2.3vw,28px); border: 1px solid #cbd6cd;
+      border-radius: 16px; background: #edf1eb; color: var(--pine);
+    }
+    .lunar-feature h3 { font-size: clamp(1.55rem,3vw,2.35rem); line-height: 1.25; }
+    .lunar-feature p { margin-block: 7px 12px; color: #394d40; font-size: .96rem; max-inline-size: 54ch; }
+    .lunar-feature figure { margin: 0; min-inline-size: 0; }
+    .lunar-feature figure img { inline-size: 100%; block-size: auto; border-radius: 8px; }
+    .lunar-feature figcaption { margin-block-start: 4px; color: #4a5c50; font-size: .82rem; }
+    .lunar-formats { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; }
+    .lunar-formats a { min-block-size: 44px; display: inline-flex; gap: 8px;
+      align-items: center; padding: 4px 0; font-weight: 600; font-size: .94rem; }
+    .lunar-formats a:first-child { background: var(--green); color: white; padding-inline: 14px; border-radius: 8px; text-decoration: none; }
+    .lunar-formats a:hover { text-decoration: underline; }
+    @media (max-width: 800px) {
+      .lunar-feature { grid-template-columns: minmax(0,1fr); }
+      .lunar-feature figure { grid-row: 1; }
+    }
+    @media print { .lunar-feature { break-inside: avoid; } .lunar-formats { display: none; } }
+    .contributor-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; }
+    .contributor-options legend { padding-inline: 6px; color: var(--green); font-weight: 700; }
+    .contributor-options label { display: grid; gap: 3px; min-inline-size: 0; font-size: .88rem; }
+    .contributor-options label:first-of-type, .contributor-options p { grid-column: 1 / -1; }
+    .contributor-options input { min-inline-size: 0; inline-size: 100%; min-block-size: 44px; padding: 6px; color: var(--ink); font: inherit; border: 1px solid #8ca193; border-radius: 6px; background: white; }
+    .contributor-options input::file-selector-button { margin-inline-end: 7px; padding: 4px 8px; color: var(--green); font: inherit; font-weight: 600; background: #e8eee7; border: 0; border-radius: 4px; }
+    .contributor-options p { color: var(--muted); font-size: .85rem; }
+    .contributor-options button { justify-self: start; min-block-size: 44px; padding: 5px 9px; border: 1px solid #8ca193; border-radius: 8px; background: white; color: var(--green); }
+    .contributor-credit { overflow-wrap: anywhere; }
+    .contributor-credit:empty, .site-photo .contributor-credit, .contributor-art:not(.site-photo) [data-image-credit] { display: none; }
+    @media print { .contributor-options { display: none; } }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <p class="project"><img src="../references/faifa-mark-reference.png" alt="" width="36" height="36">دليل جبال فيفاء</p>
+      <h1>مكتبة القوالب</h1>
+      <p class="intro">اختر قالبًا بحسب هدفه، وكبّر المعاينة أو جرّب تعديل النصوص قبل تجهيز المادة.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar">
+      <nav class="jump" aria-label="أقسام القوالب">
+        <a href="#social">الحسابات والمحتوى</a>
+        <a href="#merchant">أصحاب المشاريع</a>
+        <a href="#community-photos">فيفاء بعدسات أهلها</a>
+        <a href="#partner">الشراكات والمراسلات</a>
+        <a class="package-link" href="assets.html">الأصول والشعارات</a>
+      </nav>
+      <div class="edit" id="editControls" hidden>
+        <button type="button" id="editToggle" aria-pressed="false">تحرير نصوص المعاينات</button>
+        <button type="button" id="save-draft">احفظ نصوص القوالب</button>
+        <button type="button" id="load-draft">افتح مسودة النصوص</button><input type="file" id="draft-file" accept=".json,application/json" hidden>
+        <p role="status" id="editStatus">احفظ مسودة نصية لتستكملها على أي جهاز. في القوالب التي تدعم التصدير، اختر «معاينة PNG للتنزيل» لرؤية الملف قبل حفظه.</p>
+      </div>
+    </div>
+    <p class="photo-credit gallery-note">اختر «خلفية التنزيل» لمراجعة تصميم ملف PNG، أو «صورة المعرض» للاطّلاع على المثال المصوّر ومصدره.</p>
+
+    <section aria-labelledby="social">
+      <header class="section-heading"><h2 class="section-title" id="social">الحسابات والمحتوى</h2><p>تعرّف بالحساب، ووجّه الزوّار إلى المكان والمعلومة وخطوتهم التالية.</p></header>
+      <aside class="lunar-feature" aria-labelledby="lunar-title">
+        <div class="lunar-feature-copy">
+          <h3 id="lunar-title">ليالي فيفاء</h3>
+          <p>ست لقطات من معرض فيفاء، من هلالٍ فوق البيوت إلى نجومٍ فوق الغيم. اختر لقطة وحرّر عنوانها، ويبقى اسم المصوّر ظاهرًا في التصميم.</p>
+          <nav class="lunar-formats" aria-label="صيغ حملة جارة القمر">
+            <a href="moon.html#cover">غلاف «جارة القمر» <span aria-hidden="true">←</span></a>
+            <a href="moon.html#story">قصة رأسية</a>
+            <a href="moon.html#post">منشور مربّع</a>
+          </nav>
+        </div>
+        <figure>
+          <img src="../previews/moon-cover.jpg" width="720" height="240" alt="غلاف جارة القمر، وفيه القمر فوق الغيم وبيوت فيفاء المضاءة.">
+          <figcaption>مطل حماس <span aria-hidden="true">·</span> تصوير <bdi lang="en">Eyad</bdi></figcaption>
+        </figure>
+      </aside>
+      <div class="grid">
+        <article class="template" id="cover" data-export="cover">
+          <div class="sample">
+            <div class="graphic cover photo site-photo site-cover">
+                <img class="site-picture" src="https://img.faifa.app/p/phc4c442e711bc.jpg" alt="أفق ذهبي وبحر من السحب من ذراع منفة" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="cover-contents">
+                <img class="mark" src="../references/faifa-mark-reference.png" alt="رمز دليل جبال فيفاء">
+                <p class="art-title" data-edit>فيفاء، جارة القمر بين يديك</p>
+                <p data-edit>دليل الأماكن والمطلات والخدمات</p>
+              </div>
+            </div>
+          </div>
+          <div class="info">
+            <header><h3>غلاف الحساب</h3><span class="size">١٥٠٠ × ٥٠٠ بكسل · مقاس عمل</span></header>
+            <dl><dt>الهدف</dt><dd>ربط اسم الدليل بالمكان وتعريف الزائر بما سيجده.</dd><dt>التكوين</dt><dd>صورة «ذراع منفة» الأفقية تترك مجالًا للعنوان وسط الغلاف. طبقة داكنة فوق اللقطة، والرمز فوق العنوان.</dd><dt>الرسالة</dt><dd>«فيفاء، جارة القمر بين يديك» ثم تعريف وظيفي قصير. توضع دعوة «استكشف الدليل» في وصف الحساب ورابطه.</dd></dl>
+            <p class="photo-credit"><a href="https://faifa.app/p/phc4c442e711bc">ذراع منفة</a><span> · تصوير <bdi>عمر عبدالله حسن الفيفي</bdi></span></p>
+            <p class="photo-credit"><a href="social/faifa-social-cover-1500x500.png" download="faifa-social-cover-1500x500.png" data-sample-src="social/faifa-social-cover-1500x500.png">نزّل الغلاف بخلفية الصورة المرفقة · PNG</a></p>
+          </div>
+        </article>
+        <article class="template" id="avatar">
+          <div class="sample">
+            <div class="avatar-backing">
+              <img src="logos/png/faifa-symbol-circle-signature-1024-proposal.png" alt="رمز جبال فيفاء الدائري المقترح للحساب">
+            </div>
+          </div>
+          <div class="info">
+            <header><h3>صورة الحساب</h3><span class="size">١٠٢٤ × ١٠٢٤ بكسل</span></header>
+            <dl><dt>الهدف</dt><dd>التعرّف السريع على الحساب في القوائم والتعليقات.</dd><dt>التكوين</dt><dd>رمز ذهبي وعاجي داخل دائرة خضراء، بزوايا خارجية شفافة. يظهر الاسم في بيانات الحساب.</dd><dt>الرسالة</dt><dd>اسم الحساب «دليل جبال فيفاء» في بيانات الحساب. الأيقونة تحمل التعرّف البصري بمفردها.</dd></dl><p class="photo-credit"><a href="logos/png/faifa-symbol-circle-signature-1024-proposal.png" download="faifa-symbol-circle-signature-1024-proposal.png" data-sample-src="logos/png/faifa-symbol-circle-signature-1024-proposal.png">نزّل الرمز الدائري · PNG 1024</a></p>
+          </div>
+        </article>
+        <article class="template" id="lookout">
+          <div class="sample">
+            <div class="graphic square photo site-photo site-places">
+                <img class="site-picture" src="https://img.faifa.app/p/ph10583cd5c1e0.jpg" alt="بيوت ومدرجات على سفح من جبال فيفاء" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="art-inner">
+                <img class="mark" src="../references/faifa-mark-reference.png" alt="رمز دليل جبال فيفاء">
+                <div class="art-copy">
+                  <p class="art-title" data-edit>خطّط لزيارة فيفاء</p>
+                  <p data-edit>تصفّح المطلات والمعالم، وتعرّف إلى موقعها على الخريطة.</p>
+                  <span class="art-action" data-edit>استعرض المطلات</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="info">
+            <header><h3>منشور تعريفي بالمطلات</h3><span class="size">١٠٨٠ × ١٠٨٠ بكسل</span></header>
+            <dl><dt>الهدف</dt><dd>نقل المتابع إلى تصنيف الأماكن والمطلات حين يبدأ التخطيط للزيارة.</dd><dt>التكوين</dt><dd>لقطة نهارية لبيوت ومدرجات فيفاء. الرمز أعلى اليمين، والعنوان والنص في الثلث السفلي.</dd><dt>الرسالة</dt><dd>«خطّط لزيارة فيفاء». في الوصف أضف «استعرض المطلات» مع رابط قسم <a href="https://faifa.app/dalil/places">المطلات والمعالم</a>.</dd></dl>
+            <p class="photo-credit"><a href="https://faifa.app/p/ph10583cd5c1e0">فيفاء</a><span> · تصوير <bdi>سوسو الفيفي</bdi></span></p>
+          </div>
+        </article>
+        <article class="template" id="weather-story" data-export="weather">
+          <div class="sample">
+            <div class="graphic portrait photo site-photo site-weather">
+                <img class="site-picture" src="https://img.faifa.app/p/ph33049d33ca8b.jpg" alt="لقطة رأسية لوادي تغطيه السحب من مطل العبسية" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="art-inner">
+                <img class="mark" src="../references/faifa-mark-reference.png" alt="رمز دليل جبال فيفاء">
+                <div class="art-copy">
+                  <p class="art-title" data-edit>كيف الطقس في فيفاء؟</p>
+                  <p data-edit>اطّلع على حالة الطقس وتوقّعات الأيام القادمة قبل زيارتك.</p>
+                  <span class="art-action" data-edit>شاهد حالة الطقس</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="info">
+            <header><h3>قصة قبل الزيارة</h3><span class="size">١٠٨٠ × ١٩٢٠ بكسل</span></header>
+            <dl><dt>الهدف</dt><dd>توجيه الزائر إلى صفحة الطقس المحدثة.</dd><dt>التكوين</dt><dd>لقطة عمودية من مطل العبسية تحفظ خط القمة والسحب. ضع الرمز أعلى يمين المنطقة الآمنة، والعنوان والدعوة أسفلها. هامش العمل العلوي والسفلي ١٤٪ لكل منهما.</dd><dt>الرسالة</dt><dd>«كيف الطقس في فيفاء؟» وملصق رابط «شاهد حالة الطقس» إلى <a href="https://faifa.app/weather/">صفحة طقس فيفاء</a>. تبقى لقطة الخلفية توضيحية.</dd></dl>
+            <p class="photo-credit"><a href="https://faifa.app/p/ph33049d33ca8b">مطل العبسية</a><span> · تصوير <bdi>ابو اياد الفيفي</bdi></span></p>
+            <p class="photo-credit"><a href="social/faifa-weather-story-1080x1920.png" download="faifa-weather-story-1080x1920.png" data-sample-src="social/faifa-weather-story-1080x1920.png">نزّل القصة بخلفية الصورة المرفقة · PNG</a></p>
+          </div>
+        </article>
+        <article class="template" id="map-launch" data-export="map">
+          <div class="sample">
+            <div class="graphic square merchant site-photo site-map">
+                <img class="site-picture" src="https://img.faifa.app/p/phadad2f18efca.jpg" alt="طريق متعرج على سفح أخضر في فيفاء" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="art-inner">
+                <img class="mark" src="../references/faifa-mark-reference.png" alt="رمز دليل جبال فيفاء">
+                <div class="art-copy">
+                  <p class="art-title" data-edit>تصفّح فيفاء على الخريطة</p>
+                  <p data-edit>أماكن ومشاريع وخدمات مرتبة بحسب الفئة.</p>
+                  <span class="art-action" data-edit>افتح الخريطة</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="info">
+            <header><h3>إطلاق قسم أو تحديث</h3><span class="size">١٠٨٠ × ١٠٨٠ بكسل</span></header>
+            <dl><dt>الهدف</dt><dd>التعريف بقسم موجود أو تحديث تحقّق الفريق من إطلاقه.</dd><dt>التكوين</dt><dd>صورة «خط ثمانية» تربط الخريطة بفعل الوصول، مع كتلة قراءة داكنة ورمز أعلى اليمين. يمكن استبدالها بلقطة من نسخة التطبيق عند إطلاق تحديث.</dd><dt>الرسالة</dt><dd>«تصفّح فيفاء على الخريطة». أرفق «افتح الخريطة» مع <a href="https://faifa.app/explore/">رابط الدليل والخريطة</a>.</dd></dl>
+            <p class="photo-credit"><a href="https://faifa.app/p/phadad2f18efca">خط ثمانية</a><span> · تصوير <bdi>ابو وسام</bdi></span></p>
+            <p class="photo-credit"><a href="social/faifa-map-intro-1080x1080.png" download="faifa-map-intro-1080x1080.png" data-sample-src="social/faifa-map-intro-1080x1080.png">نزّل منشور الخريطة بخلفية الهوية · PNG</a></p>
+          </div>
+        </article>
+        <article class="template" id="community-photos" data-export="community">
+          <div class="sample">
+            <div class="graphic square photo site-photo site-places contributor-art">
+              <img class="site-picture" src="https://img.faifa.app/p/phc44d3147c5ce.jpg" alt="مدرجات خضراء على سفح جبل الشراحيل في فيفاء" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+              <div class="art-inner"><img class="mark" src="../references/faifa-mark-reference.png" alt="رمز دليل جبال فيفاء">
+                <div class="art-copy"><p class="art-title" data-edit>فيفاء بعدسات أهلها</p><p data-edit>زرت فيفاء والتقطت صورة؟</p><p class="gold" data-image-credit>مدرجات جبل الشراحيل · تصوير أحمد</p><p class="gold contributor-credit" data-contributor-credit></p><span class="art-action" data-edit>شارك صورتك عبر التطبيق</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="info">
+            <header><h3>فيفاء بعدسات أهلها</h3><span class="size">١٠٨٠ × ١٠٨٠ بكسل</span></header>
+            <dl><dt>الهدف</dt><dd>دعوة زوّار فيفاء لمشاركة صورهم التي التقطوها خلال الزيارة.</dd><dt>التكوين</dt><dd>صورة واحدة ببؤرة واضحة. العلامة في الأعلى، واسم المكان والمصور في مساحة قراءة داكنة.</dd><dt>الدعوة</dt><dd>«شارك صورتك عبر التطبيق» مع <a href="https://faifa.app/#download">رابط تنزيل التطبيق</a>.</dd></dl>
+            <p class="photo-credit contributor-reference"><a href="https://faifa.app/p/phc44d3147c5ce">جبل الـ شراحيل الغاله</a> · تصوير احمد</p>
+            <fieldset class="contributor-options" hidden>
+              <legend>صورة المشارك</legend>
+              <label>اختر صورة من جهازك<input type="file" id="contributor-photo" accept="image/*"></label>
+              <label>اسم المكان<input type="text" dir="auto" maxlength="48" id="contributor-place" disabled></label>
+              <label>اسم المصوّر<input type="text" dir="auto" maxlength="48" id="contributor-name" disabled></label>
+              <button type="button" id="contributor-clear" hidden>استعد خلفية الهوية</button>
+              <p id="contributor-status" role="status">خلفية الهوية للمعاينة. اختر صورة مأذونًا باستخدامها قبل النشر، وأضف اسم المكان والمصوّر.</p>
+            </fieldset>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="merchant">
+      <header class="section-heading"><h2 class="section-title" id="merchant">أصحاب المشاريع</h2><p>حملة للتسجيل في الدليل، وقالب للعروض التي تؤكدها المنشآت.</p></header>
+      <div class="grid">
+        <article class="template" id="merchant-register" data-export="merchant">
+          <div class="sample">
+            <div class="graphic square merchant site-photo site-merchant merchant-campaign">
+              <div class="campaign-content">
+                <div class="campaign-header"><img class="mark" src="../references/faifa-mark-reference.png" alt="">دليل جبال فيفاء</div>
+                <div class="campaign-message">
+                  <p class="gold" data-edit>لأصحاب المشاريع في فيفاء</p>
+                  <p class="art-title" data-edit>لمشروعك مكان في الدليل</p>
+                  <p class="campaign-summary" data-edit>اعرض صور مشروعك وأوقات عملك وطرق التواصل في صفحة واحدة.</p>
+                </div>
+                <div class="campaign-action"><span class="art-action"><span data-edit>سجّل مشروعك</span><span aria-hidden="true">←</span></span><bdi class="campaign-link" dir="ltr">faifa.app/business</bdi></div>
+              </div>
+              <div class="campaign-photo"><img class="site-picture" src="https://img.faifa.app/p/ph8f153a40646c.jpg" alt="قهوة وشاي أمام مقهى محلي في سوق النفيعة" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+            </div>
+          </div>
+          <div class="info">
+            <header><h3>حملة تسجيل المشاريع</h3><span class="size">١٠٨٠ × ١٠٨٠ بكسل</span></header>
+            <dl><dt>الهدف</dt><dd>دعوة المشروع المحلي إلى التسجيل في بوابة الأعمال.</dd><dt>التكوين</dt><dd>اسم الدليل وعنوان الحملة في المساحة الخضراء، وصورة عمودية من سوق النفيعة في إطار مقوّس. تتوفر خلفية مرسومة في نسخة التنزيل. راجع حقوق الصورة قبل استخدامها في الحملة.</dd><dt>الرسالة</dt><dd>«لمشروعك مكان في الدليل». يذكر الوصف أن النشر بعد مراجعة الطلب. توجّه عبارة «سجّل مشروعك» إلى <a href="https://faifa.app/business/#portal">بوابة الأعمال</a>.</dd></dl>
+            <p class="photo-credit"><a href="https://faifa.app/p/ph8f153a40646c">سوق النفيعه كوفي تالقه</a><span> · تصوير <bdi>انس الفيفي</bdi></span></p>
+            <p class="photo-credit"><a href="social/faifa-business-registration-1080x1080.png" download="faifa-business-registration-1080x1080.png" data-sample-src="social/faifa-business-registration-1080x1080.png">نزّل منشور التسجيل بخلفية الهوية · PNG</a></p>
+          </div>
+        </article>
+        <article class="template" id="merchant-offer">
+          <div class="sample">
+            <div class="graphic square offer">
+              <div class="offer-layout">
+                <div class="offer-brand"><span>عرض من منشأة محلية</span><img class="mark" src="../references/faifa-mark-reference.png" alt="رمز دليل جبال فيفاء"></div>
+                <div class="offer-sheet">
+                  <div class="offer-title"><p class="business-name" data-edit>اسم المنشأة</p><p class="art-title" data-edit>عنوان العرض</p></div>
+                  <div class="offer-data">
+                    <div><p class="field-label">ساري حتى</p><p class="field-value" data-edit>تاريخ الانتهاء</p></div>
+                    <div><p class="field-label">الاستفادة</p><p class="field-value" data-edit>الشرط الرئيسي</p></div>
+                  </div>
+                </div>
+                <div class="offer-end"><span class="art-action" data-edit>اطّلع على تفاصيل العرض</span><bdi class="offer-link" dir="ltr">faifa.app</bdi></div>
+              </div>
+            </div>
+          </div>
+          <div class="info">
+            <header><h3>عرض من منشأة محلية</h3><span class="size">١٠٨٠ × ١٠٨٠ بكسل</span></header>
+            <dl><dt>الهدف</dt><dd>عرض تفاصيل عرض أكدته المنشأة ومساعدة المتابع على الوصول إليها.</dd><dt>التكوين</dt><dd>بطاقة عاجية تُقدّم اسم المنشأة وعنوان العرض، يليهما تاريخ الانتهاء والشرط في صف مستقل. توضع صورة المنتج المصرّح بها في منشور مرافق إذا احتاج العرض إلى توضيح بصري.</dd><dt>الرسالة</dt><dd>تُستبدل حقول المعاينة بالعنوان والتاريخ والشروط والسعر إن وُجد. اربط «اطّلع على تفاصيل العرض» بالصفحة التي تعرض هذه المعلومات.</dd></dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="partner">
+      <header class="section-heading"><h2 class="section-title" id="partner">الشراكات والمراسلات</h2><p>بطاقة تعرضها المنشأة الشريكة وتوقيع واضح للمراسلات.</p></header>
+      <div class="grid">
+        <article class="template" id="partner-card">
+          <div class="sample">
+            <div class="graphic a6">
+              <div class="card-photo site-photo site-partners"><img class="site-picture" src="https://img.faifa.app/p/phc44d3147c5ce.jpg" alt="سفح أخضر ومدرجات زراعية في جبل الشراحيل" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>
+              <div class="art-inner">
+                <img class="mark" src="../references/faifa-mark-reference.png" alt="رمز دليل جبال فيفاء">
+                <div class="art-copy">
+                  <p class="art-title" data-edit>استكشف فيفاء</p>
+                  <p data-edit>مطلات ومعالم ومشاريع محلية، جمعناها لك في دليل واحد.</p>
+                  <a class="address" href="https://faifa.app/dalil/" dir="ltr">faifa.app/dalil</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="info">
+            <header><h3>بطاقة تعريف لدى الشركاء</h3><span class="size">A6 · ١٠٥ × ١٤٨ مم بعد القص</span></header>
+            <dl><dt>الهدف</dt><dd>بطاقة تعريف للزوار لدى منشأة موافقة على عرضها.</dd><dt>التكوين</dt><dd>مدرجات جبل الشراحيل في أعلى البطاقة، يليها الرمز والعنوان على سطح أخضر. مساحة عمل مقترحة ٥ مم داخل القص و٣ مم نزف إذا طلبت المطبعة.</dd><dt>الرسالة</dt><dd>«استكشف فيفاء» مع عنوان قصير مقروء يقود إلى تصنيفات الدليل. هذه معاينة تطبيق، ويُراجع تجهيز الطباعة وحقوق الصورة قبل الإنتاج.</dd></dl>
+            <p class="photo-credit"><a href="https://faifa.app/p/phc44d3147c5ce">جبل الـ شراحيل الغاله</a><span> · تصوير <bdi>احمد</bdi></span></p>
+          </div>
+        </article>
+        <article class="template" id="email-signature">
+          <div class="sample">
+            <div class="email">
+              <table role="presentation" dir="rtl" cellpadding="0" cellspacing="0" style="font-family:Tahoma,Arial,sans-serif;font-size:14px;line-height:1.65;color:#14231D;width:100%;border-right:3px solid #D9B26F">
+                <tr><td style="padding:0 12px 0 0"><strong data-edit>فريق دليل جبال فيفاء</strong><br><span data-edit style="color:#5A6761">دعم الدليل</span><br><a href="mailto:info@faifa.app" style="color:#0F4A36"><bdi dir="ltr">info@faifa.app</bdi></a> · <a href="https://faifa.app/" style="color:#0F4A36"><bdi dir="ltr">faifa.app</bdi></a></td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="info">
+            <header><h3>توقيع البريد الإلكتروني</h3><span class="size">HTML · معاينة بعرض يصل إلى ٤٥٥ بكسل</span></header>
+            <dl><dt>الهدف</dt><dd>تعريف المرسل وإتاحة رابط الموقع والبريد في مراسلات الدعم والشراكات.</dd><dt>التكوين</dt><dd>عنوان نصي للعلامة يمينًا مع خط ذهبي. هذا القالب نصي وخفيف، وتبقى الروابط قابلة للقراءة في عملاء البريد الذين يحجبون الصور.</dd><dt>الرسالة</dt><dd>«فريق دليل جبال فيفاء» ثم القسم أو الاسم المعتمد. أضف اسم القسم الفعلي إن اختلف عن دعم الدليل.</dd></dl><button type="button" id="export-signature" class="preview-trigger">تنزيل توقيعي بصيغة HTML</button><p role="status" id="signature-status"></p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="closing">
+      <p>تستخدم المعاينات المرجعَين المرفقين. راجع حق استخدام الصورة في كل وسيط قبل النشر، وعاين القص الفعلي في المنصة عند التصدير.</p>
+      <p><a href="https://faifa.app/">موقع الدليل</a><a href="https://faifa.app/business/">أصحاب الأعمال</a><a href="https://faifa.app/privacy.html">الخصوصية وشروط الاستخدام</a></p>
+    </footer>
+  </main>
+  <dialog id="png-dialog" aria-labelledby="png-title"><header class="preview-bar"><h2 id="png-title"></h2><form method="dialog"><button autofocus>إغلاق</button></form></header><div class="png-body"><bdi id="png-size" dir="ltr"></bdi><p id="png-source"></p><p role="status" id="png-status"></p><img id="png-result" alt="معاينة الصورة المعدّة للتنزيل" hidden><a id="png-link" hidden>نزّل الصورة</a></div></dialog>
+  <script id="png-media" type="application/json" data-src="templates-png-media.json"></script>
+  <dialog id="template-preview" aria-labelledby="preview-title">
+    <header class="preview-bar"><h2 id="preview-title"></h2><form method="dialog"><button type="submit" autofocus>إغلاق</button></form></header>
+    <div class="sample preview-stage"></div>
+    <p class="photo-credit" id="preview-source" hidden></p>
+  </dialog>
+  <script>
+    function showPhotoOrFallback(picture) {
+      const onError = () => {
+        picture.hidden = true;
+        const card = picture.closest('.template');
+        const note = card?.querySelector('.photo-credit a[href*="faifa.app/p/"]')?.parentElement;
+        if (note && !note.querySelector('.fallback-note')) {
+          const prefix = document.createElement('span');
+          prefix.className = 'fallback-note';
+          prefix.textContent = 'تعذّر تحميل صورة المعرض. مرجع الصورة الأصلية · ';
+          note.prepend(prefix);
+        }
+        picture.closest('.graphic')?.querySelector('[data-image-credit]')?.setAttribute('hidden','');
+      };
+      if (picture.complete && !picture.naturalWidth) onError();
+      else picture.addEventListener('error', onError, {once: true});
+    }
+    document.querySelectorAll('.site-picture').forEach(showPhotoOrFallback);
+    const controls = document.getElementById('editControls');
+    const toggle = document.getElementById('editToggle');
+    const status = document.getElementById('editStatus');
+    const editable = document.querySelectorAll('[data-edit]');
+
+    controls.hidden = false;
+    toggle.addEventListener('click', () => {
+      const editing = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(editing));
+      for (const field of editable) {
+        if (editing) field.setAttribute('contenteditable', 'plaintext-only');
+        else field.removeAttribute('contenteditable');
+      }
+      status.textContent = editing ? 'يمكنك تعديل النصوص داخل المعاينات.' : 'تظهر نصوصك في المعاينة. احفظ مسودة النصوص قبل إغلاق الصفحة.';
+    });
+
+    const drafts = [...document.querySelectorAll('.template')].map(card => ({
+      id: card.id,
+      fields: [...card.querySelectorAll('.sample [data-edit]')]
+    })).filter(card => card.fields.length);
+    const draftType = 'faifa-template-text-v1';
+    function downloadLocal(blob, filename) {
+      const href = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = filename;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(href), 10000);
+    }
+    document.getElementById('save-draft').addEventListener('click', () => {
+      const cards = Object.fromEntries(drafts.map(({id, fields}) => [id, fields.map(field => field.innerText)]));
+      const data = JSON.stringify({type: draftType, cards}, null, 2);
+      downloadLocal(new Blob([data], {type:'application/json'}), 'faifa-template-texts.json');
+      status.textContent = 'نُزّلت نسخة من نصوص القوالب. لاستكمالها لاحقًا، اختر «افتح مسودة النصوص».';
+    });
+    const draftFile = document.getElementById('draft-file');
+    document.getElementById('load-draft').addEventListener('click', () => draftFile.click());
+    draftFile.addEventListener('change', async () => {
+      const file = draftFile.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (data?.type !== draftType || !data.cards || typeof data.cards !== 'object') throw Error();
+        const valid = drafts.every(({id,fields}) => {
+          const entries = data.cards[id];
+          return Array.isArray(entries) && entries.length === fields.length && entries.every(text => typeof text === 'string');
+        });
+        if (!valid) throw Error();
+        for (const {id, fields} of drafts) fields.forEach((field, i) => { field.textContent = data.cards[id][i]; });
+        status.textContent = 'فُتحت المسودة وعادت نصوصك إلى القوالب.';
+      } catch {
+        status.textContent = 'تعذّرت قراءة المسودة. اختر ملف JSON سبق حفظه من هذه القوالب.';
+      } finally {
+        draftFile.value = '';
+      }
+    });
+    document.getElementById('export-signature').addEventListener('click', () => {
+      const table = document.querySelector('#email-signature .sample table').cloneNode(true);
+      for (const field of table.querySelectorAll('[data-edit]')) {
+        field.textContent = field.textContent;
+        field.removeAttribute('data-edit');
+        field.removeAttribute('contenteditable');
+      }
+      const contents = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>توقيع دليل جبال فيفاء</title><body>' + table.outerHTML + '</body></html>';
+      downloadLocal(new Blob([contents], {type:'text/html;charset=utf-8'}), 'faifa-email-signature.html');
+      document.getElementById('signature-status').textContent = 'افتح التوقيع المنزّل وانسخه إلى خانة التوقيع في بريدك.';
+    });
+
+    const exportFormats = {
+      cover:   {width:1500, height:500,  photo:true},
+      weather: {width:1080, height:1920, photo:true},
+      map:     {width:1080, height:1080, photo:false},
+      community:{width:1080, height:1080, photo:true, contributor:true},
+      merchant:{width:1080, height:1080, photo:false}
+    };
+    let exportMediaPromise;
+    function loadExportMedia() {
+      if (!exportMediaPromise) {
+        const {src} = document.getElementById('png-media').dataset;
+        exportMediaPromise = fetch(src).then(response => {
+          if (!response.ok) throw new Error('Template export media is unavailable');
+          return response.json();
+        }).catch(error => {
+          exportMediaPromise = undefined;
+          throw error;
+        });
+      }
+      return exportMediaPromise;
+    }
+    const exportDialog = document.getElementById('png-dialog');
+    const exportStatus = document.getElementById('png-status');
+    const exportImage = document.getElementById('png-result');
+    const exportLink = document.getElementById('png-link');
+    let requestNumber = 0;
+    let objectURL = '';
+
+    const contributorArtwork = document.querySelector('#community-photos .graphic');
+    const contributorCredit = contributorArtwork.querySelector('[data-contributor-credit]');
+    const contributorOptions = document.querySelector('#community-photos .contributor-options');
+    const contributorPhoto = document.getElementById('contributor-photo');
+    const contributorPlace = document.getElementById('contributor-place');
+    const contributorName = document.getElementById('contributor-name');
+    const contributorClear = document.getElementById('contributor-clear');
+    const contributorStatus = document.getElementById('contributor-status');
+    const contributorDefault = contributorStatus.textContent;
+    let contributorPhotoURL = '';
+    let contributorSelection = 0;
+
+    function updateContributorCredit() {
+      const place = contributorPlace.value.trim();
+      const name = contributorName.value.trim();
+      contributorCredit.replaceChildren();
+      if (place) {
+        const placeLabel = document.createElement('bdi');
+        placeLabel.textContent = place;
+        contributorCredit.append(placeLabel);
+      }
+      if (name) {
+        const nameLabel = document.createElement('bdi');
+        nameLabel.textContent = name;
+        contributorCredit.append(place ? ' · تصوير ' : 'تصوير ', nameLabel);
+      }
+      if (contributorPhotoURL) contributorStatus.textContent = place && name
+        ? 'الصورة والبيانات جاهزة للمعاينة والتنزيل.'
+        : 'أضف اسم المكان والمصوّر لإظهارهما في ملف التنزيل.';
+    }
+    function setContributorPhoto(url) {
+      if (contributorPhotoURL) URL.revokeObjectURL(contributorPhotoURL);
+      contributorPhotoURL = url;
+      if (url) contributorArtwork.style.setProperty('--photo', `url("${url}")`);
+      else contributorArtwork.style.removeProperty('--photo');
+      for (const field of [contributorPlace, contributorName]) {
+        field.value = '';
+        field.disabled = !url;
+      }
+      contributorClear.hidden = !url;
+      if (!url) contributorStatus.textContent = contributorDefault;
+      updateContributorCredit();
+      contributorArtwork.closest('.template').querySelector('.preview-controls button')?.click();
+    }
+    contributorOptions.hidden = false;
+    for (const field of [contributorPlace, contributorName]) field.addEventListener('input', updateContributorCredit);
+    contributorPhoto.addEventListener('change', async () => {
+      const file = contributorPhoto.files[0];
+      if (!file) return;
+      const selection = ++contributorSelection;
+      const url = URL.createObjectURL(file);
+      try {
+        await decodedPicture(url);
+        if (selection !== contributorSelection) {
+          URL.revokeObjectURL(url);
+          return;
+        }
+        setContributorPhoto(url);
+      } catch {
+        URL.revokeObjectURL(url);
+        if (selection === contributorSelection) {
+          contributorPhoto.value = '';
+          contributorStatus.textContent = 'تعذّر فتح الصورة. اختر ملف صورة مثل JPG أو PNG.';
+        }
+      }
+    });
+    contributorClear.addEventListener('click', () => {
+      contributorSelection++;
+      contributorPhoto.value = '';
+      setContributorPhoto('');
+    });
+
+    function templateExportSource(format) {
+      if (format.contributor) return contributorPhotoURL
+        ? 'خلفية التنزيل من الصورة التي اخترتها، مع الاسم والمكان المدخلين.'
+        : 'خلفية الهوية للمعاينة. اختر صورة المشارك وأضف اسم المكان والمصوّر قبل النشر.';
+      return format.photo
+        ? 'خلفية التصدير: صورة غروب فيفاء المرفقة مع الهوية.'
+        : 'خلفية التصدير: تصميم مرسوم بألوان الهوية.';
+    }
+
+    function releaseExport() {
+      requestNumber++;
+      exportImage.hidden = true;
+      exportImage.removeAttribute('src');
+      exportLink.hidden = true;
+      exportLink.removeAttribute('href');
+      if (objectURL) URL.revokeObjectURL(objectURL);
+      objectURL = '';
+    }
+    exportDialog.addEventListener('close', releaseExport);
+
+    function printableArtwork(card, width, height, exportMedia) {
+      const original = card.querySelector('.graphic');
+      const artwork = original.cloneNode(true);
+      const originals = original.querySelectorAll('[data-edit]');
+      artwork.querySelectorAll('[data-edit]').forEach((field, index) => {
+        field.textContent = originals[index].innerText;
+        field.removeAttribute('contenteditable');
+        field.style.whiteSpace = 'pre-line';
+      });
+      artwork.querySelectorAll('.site-picture, [data-image-credit]').forEach(element => element.remove());
+      artwork.classList.remove('site-photo','site-cover','site-weather','site-map','site-merchant');
+      for (const image of artwork.querySelectorAll('img.mark')) image.src = exportMedia.mark;
+      Object.assign(artwork.style, {width:width+'px',height:height+'px',maxInlineSize:'none',aspectRatio:'auto'});
+      artwork.style.setProperty('--photo','url("'+exportMedia.photo+'")');
+      return artwork;
+    }
+    function exceedsArtboard(artwork) {
+      const bounds = artwork.getBoundingClientRect();
+      return [...artwork.querySelectorAll('[data-edit], [data-contributor-credit]')].some(field => {
+        const range = document.createRange();
+        range.selectNodeContents(field);
+        return [...range.getClientRects()].some(rect => rect.width && rect.height && (
+          rect.left < bounds.left - 1 || rect.right > bounds.right + 1 ||
+          rect.top < bounds.top - 1 || rect.bottom > bounds.bottom + 1
+        ));
+      });
+    }
+    async function decodedPicture(source) {
+      const image = new Image();
+      image.src = source;
+      await image.decode();
+      return image;
+    }
+    function paintCover(ctx, photo, width, height, position) {
+      const scale = Math.max(width / photo.width, height / photo.height);
+      const scaledWidth = photo.width * scale;
+      const scaledHeight = photo.height * scale;
+      const [x, y] = position.split(' ').map(value => parseFloat(value) / 100);
+      ctx.drawImage(photo,(width-scaledWidth)*x,(height-scaledHeight)*y,scaledWidth,scaledHeight);
+    }
+    function measureMark(artwork) {
+      const image = artwork.querySelector('.mark');
+      const parent = artwork.getBoundingClientRect();
+      const box = image.getBoundingClientRect();
+      const style = getComputedStyle(image);
+      const radius = style.borderTopLeftRadius;
+      const geometry = {
+        x:box.x-parent.x,y:box.y-parent.y,width:box.width,height:box.height,
+        border:parseFloat(style.borderTopWidth),color:style.borderTopColor,
+        radius:radius.endsWith('%')?box.width*parseFloat(radius)/100:parseFloat(radius)
+      };
+      image.style.opacity = '0';
+      return geometry;
+    }
+    function paintMark(ctx, image, mark) {
+      ctx.save();
+      const {x,y,width,height,radius,border} = mark;
+      ctx.beginPath();
+      ctx.roundRect(x,y,width,height,radius);
+      ctx.clip();
+      ctx.fillStyle=mark.color;
+      ctx.fillRect(x,y,width,height);
+      ctx.beginPath();
+      ctx.roundRect(x+border,y+border,width-2*border,height-2*border,Math.max(0,radius-border));
+      ctx.clip();
+      ctx.drawImage(image,x+border,y+border,width-2*border,height-2*border);
+      ctx.restore();
+    }
+    async function renderTemplate(card, format) {
+      const exportMedia = await loadExportMedia();
+      const {width, height} = format;
+      const photoSource = (format.contributor && contributorPhotoURL) || exportMedia.photo;
+      const artwork = printableArtwork(card,width,height,exportMedia);
+      const stage = document.createElement('div');
+      stage.setAttribute('aria-hidden','true');
+      Object.assign(stage.style,{position:'fixed',inset:'0 auto auto 0',width:width+'px',height:height+'px',opacity:'0',pointerEvents:'none',zIndex:'-1'});
+      document.body.append(stage);
+      stage.append(artwork);
+      try {
+        await document.fonts.ready;
+        if (exceedsArtboard(artwork)) throw new RangeError();
+        const position = getComputedStyle(artwork).backgroundPosition.split(',').pop().trim();
+        const mark = measureMark(artwork);
+        artwork.style.setProperty('--photo', 'linear-gradient(transparent,transparent)');
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS,'svg');
+        const foreign = document.createElementNS(svgNS,'foreignObject');
+        for (const elem of [svg, foreign]) {
+          elem.setAttribute('width',String(width));
+          elem.setAttribute('height',String(height));
+        }
+        const box = document.createElement('div');
+        box.lang = 'ar';
+        box.dir = 'rtl';
+        const style = document.createElement('style');
+        const rules = document.getElementById('template-styles').textContent;
+        style.textContent = exportMedia.fonts + '\n' + rules + '\n.export-body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.75;color:#14231d}';
+        box.className = 'export-body';
+        box.append(style,artwork);
+        foreign.append(box);
+        svg.append(foreign);
+        const source = new XMLSerializer().serializeToString(svg);
+        const image = new Image();
+        image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(source);
+        const [, symbol, photo] = await Promise.all([
+          image.decode(),decodedPicture(exportMedia.mark),format.photo ? decodedPicture(photoSource) : null
+        ]);
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const context = canvas.getContext('2d');
+        if (photo) paintCover(context,photo,width,height,position);
+        context.drawImage(image,0,0);
+        paintMark(context,symbol,mark);
+        return await new Promise((resolve,reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error()),'image/png'));
+      } finally { stage.remove(); }
+    }
+    function openExportPreview(card, format, detail) {
+      releaseExport();
+      document.getElementById('png-title').textContent = card.querySelector('h3').textContent;
+      document.getElementById('png-size').textContent = format.width + ' × ' + format.height + ' px';
+      document.getElementById('png-source').textContent = templateExportSource(format);
+      exportStatus.textContent = detail;
+      exportDialog.showModal();
+      return requestNumber;
+    }
+
+    function showExportPreview(url, name) {
+      exportImage.src = url;
+      exportImage.hidden = false;
+      exportLink.href = url;
+      exportLink.download = name;
+      exportLink.hidden = false;
+      exportStatus.textContent = 'هذه هي صورة PNG التي سيحفظها زر التنزيل.';
+    }
+
+    function templateBackgroundControls(card, format) {
+      const sample = card.querySelector('.sample');
+      const artwork = sample.querySelector('.graphic');
+      const photo = artwork.querySelector('.site-picture');
+      if (!photo) return;
+      const contributorReference = card.querySelector('.contributor-reference');
+      const galleryClasses = [...artwork.classList].filter(name => name.startsWith('site-'));
+      const options = document.createElement('div');
+      options.className = 'preview-controls';
+      options.setAttribute('role', 'group');
+      options.setAttribute('aria-label', 'خلفية ' + card.querySelector('h3').textContent);
+      const prepared = document.createElement('button');
+      prepared.type = 'button';
+      prepared.textContent = 'خلفية التنزيل';
+      const gallery = document.createElement('button');
+      gallery.type = 'button';
+      gallery.textContent = 'صورة المعرض';
+      const detail = document.createElement('p');
+      detail.setAttribute('aria-live', 'polite');
+      options.append(prepared, gallery, detail);
+      sample.before(options);
+      function select(showGallery) {
+        for (const name of galleryClasses) artwork.classList.toggle(name, showGallery);
+        photo.hidden = !showGallery || (photo.complete && !photo.naturalWidth);
+        if (contributorReference) contributorReference.hidden = !showGallery;
+        prepared.setAttribute('aria-pressed', String(!showGallery));
+        gallery.setAttribute('aria-pressed', String(showGallery));
+        detail.textContent = showGallery
+          ? 'صورة مرجعية من المعرض. يفتح زر المعاينة ملف PNG بخلفية التنزيل.'
+          : templateExportSource(format);
+      }
+      prepared.addEventListener('click', () => select(false));
+      gallery.addEventListener('click', () => select(true));
+      select(false);
+    }
+
+    for (const card of document.querySelectorAll('.template[data-export]')) {
+      const key = card.dataset.export;
+      const format = exportFormats[key];
+      templateBackgroundControls(card, format);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'png-trigger';
+      button.textContent = 'معاينة PNG للتنزيل';
+      button.setAttribute('aria-haspopup','dialog');
+      card.querySelector('.info').append(button);
+      button.addEventListener('click', async () => {
+        if (format.contributor && contributorPhotoURL) {
+          const incomplete = [contributorPlace, contributorName].find(field => !field.value.trim());
+          if (incomplete) {
+            contributorStatus.textContent = 'أدخل اسم المكان والمصوّر قبل تنزيل صورة المشارك.';
+            incomplete.focus();
+            return;
+          }
+        }
+        const request = openExportPreview(card, format, 'يجري تجهيز الصورة بنصّ المعاينة الحالي…');
+        try {
+          const blob = await renderTemplate(card,format);
+          if (request !== requestNumber || !exportDialog.open) return;
+          objectURL = URL.createObjectURL(blob);
+          showExportPreview(objectURL, 'faifa-'+key+'-'+format.width+'x'+format.height+'.png');
+        } catch (error) {
+          if (request !== requestNumber || !exportDialog.open) return;
+          exportStatus.textContent = error instanceof RangeError
+            ? 'يمتد النص خارج حدود الصورة. أغلق المعاينة واختصر النص ثم صدّره مجددًا.'
+            : format.contributor ? 'تعذّر تجهيز الصورة في هذا المتصفح. جرّب Chrome.'
+            : 'تعذّر تجهيز الصورة في هذا المتصفح. يمكنك معاينة النسخة الأساسية أو تجربة Chrome.';
+        }
+      });
+
+      const sampleLink = card.querySelector('a[download]');
+      if (sampleLink) {
+        const sampleButton = document.createElement('button');
+        sampleButton.type = 'button';
+        sampleButton.textContent = 'معاينة النسخة الأساسية';
+        sampleButton.setAttribute('aria-haspopup', 'dialog');
+        sampleButton.addEventListener('click', () => {
+          openExportPreview(card, format, 'معاينة النسخة الأساسية');
+          document.getElementById('png-source').textContent = 'هذه النسخة الأساسية بنصّها الأصلي.';
+          const sample = new URL(sampleLink.dataset.sampleSrc, document.baseURI).href;
+          showExportPreview(sample, sampleLink.getAttribute('download'));
+        });
+        sampleLink.parentElement.remove();
+        const sampleControls = document.createElement('div');
+        sampleControls.className = 'sample-download';
+        sampleControls.append(sampleButton);
+        button.after(sampleControls);
+      }
+    }
+
+    const preview = document.getElementById('template-preview');
+    if (typeof preview.showModal === 'function') {
+      const title = document.getElementById('preview-title');
+      const stage = preview.querySelector('.preview-stage');
+      const source = document.getElementById('preview-source');
+      for (const card of document.querySelectorAll('.template')) {
+        const artwork = card.querySelector('.sample').firstElementChild;
+        const name = card.querySelector('h3').textContent;
+        const credit = card.querySelector('.photo-credit a[href*="faifa.app/p/"]')?.parentElement;
+        const button = document.createElement('button');
+        button.className = 'preview-trigger';
+        button.type = 'button';
+        button.textContent = card.hasAttribute('data-export') ? 'تكبير المعاينة الحالية' : 'معاينة أكبر';
+        button.setAttribute('aria-label', button.textContent + ' لقالب ' + name);
+        button.setAttribute('aria-haspopup', 'dialog');
+        card.querySelector('.info').append(button);
+        button.addEventListener('click', () => {
+          const visual = artwork.cloneNode(true);
+          visual.querySelectorAll('[contenteditable]').forEach((field) => field.removeAttribute('contenteditable'));
+          for (const picture of visual.querySelectorAll('.site-picture:not([hidden])')) {
+            picture.loading = 'eager';
+            showPhotoOrFallback(picture);
+          }
+          title.textContent = name;
+          stage.replaceChildren(visual);
+          if (card.dataset.export && !artwork.classList.contains('site-photo')) {
+            source.hidden = false;
+            source.textContent = templateExportSource(exportFormats[card.dataset.export]);
+          } else {
+            source.hidden = !credit;
+            source.replaceChildren(...(credit ? [...credit.childNodes].map((node) => node.cloneNode(true)) : []));
+          }
+          preview.showModal();
+        });
+      }
+      preview.addEventListener('close', () => { stage.replaceChildren(); });
+    }
+  </script>
+</body>
+</html>

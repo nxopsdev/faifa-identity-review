@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>دليل جبال فيفاء — مكتبة الهوية والتطبيقات</title>
+<style>
+@import url('fonts/plex.css');
+:root{--forest:#0a2e22;--primary:#0f4a36;--gold:#d9b26f;--gold-light:#e9c98e;--canvas:#f8f6f1;--white:#fff;--soft:#f2efe7;--line:#e6e1d6;--ink:#14231d;--muted:#5a6761;--shell:1240px;--arabic:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;--latin:'IBM Plex Sans',Arial,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;background:var(--canvas);color:var(--ink);font:400 16px/1.76 var(--arabic)}
+[lang=en]{font-family:var(--latin)}
+a{color:var(--primary);text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+button{font:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid #0f4a36;outline-offset:4px}
+.cover :focus-visible,.mark-dark :focus-visible,.demo[data-mode=dark] :focus-visible{outline-color:#e9c98e}
+[hidden]{display:none!important}
+p{margin:0 0 1em}
+h1,h2,h3{line-height:1.27;margin:0 0 .55em;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(45px,6.9vw,94px);line-height:1.02}
+h2{font-size:clamp(28px,4vw,48px);color:var(--forest)}
+h3{font-size:clamp(19px,2.1vw,24px);margin-block:1.45em .5em;color:var(--forest)}
+ul{padding-inline-start:1.3em}
+.shell{width:min(calc(100% - 72px),var(--shell));margin-inline:auto}
+.skip{position:fixed;inset:10px 10px auto auto;translate:0 -200%;padding:6px 15px;background:white;z-index:9}
+.skip:focus{translate:0}
+.topbar{position:sticky;top:0;z-index:5;background:#f8f6f1f5;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.barin{min-height:67px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.word{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;white-space:nowrap}
+.word img{border-radius:10px}
+.barin nav{display:flex;gap:clamp(12px,2.5vw,32px);align-items:center;white-space:nowrap;font-size:14px}
+.barin nav a{color:var(--muted);text-decoration:none}
+.barin nav a:hover{color:var(--forest);text-decoration:underline}
+.outline,.button{min-height:44px;display:inline-flex;gap:.6em;align-items:center;justify-content:center;padding:8px 19px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid transparent;line-height:1.5}
+.outline{color:var(--forest);border-color:#87978b;background:transparent}
+.outline:hover{background:#e8eee8}
+.cover{position:relative;display:grid;align-items:center;min-height:clamp(490px,55vw,665px);isolation:isolate;overflow:hidden;background:#08271d;color:var(--white)}
+.cover::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(270deg,#08291e 0%,#08291efc 23%,#08291ee8 37%,#08291e73 59%,#08140a14 100%),linear-gradient(0deg,#0524199e,transparent 34%);pointer-events:none}
+.cover-photo{position:absolute;z-index:-2;inset:0 auto 0 0;width:min(77%,1225px);height:100%;object-fit:cover;object-position:59% 52%}
+.cover-inner{padding-block:46px;position:relative}
+.cover h1{color:#fff;margin-block:18px 24px}
+.cover h1 span{color:var(--gold-light)}
+.eyebrow{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:0;font-size:14px;color:#f6e7c8;font-weight:600}
+.eyebrow::before,.kicker::before{content:'';display:inline-block;width:22px;height:2px;background:#d9b26f}
+.summary{font-size:clamp(17px,2vw,22px);max-width:36ch;color:#f2efe7}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-block:22px 0}
+.gold{background:#e9c98e;color:#23180a}.gold:hover{background:#f6e7c8}
+.on-cover{color:#fff;border-color:#d3c9ab;background:#08291e66}.on-cover:hover{background:#08291e}
+.edition{font-size:13px;color:#e3e9dd;margin:23px 0 0}
+.start{padding-block:56px 42px;border-bottom:1px solid var(--line)}
+.kicker,.section-label{color:var(--primary);font-weight:600;font-size:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.entry-grid,.mark-grid,.sample-grid,.gallery-grid,.copy-grid{display:grid;gap:14px}
+.entry-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.entry{position:relative;display:grid;gap:6px;padding:23px;border:1px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;color:var(--ink)}
+.entry strong{font-size:22px;color:var(--forest)}
+.entry span:not(.entry-arrow){color:var(--muted);font-size:15px}
+.entry-arrow{position:absolute;inset:15px auto auto 19px;color:var(--primary);font-size:20px}
+.entry:hover{border-color:var(--primary);background:#fafdf9}
+.status-line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-top:17px;color:var(--muted);font-size:13px}
+.badge{display:inline-flex;align-items:center;padding:2px 10px;font-size:12px;font-weight:600;border-radius:99px;white-space:nowrap}
+.existing{color:#0a4d37;background:#e7f0e9}.pending{color:#663d10;background:#f3e6ce}
+.body-grid{display:grid;grid-template-columns:196px minmax(0,1fr);gap:43px;padding-bottom:70px}
+.toc{padding-block:52px;min-width:0}
+.toc nav{position:sticky;top:92px;display:grid;gap:4px;border-inline-start:1px solid #d5dfd7;padding-inline-start:14px}
+.toc strong{font-size:14px;color:var(--forest);margin-bottom:5px}
+.toc a{font-size:13px;text-decoration:none;color:var(--muted);border-radius:5px;padding:4px 7px}.toc a:hover{background:#e6efe9;color:var(--forest)}
+.chapter{padding-block:48px 43px;border-bottom:1px solid var(--line)}
+.chapter>p,.lead{max-width:74ch}
+.lead{font-size:19px;color:#38493f}
+.definitions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:23px 0}
+.definitions>div,.callout{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 19px}
+.definitions dt{font-weight:700;color:var(--primary);margin-bottom:3px}.definitions dd{margin:0}
+.callout{border-inline-start:4px solid #bf9051;margin:18px 0}.callout p:last-child{margin-bottom:0}
+.table-wrap{border:1px solid var(--line);border-radius:14px;overflow:auto;margin:17px 0 20px;background:white}
+table{border-collapse:collapse;width:100%;font-size:14.5px;text-align:start}
+th,td{padding:12px 13px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{color:var(--forest);background:#e8eee8;font-weight:700}
+tbody th{color:#244737;font-weight:600;min-width:104px}
+tr:last-child td,tr:last-child th{border-bottom:0}
+.pairs td:last-child{white-space:nowrap}
+.mark-grid,.compare{grid-template-columns:repeat(2,minmax(0,1fr));display:grid;gap:12px;margin:18px 0}
+figure{margin:0;min-width:0}figcaption{padding:7px 2px;font-size:13px;color:var(--muted)}
+.mark-tile,.example{border-radius:13px;min-height:142px;display:grid;place-items:center;padding:16px;overflow:hidden}
+.mark-dark,.correct{background:var(--forest);color:#fff}.mark-light{background:#f2efe7;color:var(--forest);border:1px solid var(--line)}
+.lockup{display:flex;align-items:center;justify-content:center;gap:9px;text-align:start}.lockup.stacked{flex-direction:column;gap:2px;text-align:center}
+.lockup img{flex:none;width:clamp(43px,8vw,76px);height:auto}.lockup b{font-size:clamp(15px,2.6vw,25px);line-height:1.27}.lockup small{display:block;font-size:11px}
+.wrong{background:#e8c692 url('references/faifa-hero-reference.png') 87% 14%/cover;isolation:isolate}.wrong img{max-width:100%;object-fit:fill}
+.swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-block:14px}
+.swatch{border:1px solid var(--line);border-radius:12px;padding:0;background:#fff;text-align:start;overflow:hidden;color:var(--ink)}
+.swatch:hover{border-color:var(--primary)}.swatch span,.swatch code{display:block}.swatch .chip{height:72px;background:var(--chip);border-bottom:1px solid var(--line)}.swatch .swatch-caption{padding:9px 10px;line-height:1.45}.swatch code{font-size:12px;margin-top:3px;direction:ltr;text-align:start;color:var(--muted)}
+.copy-status{min-height:1.2em;color:var(--primary);font-size:13px;margin:8px 0}
+.type-proof{display:grid;gap:4px;background:#e8eee8;border-radius:18px;padding:20px 24px;margin-block:18px}.type-proof strong{color:var(--forest);font-size:clamp(26px,4vw,50px);line-height:1.3}.type-proof p{margin:0}.type-proof span{font-size:14px;color:var(--muted)}.type-proof [dir=ltr]{text-align:right}
+.image-rule{position:relative;aspect-ratio:16/7;overflow:hidden;border-radius:17px;background:#264735}.image-rule>img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.sample-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:20px}
+.sample>div{padding:19px;min-height:215px;border-radius:16px;position:relative;display:flex;flex-direction:column;justify-content:end;overflow:hidden;isolation:isolate;border:1px solid var(--line)}
+.sample>div.dark{background:var(--forest);color:#fff}.sample>div.light{background:#f2efe7;color:var(--forest)}
+.sample>div.photo{background:#17372c url('references/faifa-hero-reference.png') center/cover;color:#fff}.sample>div.photo::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#082418f5 0%,#0824188c 45%,transparent 80%),linear-gradient(270deg,#082418b0,transparent 70%)}
+.sample img{width:36px;height:36px;border-radius:8px;position:absolute;inset:16px 16px auto auto}.sample strong{font-size:clamp(21px,3vw,35px);line-height:1.22;max-width:13ch;margin-top:36px}.sample p{margin:9px 0 0;font-size:14px;line-height:1.5}.sample small{font-weight:600;margin-top:8px}
+.demo{--d-bg:#f8f6f1;--d-surface:#fff;--d-text:#14231d;--d-muted:#5a6761;--d-primary:#0f4a36;--d-on:#fff;--d-border:#5a6761;--d-error:#b9382b;--d-ok:#1e7a4e;--d-warn:#946008;background:var(--d-bg);color:var(--d-text);border:1px solid var(--line);border-radius:16px;padding:20px;margin-block:18px}
+.demo[data-mode=dark]{--d-bg:#0c1713;--d-surface:#122019;--d-text:#edf1ec;--d-muted:#9daba4;--d-primary:#d9b26f;--d-on:#16120a;--d-border:#9daba4;--d-error:#f4806f;--d-ok:#5fd3a0;--d-warn:#f2b654}
+.demo-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.demo-head h3{margin:0;color:var(--d-text)}.demo-head button,.demo-button{background:var(--d-primary);color:var(--d-on);min-height:44px;border:0;border-radius:10px;padding:8px 14px;font-weight:600}.demo-grid{margin-top:15px;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.demo-card{background:var(--d-surface);border-radius:12px;padding:14px;min-width:0}.demo-card p,.demo-card label{margin:0;color:var(--d-muted);font-size:14px}.demo-card input{display:block;width:100%;font:inherit;border:1px solid var(--d-error);border-radius:8px;margin-top:6px;padding:8px;color:var(--d-text);background:var(--d-surface);min-height:44px}.demo-card p.demo-error{color:var(--d-error);margin-top:3px}.demo-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:13px}.demo-tags span{border:1px solid currentColor;border-radius:99px;padding:1px 8px;font-weight:600}.demo-tags span:first-child{color:var(--d-ok)}.demo-tags span:last-child{color:var(--d-warn)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}.filters button,.photo-toggle,.copy-button{color:var(--primary);background:white;border:1px solid #87978b;border-radius:8px;padding:6px 12px;min-height:42px;font-size:14px;font-weight:600}.filters button[aria-pressed=true]{color:white;background:var(--primary);border-color:var(--primary)}
+.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:13px 0}
+.gallery-item,.copy-card{border:1px solid var(--line);background:#fff;border-radius:13px;overflow:hidden;padding:13px;min-width:0}.gallery-item a{display:block;font-weight:700;line-height:1.4}.gallery-item img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#dfe9df;border-radius:8px;margin-bottom:8px}.gallery-item p{margin:.3em 0 0;color:var(--muted);font-size:13px}.copy-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px}.copy-card{padding:17px;display:flex;flex-direction:column;align-items:start;gap:8px}.copy-card h3{margin:0;font-size:18px}.copy-card p{margin:0 0 .25em}.copy-card .copy-button{margin-top:auto}.quiet{color:var(--muted);font-size:14px}
+.footer{background:var(--forest);color:#f2efe7;padding:25px 0}.footer .shell{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}.footer a{color:#f6e7c8}
+@media(max-width:900px){.body-grid{grid-template-columns:minmax(0,1fr);gap:0}.toc{padding:24px 0 0}.toc nav{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px}.toc strong{margin:0}.print-button{display:none}}
+@media(max-width:640px){.shell{width:calc(100% - 30px)}.barin{flex-wrap:wrap;gap:4px;padding-block:9px}.barin nav{width:100%;font-size:12px;gap:clamp(8px,3vw,16px);justify-content:flex-start;min-height:29px}.word img{width:29px;height:29px}.cover{min-height:465px}.cover-photo{width:100%;object-position:55% 40%}.cover::after{background:linear-gradient(270deg,#081f16f5 0%,#08271ddc 31%,#08291e83 72%),linear-gradient(0deg,#08291ee6,transparent 65%)}.start{padding-block:40px 30px}.entry-grid,.definitions,.demo-grid,.copy-grid{grid-template-columns:minmax(0,1fr)}.chapter{padding-block:35px}.swatches,.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:9px;font-size:13px}tbody th{min-width:0}.mark-tile{min-height:112px;padding:8px}.lockup{gap:3px}.lockup small{font-size:9px}.sample>div{min-height:190px;padding:11px}.sample img{inset:10px 10px auto auto;width:31px;height:31px}.sample strong{font-size:20px}}
+@media(max-width:360px){.mark-grid,.sample-grid{grid-template-columns:minmax(0,1fr)}.barin nav{gap:7px}.cover h1{font-size:40px}.compare{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4;margin:14mm}body{background:white;font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}.shell{width:100%}.topbar,.toc,.skip,.actions,.filters,.copy-button,.photo-toggle,.demo-head button{display:none!important}.body-grid{display:block}.cover{min-height:170mm;break-after:page}.cover-inner{padding:13mm}.cover h1{font-size:54pt}.start,.chapter{padding-block:10mm;border-bottom:1px solid #777}.chapter h2,.chapter h3{break-after:avoid}.mark-tile,.entry,.sample,.copy-card,.gallery-item,.callout,tr,figure,.demo-card{break-inside:avoid}.table-wrap{overflow:visible}.cover .summary{max-width:32ch}a{text-decoration:none}.footer{margin-top:10mm}.gallery-item[hidden]{display:block!important}}
+.mark-tile .lockup-wide{width:min(100%,245px);height:auto}.mark-tile .lockup-tall{width:min(100%,145px);height:auto}
+.wrong img{transform:scaleX(1.58) scaleY(.74)}
+.swatch small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.demo-card .demo-button{margin-top:8px;text-decoration:none}
+@media(max-width:640px){.word img{width:32px;height:32px}}
+.pattern-tile,.icon-strip{min-height:128px;border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:center}.pattern-tile img{aspect-ratio:16/7;object-fit:cover;width:100%}.icon-strip{padding:12px;gap:clamp(7px,2.3vw,22px);height:100%;background:#e8eee8;color:var(--primary)}.icon-strip svg{width:clamp(19px,3.2vw,32px);height:auto;flex:none}
+.cover h1{line-height:1.10}
+bdi.measure{white-space:nowrap}
+@media(max-width:640px){html{scroll-padding-top:96px}}
+.sample .sample-photo{inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;border-radius:0;z-index:-2}
+.workshop .entry{min-height:128px}.workshop .entry-grid{margin-top:15px}.workshop .entry strong{padding-inline-end:17px}.workshop .entry-arrow{font-size:18px}
+#photo-library{font-size:clamp(29px,4vw,46px);margin-block:1.2em .38em}
+/* Publication and asset previews */
+.topbar .print-button{min-height:40px;padding:7px 13px;font-size:14px}
+.section-intro{display:flex;gap:12px 16px;align-items:baseline;flex-wrap:wrap}.section-description{font-size:17px;color:var(--muted);margin-bottom:16px}
+.release-panel{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:18px;padding:clamp(23px,4.5vw,49px);border-radius:20px;background:linear-gradient(135deg,#0a2e22,#0c3a2b);color:#fff;overflow:hidden;position:relative;isolation:isolate}
+.release-panel h3{color:white;font-size:clamp(28px,4vw,48px);margin:0 0 10px}.release-panel p{max-width:42ch;color:#e5eee7;font-size:17px}.release-panel :focus-visible{outline-color:var(--gold-light)}.release-art{display:grid;place-items:center;padding:10px}.release-art img{width:min(100%,320px);height:auto}.release-grid{margin-top:13px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.release-grid article{background:white;border:1px solid var(--line);border-radius:13px;padding:15px 17px}.release-grid h3{font-size:17px;margin:0 0 5px}.release-grid p{font-size:14px;margin:0;color:var(--muted)}.release-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:15px;font-size:14px}
+.showcase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.show-card{background:#fff;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:15px;overflow:hidden;text-decoration:none;color:var(--ink);min-width:0}.show-card:hover{border-color:var(--primary);box-shadow:0 6px 20px #0a2e220c}.show-card .show-label{display:grid;gap:4px;padding:15px 17px;position:relative}.show-card strong{color:var(--forest);font-size:20px;line-height:1.35;padding-inline-end:19px}.show-card small{color:var(--muted);font-size:14px;line-height:1.55}.show-label::after{content:'↙';position:absolute;inset:12px auto auto 15px;color:var(--primary)}
+.show-art{height:clamp(122px,15vw,174px);background:#e8ede6;display:grid;place-items:center;overflow:hidden;position:relative;isolation:isolate;min-width:0}.show-art>img{width:100%;height:100%;object-fit:cover}.show-art.art-logo{background:#0a2e22;padding:17px}.show-art.art-logo>img{width:min(100%,265px);height:auto;max-height:100%;object-fit:contain}.art-surfaces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));place-items:stretch}.art-surfaces img{object-fit:cover}.show-art.art-og>img{object-fit:cover;object-position:center}.show-art.art-copy{place-items:center;padding:19px;background:#f2efe7}.art-copy b{font-weight:700;font-size:clamp(21px,4vw,38px);color:#0a2e22}.art-copy .glyph-lat{font:600 16px/1.3 var(--latin);color:#5a6761}.show-art.art-digital{background:#e6efe9;padding:22px}.art-digital .ui-sheet{width:min(100%,225px);padding:11px 14px;background:#fff;border:1px solid #a3b5a7;border-radius:11px;box-shadow:0 7px 12px #0a2e220d;color:#14231d}.ui-sheet span{font-size:12px;color:#5a6761;display:block}.ui-sheet .ui-action{background:#0f4a36;color:#fff;display:inline-flex;margin-top:5px;border-radius:6px;padding:3px 8px}.show-art.art-print>img{object-fit:contain;height:87%;width:auto;box-shadow:0 5px 14px #0a2e2233}.art-print{background:#e1e6db}.show-art.art-story>img{object-fit:contain;height:100%;width:auto}.art-story{background:#081d15}.identity-actions{margin-top:14px;display:flex;gap:9px;flex-wrap:wrap}
+.gallery-item[data-featured]{grid-column:span 2}.gallery-item[data-featured] img{aspect-ratio:2.3}.gallery-item[data-featured] a{font-size:19px}
+@media(max-width:770px){.showcase{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.barin nav{gap:clamp(6px,2.55vw,14px);font-size:11.5px}.release-panel{grid-template-columns:1fr}.release-art{display:none}.release-grid{grid-template-columns:1fr}.show-card .show-label{padding:12px 11px}.show-card strong{font-size:16px}.show-card small{font-size:12px}.show-label::after{inset-inline-end:9px}.release-panel h3{font-size:29px}}
+@media(max-width:360px){.showcase{grid-template-columns:1fr}}
+@media print{.cover{min-height:235mm}.cover-inner{padding:10mm}.release-panel{padding:12px 18px}.release-panel h3{font-size:21pt}.release-panel p{font-size:11pt}.release-grid article{padding:10px}.release-links,.identity-actions{display:none}.release-panel,.release-grid,.show-card{break-inside:avoid}.start,.chapter{padding-block:6mm}.show-art{height:25mm}.show-card .show-label{padding:8px 10px}.show-card strong{font-size:12pt}.show-card small{font-size:9pt}.body-grid{padding-bottom:0}.footer{margin-top:5mm}}
+@media print{.showcase{grid-template-columns:repeat(3,minmax(0,1fr))}.show-label::after{display:none}.show-card strong{padding-inline-end:0}.identity-library,.release,.workshop{break-inside:avoid}}
+.barin{gap:14px}.barin nav{gap:clamp(9px,1.48vw,21px);font-size:13px;flex-wrap:wrap}.barin nav a{padding-block:5px}.section-description{max-width:72ch}.product-intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);gap:20px;align-items:center}.product-intro p{max-width:64ch;color:var(--muted)}.product-intro .actions{margin-top:10px}.product-path{display:grid;gap:0;max-width:420px;justify-self:end;width:100%;background:#e8eee7;border-radius:16px;padding:12px 19px}.product-path span{display:flex;gap:12px;align-items:center;color:var(--forest);font-weight:600;padding:7px 0}.product-path span::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px #d2dfd3}.product-path span+span{border-top:1px solid #d4dfd5}.product-decisions .entry:hover{background:#fff;border-color:var(--line)}.water-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.water-preview span{min-height:105px;display:flex;align-items:end;border:1px solid #d7ded4;border-radius:13px;padding:13px 17px;color:var(--forest);font-weight:700;background:linear-gradient(150deg,#fff,#dde9e1 78%)}.water-preview span:nth-child(2){background:linear-gradient(150deg,#eef5ed,#a9c1ad)}.water-preview span:nth-child(3){background:linear-gradient(150deg,#fff7ec,#ecd1a5)}.document-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.document-card{min-height:60px;display:flex;justify-content:space-between;align-items:center;gap:9px;padding:12px 15px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none}.document-card:hover{border-color:var(--primary)}.document-card bdi{border:1px solid #b2c1b7;border-radius:6px;padding:1px 5px;line-height:1.5;font-size:12px;font-family:var(--latin)}
+@media(max-width:1000px){.barin nav{gap:4px 11px}.barin .print-button{display:none}}
+@media(max-width:800px){.barin{flex-wrap:wrap;gap:5px;padding-block:8px}.barin nav{width:100%;gap:3px 13px}.barin nav a{font-size:12px;min-height:28px}.product-intro{grid-template-columns:1fr}.product-path{justify-self:start;max-width:none}}
+@media(max-width:640px){html{scroll-padding-top:122px}.water-preview,.document-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.water-preview span{min-height:82px;padding:9px 10px}.document-card{padding:10px}.product-decisions .entry{padding:14px}}
+@media(max-width:360px){.barin nav{gap:1px 9px}.barin nav a{font-size:11.5px}}
+@media print{.product-entry{break-inside:avoid}.product-path{padding:4px 12px}.water-preview span{min-height:12mm}.document-card{min-height:12mm}.product-intro .actions{display:none}}
+@media print{#workshop .materials-controls,#workshop .material-chips,#workshop .materials-summary,#workshop #material-count,#workshop #material-empty,#workshop .material-star,#workshop .material-item:not([data-print-selected]){display:none!important}}
+
+.night-feature{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:clamp(16px,3vw,32px);border-block:1px solid var(--line,#cbd4c9);padding-block:23px;margin-block:23px}
+.night-feature figure,.night-feature p,.night-feature h3{margin:0}
+.night-feature figure img{width:100%;height:auto;display:block;border-radius:5px}
+.night-feature .night-label,.night-feature figcaption{font-size:.82rem;color:var(--muted)}
+.night-feature h3{font-size:1.65rem;margin-block:2px 5px}
+.night-feature .night-open{display:inline-block;margin-block-start:.45rem;font-weight:600}
+@media(max-width:750px){.night-feature{grid-template-columns:1fr}}
+@media print{.night-feature{break-inside:avoid;grid-template-columns:1fr 1.1fr;gap:4mm;padding-block:3mm;margin-block:4mm}.night-feature p,.night-feature figcaption{font-size:9pt}.night-feature .night-open{display:none}}
+
+#workshop {
+  --library-ink: #14231d;
+  --library-muted: #526158;
+  --library-forest: #0a2e22;
+  --library-green: #0f4a36;
+  --library-border: #b8c9ba;
+  --library-control-border: #718579;
+  --library-surface: #fff;
+}
+
+#workshop .materials-summary {
+  color: var(--library-muted);
+  font-size: .9rem;
+}
+
+#workshop .materials-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px 14px;
+  margin-block: 17px 11px;
+  padding: clamp(12px, 2.1vw, 21px);
+  border: 1px solid var(--library-border);
+  border-radius: 16px;
+  background: #ebf0e9;
+}
+
+#workshop .material-search {
+  display: grid;
+  gap: 5px;
+  color: var(--library-forest);
+  font-weight: 600;
+  font-size: .9rem;
+  min-inline-size: 0;
+}
+
+#workshop .material-search input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 48px;
+  border: 1px solid var(--library-control-border);
+  border-radius: 10px;
+  background: var(--library-surface);
+  color: var(--library-ink);
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+#workshop .material-search input::placeholder {
+  color: var(--library-muted);
+  opacity: 1;
+}
+
+#workshop #material-favorites,
+#workshop .material-chips button,
+#workshop .material-reset {
+  min-block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--library-control-border);
+  border-radius: 10px;
+  padding: 6px 11px;
+  background: var(--library-surface);
+  color: var(--library-forest);
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#workshop #material-favorites {
+  min-block-size: 48px;
+  min-inline-size: 115px;
+}
+
+#workshop #material-favorites:hover,
+#workshop .material-chips button:hover,
+#workshop .material-reset:hover {
+  background: #e1ede3;
+}
+
+#workshop #material-favorites[aria-pressed='true'],
+#workshop .material-chips button[aria-pressed='true'] {
+  background: var(--library-green);
+  border-color: var(--library-green);
+  color: #fff;
+}
+
+#workshop .material-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #8ea697 transparent;
+  padding: 4px 4px 9px;
+  margin-inline: -4px;
+}
+
+#workshop .material-chips button {
+  flex: none;
+  border-color: #87998b;
+}
+
+#workshop .material-chip-count,
+#workshop #favorite-count {
+  display: inline-grid;
+  min-inline-size: 20px;
+  block-size: 20px;
+  padding-inline: 3px;
+  place-items: center;
+  border-radius: 999px;
+  background: #e3ece3;
+  color: var(--library-forest);
+  font-size: .72rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#workshop [aria-pressed='true'] > .material-chip-count,
+#workshop #material-favorites[aria-pressed='true'] > #favorite-count {
+  background: #f5e7c9;
+  color: #35240d;
+}
+
+#workshop :is(#material-search,#material-favorites,.material-chips button,.material-star,.material-reset):focus-visible {
+  outline: 3px solid var(--library-green);
+  outline-offset: 3px;
+}
+
+#workshop #material-count {
+  margin-block: 8px 13px;
+  color: var(--library-muted);
+  font-size: .9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+#workshop #material-grid {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  align-items: stretch;
+}
+
+#workshop .material-item {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+}
+
+#workshop .material-item > .show-card {
+  block-size: 100%;
+}
+
+#workshop .material-destination {
+  inline-size: fit-content;
+  margin-block-start: 4px;
+  color: var(--library-green);
+  font-size: .8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+#workshop .material-live-art {
+  background: #0a2e22;
+}
+
+#workshop .material-art-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 3px;
+  padding: 12px 35px;
+  text-align: center;
+  background: linear-gradient(145deg,#123d2e,#06231a);
+  color: #fffdf7;
+}
+
+#workshop .material-art-fallback small {
+  color: #ebd6ad;
+  font-size: .8rem;
+}
+
+#workshop .material-live-art > .material-remote-image {
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+}
+
+#workshop .material-live-art[data-material-media='ready'] > .material-art-fallback {
+  visibility: hidden;
+}
+
+#workshop .material-live-art[data-material-media='ready'] > .material-remote-image {
+  opacity: 1;
+}
+
+#workshop .art-moon {
+  padding: 8px;
+  background: #06231a;
+}
+
+#workshop .art-moon > img {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+}
+
+#workshop .material-item > .material-star {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 9px;
+  inset-inline-end: 9px;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid #87998b;
+  border-radius: 10px;
+  background: #fffdf8;
+  color: var(--library-forest);
+  font: 24px/1 Georgia,serif;
+}
+
+#workshop .material-item > .material-star:hover {
+  background: #edf3ed;
+}
+
+#workshop .material-item > .material-star[aria-pressed='true'] {
+  background: #f5e7c9;
+  border-color: #987138;
+  color: #604317;
+}
+
+#workshop #material-empty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 14px;
+  align-items: center;
+  margin: 10px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--library-border);
+  border-radius: 13px;
+  background: #eef2ed;
+  color: var(--library-ink);
+}
+
+#workshop [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 800px) {
+  #workshop #material-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media (max-width: 440px) {
+  #workshop .materials-controls {
+    grid-template-columns: minmax(0,1fr);
+    justify-items: stretch;
+  }
+  #workshop #material-favorites {
+    justify-self: start;
+  }
+}
+@media (max-width: 360px) {
+  #workshop #material-grid {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media print {
+  #workshop .materials-controls,
+  #workshop .material-chips,
+  #workshop #material-count,
+  #workshop .material-star,
+  #workshop #material-empty {
+    display: none !important;
+  }
+  #workshop #material-grid > .material-item[hidden] {
+    display: grid !important;
+  }
+}
+
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="topbar"><div class="shell barin">
+  <a class="word" href="#top"><img src="references/faifa-mark-reference.png" width="38" height="38" alt=""><span>دليل جبال فيفاء</span></a>
+  <nav aria-label="التنقل الرئيسي"><a href="#workshop">المكتبة</a><a href="proposed/journey.html">رحلة التطبيق</a><a href="#release">مركز النشر</a><a href="#identity-library">الهوية</a><a href="proposed/product.html">نظام هوية المنتج</a><a href="proposed/watercolors.html">الألوان المائية</a><a href="#documents">العرض والملفات</a><a href="#copy">نصوص النشر</a></nav>
+  <a class="outline button print-button" href="faifa-brand-guide.pdf">الدليل PDF</a>
+</div></header>
+<main id="main">
+<header class="cover">
+  <img class="cover-photo" src="references/faifa-hero-reference.png" alt="سفوح جبال فيفاء فوق الغيم عند الغروب" width="1280" height="720" fetchpriority="high">
+  <div class="shell cover-inner">
+    <p class="eyebrow">دليل جبال فيفاء <span aria-hidden="true">·</span> Faifa Mountains</p>
+    <h1>مكتبة الهوية<br><span>والتطبيقات</span></h1>
+    <p class="summary">الهوية الاستراتيجية والبصرية لدليل جبال فيفاء. مرجع واحد للشعارات والألوان والخامات، وقوالب للموقع والتطبيق ومواد النشر.</p>
+    <div class="actions"><a class="button gold" href="#identity-library">افتح مكتبة الهوية <span aria-hidden="true">↓</span></a><a class="button on-cover" href="START-HERE.html">عرض الهوية للمالك</a></div>
+    <p class="edition">نسخة مراجعة 1.7 <span aria-hidden="true">·</span> 5 ديسمبر 2026</p>
+  </div>
+</header>
+<section class="shell start" id="start" aria-labelledby="start-title">
+  <div class="kicker">كيف تستخدم المكتبة</div><h2 id="start-title">ابدأ من هنا</h2>
+  <div class="entry-grid">
+    <a class="entry" href="#identity-library"><span class="entry-arrow" aria-hidden="true">↙</span><strong>للمصمم</strong><span>معاينات الأصول وقواعد اختيار النسخة الصحيحة.</span></a>
+    <a class="entry" href="#digital"><span class="entry-arrow" aria-hidden="true">↙</span><strong>للمطور</strong><span>قيم الواجهة والوضعان وحالات التفاعل في أمثلة مباشرة.</span></a>
+    <a class="entry" href="#workshop"><span class="entry-arrow" aria-hidden="true">↙</span><strong>للمسوق</strong><span>مواد نشر وقوالب ونصوص حسب الجمهور.</span></a>
+  </div>
+  <div class="status-line"><span class="badge existing">منشور أو مرفق</span><span>عنصر من الموقع أو من الأصول المرجعية التي قدّمها صاحب المشروع.</span><span class="badge pending">مقترح للاعتماد</span><span>صياغة أو مواصفة أو أصل عمل جديد ضمن الحزمة.</span></div>
+</section>
+<section class="shell start release" id="release" aria-labelledby="release-title">
+  <div class="section-intro"><h2 id="release-title">مركز النشر</h2><span class="badge pending">نسخة 1.7 للمراجعة</span></div>
+  <div class="release-panel">
+    <div>
+      <h3>حزمة هوية جبال فيفاء</h3>
+      <p>ابدأ بعرض المالك لمراجعة الاتجاه، ثم استخدم بطاقة الهوية أثناء التصميم. تجمع الحزمة ملفات الشعار والخطوط والقوالب والمطبوعات وسجلّ مصادرها.</p>
+      <div class="actions"><a class="button on-cover" href="START-HERE.html">عرض الهوية للمالك</a><a class="button gold" download data-local-download=".downloads/faifa-brand-kit.zip" hidden>تنزيل حزمة الهوية</a><a class="button on-cover" href="#identity-library">عرض أصول الحزمة</a><a class="button on-cover" href="faifa-brand-guide.pdf">قراءة الدليل PDF</a></div>
+    </div>
+    <div class="release-art" aria-hidden="true"><img src="proposed/logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg" alt=""></div>
+  </div>
+  <div class="release-grid">
+    <article><h3>جاهز للمراجعة</h3><p>نسخ الشعار، وأيقونات المنصات، وقوالب النشر، ونماذج المطبوعات والعرض.</p></article>
+    <article><h3>التحقق المحلي</h3><p>عرض الجوال وسطح المكتب، وملفات قابلة للفتح، وأبعاد التصدير وسلامة الحزم.</p></article>
+    <article><h3>قبل الاعتماد</h3><p>مطابقة مصدر الشعار الأصلي، وحقوق الصور، وفحص أصول التطبيق على الجهاز وعينة المطبعة.</p></article>
+  </div>
+  <div class="release-links"><a href="release-manifest.json" download>بيان الحزمة</a><a href="asset-register.csv" download>سجل الأصول والبصمات</a><a href="#delivery">حالة الاعتماد</a></div>
+</section>
+<section class="shell start identity-library" id="identity-library" aria-labelledby="identity-library-title">
+  <div class="section-intro"><h2 id="identity-library-title">مكتبة هوية جبال فيفاء</h2></div>
+  <p class="section-description">ألوان وخامات مرجعية، ورموز وتركيبات</p>
+  <div class="showcase"><a class="show-card" href="proposed/assets.html"><span class="show-art art-logo" aria-hidden="true"><img src="proposed/logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg" alt="" loading="lazy"></span><span class="show-label"><strong>الشعار والألوان والخطوط</strong><small>معاينة التركيبات والنسخ اللونية وملفات الخط والأيقونات.</small></span></a><a class="show-card" href="proposed/surfaces.html"><span class="show-art art-surfaces" aria-hidden="true"><img src="proposed/visual/terraces-pattern.svg" alt="" loading="lazy"><img src="proposed/visual/terraces-pattern-light.svg" alt="" loading="lazy"></span><span class="show-label"><strong>الخامات والأسطح</strong><small>قواعد الغلاف المصوّر ودرجات القراءة والمساحات.</small></span></a><a class="show-card" href="proposed/platform/index.html"><span class="show-art art-og" aria-hidden="true"><img src="previews/platform.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>الأغلفة وأصول المنصات</strong><small>أيقونات المتصفح والتطبيق وملفات المشاركة.</small></span></a></div><div class="identity-actions"><a class="button outline" href="downloads/faifa-core-marks.zip" download>حزمة الشعار الأساسية</a><a class="button outline" href="downloads/faifa-logos.zip" download>مجموعة الشعارات الكاملة</a><a class="button outline" href="downloads/faifa-platform-assets.zip" download>تنزيل أصول المنصات</a></div>
+</section>
+<section class="shell start workshop" id="workshop" aria-labelledby="workshop-title"><div class="materials-header"><h2 id="workshop-title">مكتبة المواد</h2><p class="materials-summary"><span data-material-total>31</span> معاينة من حزمة فيفاء</p></div>
+    <div class="materials-controls"><label class="material-search"><span>ابحث في مكتبة المواد</span><input id="material-search" type="search" placeholder="ابحث عن: رحلة التطبيق، أبيض، مشروع، شعار…" autocomplete="off" aria-controls="material-grid"></label><button id="material-favorites" type="button" aria-pressed="false" aria-controls="material-grid"><span aria-hidden="true">☆</span> المفضلة <span id="favorite-count">0</span></button></div>
+    <div class="material-chips" role="group" aria-label="فئات مكتبة المواد"><button type="button" data-material-filter="current" aria-pressed="true">الحالي</button><button type="button" data-material-filter="all" aria-pressed="false">كل المواد</button><button type="button" data-material-filter="journey" aria-pressed="false">رحلة التطبيق</button><button type="button" data-material-filter="campaigns" aria-pressed="false">الحملات</button><button type="button" data-material-filter="layouts" aria-pressed="false">توزيعات القوالب</button><button type="button" data-material-filter="ios" aria-pressed="false">App Store</button><button type="button" data-material-filter="android" aria-pressed="false">Google Play</button><button type="button" data-material-filter="logos" aria-pressed="false">الشعارات</button><button type="button" data-material-filter="archive" aria-pressed="false">الأرشيف</button><button type="button" data-material-filter="zip" aria-pressed="false">صور الحزمة</button></div>
+    <p id="material-count" role="status"></p><div id="material-grid" class="showcase"><article class="material-item" data-material-id="overview-0" data-material-categories="current" data-material-search="المكوّنات الرقمية أزرار وحقول وبطاقات وحالات قابلة للتجربة.  افتح المعاينة الحالي" data-print-selected><a class="show-card" href="proposed/digital.html"><span class="show-art art-digital" aria-hidden="true"><span class="ui-sheet"><b>الأماكن والمطلات</b><span>اختر المكان واطّلع على موقعه.</span><span class="ui-action">استعرض الأماكن</span></span></span><span class="show-label"><strong>المكوّنات الرقمية</strong><small>أزرار وحقول وبطاقات وحالات قابلة للتجربة.</small><span class="material-destination">افتح المعاينة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة المكوّنات الرقمية إلى المفضلة">☆</button></article><article class="material-item" data-material-id="overview-1" data-material-categories="current journey" data-material-search="رحلة التطبيق لقطات منشورة من App Store وGoogle Play. إيفون آيفون أندرويد متجر متجر التطبيقات لقطة screenshot ios android افتح المعاينة الحالي رحلة التطبيق" data-print-selected><a class="show-card" href="proposed/journey.html"><span class="show-art art-story material-live-art" aria-hidden="true"><span class="material-art-fallback"><b>لقطات رحلة التطبيق</b><small>تظهر الصورة عند الاتصال</small></span><img class="material-remote-image" src="https://play-lh.googleusercontent.com/ipwgmlcrAItXonmEkrTrFguAFvDg_RcPw-fqHjYoDxNy0Q7rZy28yueAVoPh1A51CVYrx9N-y8I2oq-4beDNlQ=w300" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="show-label"><strong>رحلة التطبيق</strong><small>لقطات منشورة من App Store وGoogle Play.</small><span class="material-destination">افتح المعاينة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة رحلة التطبيق إلى المفضلة">☆</button></article><article class="material-item" data-material-id="overview-2" data-material-categories="current campaigns" data-material-search="قوالب النشر والتواصل نماذج تحرير وتصدير للزوار والأعمال ومشاركات الصور.  افتح المعاينة الحالي الحملات" data-print-selected><a class="show-card" href="proposed/templates.html"><span class="show-art art-og" aria-hidden="true"><img src="previews/social.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>قوالب النشر والتواصل</strong><small>نماذج تحرير وتصدير للزوار والأعمال ومشاركات الصور.</small><span class="material-destination">افتح المعاينة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة قوالب النشر والتواصل إلى المفضلة">☆</button></article><article class="material-item" data-material-id="overview-3" data-material-categories="current" data-material-search="مكتبة الطباعة مراسلات وبطاقة تواصل وبطاقة تعريف مع عينات PDF.  افتح المعاينة الحالي" data-print-selected><a class="show-card" href="proposed/print/index.html"><span class="show-art art-print" aria-hidden="true"><img src="previews/print.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>مكتبة الطباعة</strong><small>مراسلات وبطاقة تواصل وبطاقة تعريف مع عينات PDF.</small><span class="material-destination">افتح المعاينة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة مكتبة الطباعة إلى المفضلة">☆</button></article><article class="material-item" data-material-id="overview-4" data-material-categories="current" data-material-search="عرض التعريف والشراكات ست شرائح تُعرّف بالدليل وتشرح فائدته لأصحاب الأعمال.  افتح المعاينة الحالي" data-print-selected><a class="show-card" href="proposed/campaign/faifa-partner-presentation.html"><span class="show-art art-og" aria-hidden="true"><img src="previews/presentation.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>عرض التعريف والشراكات</strong><small>ست شرائح تُعرّف بالدليل وتشرح فائدته لأصحاب الأعمال.</small><span class="material-destination">افتح المعاينة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة عرض التعريف والشراكات إلى المفضلة">☆</button></article><article class="material-item" data-material-id="overview-5" data-material-categories="current campaigns" data-material-search="نصوص الحملة والمتاجر صياغات عربية وإنجليزية جاهزة للتخصيص والنسخ.  افتح المعاينة الحالي الحملات" data-print-selected><a class="show-card" href="proposed/campaign/copy.html"><span class="show-art art-copy" aria-hidden="true"><b>تعرّف على فيفاء</b><span class="glyph-lat" dir="ltr">Explore Faifa</span></span><span class="show-label"><strong>نصوص الحملة والمتاجر</strong><small>صياغات عربية وإنجليزية جاهزة للتخصيص والنسخ.</small><span class="material-destination">افتح المعاينة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة نصوص الحملة والمتاجر إلى المفضلة">☆</button></article><article class="material-item" data-material-id="moon-cover" data-material-categories="current campaigns layouts" data-material-search="غلاف جارة القمر تكوين أفقي لتقديم الحملة على غلاف الحساب. جارة القمر ليلي ليلية الليل القمر غطاء غلاف بانر بنر أفقي cover افتح القالب المحدد الحالي الحملات توزيعات القوالب"><a class="show-card" href="proposed/moon.html#cover"><span class="show-art art-moon" aria-hidden="true"><img src="previews/moon-cover.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>غلاف جارة القمر</strong><small>تكوين أفقي لتقديم الحملة على غلاف الحساب.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة غلاف جارة القمر إلى المفضلة">☆</button></article><article class="material-item" data-material-id="moon-story" data-material-categories="current campaigns layouts" data-material-search="قصة جارة القمر تكوين رأسي لقصة الحملة. جارة القمر ليلي ليلية الليل القمر قصة قصه ستوري رأسي عمودي story افتح القالب المحدد الحالي الحملات توزيعات القوالب"><a class="show-card" href="proposed/moon.html#story"><span class="show-art art-moon" aria-hidden="true"><img src="previews/moon-story.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>قصة جارة القمر</strong><small>تكوين رأسي لقصة الحملة.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة قصة جارة القمر إلى المفضلة">☆</button></article><article class="material-item" data-material-id="moon-post" data-material-categories="current campaigns layouts" data-material-search="منشور جارة القمر تكوين مربع لمنشور تعريفي بالحملة. جارة القمر ليلي ليلية الليل القمر منشور مربع بوست محتوى تعريفي post افتح القالب المحدد الحالي الحملات توزيعات القوالب"><a class="show-card" href="proposed/moon.html#post"><span class="show-art art-moon" aria-hidden="true"><img src="previews/moon-post.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>منشور جارة القمر</strong><small>تكوين مربع لمنشور تعريفي بالحملة.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة منشور جارة القمر إلى المفضلة">☆</button></article><article class="material-item" data-material-id="store-ios" data-material-categories="current journey ios" data-material-search="لقطات App Store معاينات iPhone المنشورة في صفحة المتجر السعودية. آيفون آبل ايفون ابل ios متجر صور لقطة screenshot انتقل إلى لقطات المتجر الحالي رحلة التطبيق App Store"><a class="show-card" href="proposed/journey.html#ios"><span class="show-art art-story material-live-art" aria-hidden="true"><span class="material-art-fallback"><b>لقطات App Store</b><small>تظهر الصورة عند الاتصال</small></span><img class="material-remote-image" src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/da/85/9e/da859e5e-a3fb-44bf-162c-6e53b9d23b58/01.png/320x480bb.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="show-label"><strong>لقطات App Store</strong><small>معاينات iPhone المنشورة في صفحة المتجر السعودية.</small><span class="material-destination">انتقل إلى لقطات المتجر</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة لقطات App Store إلى المفضلة">☆</button></article><article class="material-item" data-material-id="store-android" data-material-categories="current journey android" data-material-search="لقطات Google Play المعاينات المنشورة لتقديم رحلة جبال فيفاء. اندرويد جوجل غوغل قوقل بلاي google android متجر صور لقطة screenshot انتقل إلى لقطات المتجر الحالي رحلة التطبيق Google Play"><a class="show-card" href="proposed/journey.html#android"><span class="show-art art-story material-live-art" aria-hidden="true"><span class="material-art-fallback"><b>لقطات Google Play</b><small>تظهر الصورة عند الاتصال</small></span><img class="material-remote-image" src="https://play-lh.googleusercontent.com/ipwgmlcrAItXonmEkrTrFguAFvDg_RcPw-fqHjYoDxNy0Q7rZy28yueAVoPh1A51CVYrx9N-y8I2oq-4beDNlQ=w300" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="show-label"><strong>لقطات Google Play</strong><small>المعاينات المنشورة لتقديم رحلة جبال فيفاء.</small><span class="material-destination">انتقل إلى لقطات المتجر</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة لقطات Google Play إلى المفضلة">☆</button></article><article class="material-item" data-material-id="platforms" data-material-categories="current ios android" data-material-search="أيقونات المنصات الأيقونات بمقاساتها ونسخ المشاركة للموقع والتطبيق. تطبيق favicon pwa ios android افتح المعاينة الحالي App Store Google Play"><a class="show-card" href="proposed/platform/index.html"><span class="show-art art-og" aria-hidden="true"><img src="previews/platform.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>أيقونات المنصات</strong><small>الأيقونات بمقاساتها ونسخ المشاركة للموقع والتطبيق.</small><span class="material-destination">افتح المعاينة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة أيقونات المنصات إلى المفضلة">☆</button></article><article class="material-item" data-material-id="logo-reference" data-material-categories="current logos" data-material-search="الأيقونة المرفقة الصورة المرجعية بألوانها · PNG 1024 × 1024. ملون أخضر صورة الحساب الرمز انتقل إلى الأصل الحالي الشعارات"><a class="show-card" href="proposed/assets.html#faifa-mark-reference"><span class="show-art art-logo" aria-hidden="true"><img src="references/faifa-mark-reference.png" alt="" loading="lazy"></span><span class="show-label"><strong>الأيقونة المرفقة</strong><small>الصورة المرجعية بألوانها · PNG 1024 × 1024.</small><span class="material-destination">انتقل إلى الأصل</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة الأيقونة المرفقة إلى المفضلة">☆</button></article><article class="material-item" data-material-id="logo-signature" data-material-categories="logos" data-material-search="التركيبة العربية الأفقية نسخة مقترحة · ذهبي وعاجي فوق الأخضر. عربي ذهبي شعار svg انتقل إلى الأصل الشعارات"><a class="show-card" href="proposed/assets.html#faifa-lockup-ar-horizontal-signature"><span class="show-art art-logo" aria-hidden="true"><img src="proposed/logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg" alt="" loading="lazy"></span><span class="show-label"><strong>التركيبة العربية الأفقية</strong><small>نسخة مقترحة · ذهبي وعاجي فوق الأخضر.</small><span class="material-destination">انتقل إلى الأصل</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة التركيبة العربية الأفقية إلى المفضلة">☆</button></article><article class="material-item" data-material-id="logo-english" data-material-categories="logos" data-material-search="التركيبة الإنجليزية نسخة مقترحة · أبيض أحادي للسطح الداكن. ابيض white شعار انجليزي svg انتقل إلى الأصل الشعارات"><a class="show-card" href="proposed/assets.html#faifa-lockup-en-horizontal-mono-white"><span class="show-art art-logo" aria-hidden="true"><img src="proposed/logos/svg/faifa-lockup-en-horizontal-mono-white-proposal.svg" alt="" loading="lazy"></span><span class="show-label"><strong>التركيبة الإنجليزية</strong><small>نسخة مقترحة · أبيض أحادي للسطح الداكن.</small><span class="material-destination">انتقل إلى الأصل</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة التركيبة الإنجليزية إلى المفضلة">☆</button></article><article class="material-item" data-material-id="logo-bilingual" data-material-categories="logos" data-material-search="التركيبة ثنائية اللغة نسخة مقترحة · أخضر أحادي للسطح الفاتح. عربي انجليزي أخضر شعار svg انتقل إلى الأصل الشعارات"><a class="show-card" href="proposed/assets.html#faifa-lockup-ar-en-horizontal-mono-forest"><span class="show-art art-light-logo" aria-hidden="true"><img src="proposed/logos/svg/faifa-lockup-ar-en-horizontal-mono-forest-proposal.svg" alt="" loading="lazy"></span><span class="show-label"><strong>التركيبة ثنائية اللغة</strong><small>نسخة مقترحة · أخضر أحادي للسطح الفاتح.</small><span class="material-destination">انتقل إلى الأصل</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة التركيبة ثنائية اللغة إلى المفضلة">☆</button></article><article class="material-item" data-material-id="account-cover" data-material-categories="layouts campaigns" data-material-search="غلاف الحساب غطاء أفقي · 1500 × 500. بنر بانر ذراع منفة غروب أفقي cover افتح القالب المحدد الحملات توزيعات القوالب"><a class="show-card" href="proposed/templates.html#cover"><span class="show-art art-og" aria-hidden="true"><img src="previews/account-cover.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>غلاف الحساب</strong><small>غطاء أفقي · 1500 × 500.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة غلاف الحساب إلى المفضلة">☆</button></article><article class="material-item" data-material-id="account-avatar" data-material-categories="layouts" data-material-search="صورة الحساب قص دائري ومعاينة مربعة · 1024 × 1024. أيقونة دائرة بروفايل افاتار avatar افتح القالب المحدد توزيعات القوالب"><a class="show-card" href="proposed/templates.html#avatar"><span class="show-art art-light-logo" aria-hidden="true"><img src="proposed/logos/svg/faifa-symbol-circle-signature-proposal.svg" alt="" loading="lazy"></span><span class="show-label"><strong>صورة الحساب</strong><small>قص دائري ومعاينة مربعة · 1024 × 1024.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة صورة الحساب إلى المفضلة">☆</button></article><article class="material-item" data-material-id="lookout" data-material-categories="layouts campaigns" data-material-search="منشور المطلات تكوين مربع للزائر قبل الرحلة · 1080 × 1080. الزوار مطل معالم طبيعة صور فيفاء افتح القالب المحدد الحملات توزيعات القوالب"><a class="show-card" href="proposed/templates.html#lookout"><span class="show-art art-og material-live-art" aria-hidden="true"><span class="material-art-fallback"><b>صورة من جبال فيفاء</b><small>تظهر الصورة عند الاتصال</small></span><img class="material-remote-image" src="https://img.faifa.app/t/ph10583cd5c1e0.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="show-label"><strong>منشور المطلات</strong><small>تكوين مربع للزائر قبل الرحلة · 1080 × 1080.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة منشور المطلات إلى المفضلة">☆</button></article><article class="material-item" data-material-id="weather" data-material-categories="layouts campaigns" data-material-search="قصة قبل الزيارة تكوين رأسي للطقس · 1080 × 1920. ستوري طقس توقعات مطل العبسية story افتح القالب المحدد الحملات توزيعات القوالب"><a class="show-card" href="proposed/templates.html#weather-story"><span class="show-art art-story" aria-hidden="true"><img src="previews/weather-story.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>قصة قبل الزيارة</strong><small>تكوين رأسي للطقس · 1080 × 1920.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة قصة قبل الزيارة إلى المفضلة">☆</button></article><article class="material-item" data-material-id="map" data-material-categories="layouts campaigns" data-material-search="منشور الخريطة إطلاق قسم أو تحديث · 1080 × 1080. الخريطة خطوط طرق اتجاهات خط ثمانية map افتح القالب المحدد الحملات توزيعات القوالب"><a class="show-card" href="proposed/templates.html#map-launch"><span class="show-art art-og" aria-hidden="true"><img src="previews/map-launch.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>منشور الخريطة</strong><small>إطلاق قسم أو تحديث · 1080 × 1080.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة منشور الخريطة إلى المفضلة">☆</button></article><article class="material-item" data-material-id="photo-submissions" data-material-categories="current layouts campaigns" data-material-search="فيفاء بعدسات أهلها دعوة الزوّار لمشاركة صورهم من فيفاء. صور الزوار تصوير مشاركة معرض مدرجات جبل الشراحيل افتح القالب المحدد الحالي الحملات توزيعات القوالب"><a class="show-card" href="proposed/templates.html#community-photos"><span class="show-art art-og material-live-art" aria-hidden="true"><span class="material-art-fallback"><b>صورة من معرض فيفاء</b><small>تظهر الصورة عند الاتصال</small></span><img class="material-remote-image" src="https://img.faifa.app/t/phc44d3147c5ce.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="show-label"><strong>فيفاء بعدسات أهلها</strong><small>دعوة الزوّار لمشاركة صورهم من فيفاء.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة فيفاء بعدسات أهلها إلى المفضلة">☆</button></article><article class="material-item" data-material-id="merchant" data-material-categories="current layouts campaigns" data-material-search="حملة تسجيل المشاريع نموذج مربع يقود إلى بوابة الأعمال. التسجيل أصحاب المشاريع المحلات المقاهي سوق النفيعة افتح القالب المحدد الحالي الحملات توزيعات القوالب"><a class="show-card" href="proposed/templates.html#merchant-register"><span class="show-art art-og" aria-hidden="true"><img src="previews/social.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>حملة تسجيل المشاريع</strong><small>نموذج مربع يقود إلى بوابة الأعمال.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة حملة تسجيل المشاريع إلى المفضلة">☆</button></article><article class="material-item" data-material-id="offer" data-material-categories="layouts campaigns" data-material-search="عرض منشأة محلية قالب لعنوان العرض وتاريخه وشروطه. عروض تاريخ انتهاء عرض مشروع منشأة تخفيض افتح القالب المحدد الحملات توزيعات القوالب"><a class="show-card" href="proposed/templates.html#merchant-offer"><span class="show-art art-copy" aria-hidden="true"><b>عنوان العرض</b><span class="glyph-lat">اسم المنشأة · التاريخ · الشروط</span></span><span class="show-label"><strong>عرض منشأة محلية</strong><small>قالب لعنوان العرض وتاريخه وشروطه.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة عرض منشأة محلية إلى المفضلة">☆</button></article><article class="material-item" data-material-id="partner" data-material-categories="layouts campaigns" data-material-search="بطاقة تعريف لدى الشركاء تنسيق A6 لعرض رابط الدليل. مطبوعة بطاقة شريك بطاقة تعريف شراكات افتح القالب المحدد الحملات توزيعات القوالب"><a class="show-card" href="proposed/templates.html#partner-card"><span class="show-art art-print" aria-hidden="true"><img src="proposed/print/previews/partner-card-a6.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>بطاقة تعريف لدى الشركاء</strong><small>تنسيق A6 لعرض رابط الدليل.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة بطاقة تعريف لدى الشركاء إلى المفضلة">☆</button></article><article class="material-item" data-material-id="email" data-material-categories="layouts" data-material-search="توقيع البريد قالب نصي بروابط الدعم وموقع فيفاء. ايميل بريد الكتروني مراسلة email signature افتح القالب المحدد توزيعات القوالب"><a class="show-card" href="proposed/templates.html#email-signature"><span class="show-art art-copy" aria-hidden="true"><b>فريق دليل جبال فيفاء</b><span class="glyph-lat" dir="ltr">info@faifa.app</span></span><span class="show-label"><strong>توقيع البريد</strong><small>قالب نصي بروابط الدعم وموقع فيفاء.</small><span class="material-destination">افتح القالب المحدد</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة توقيع البريد إلى المفضلة">☆</button></article><article class="material-item" data-material-id="logo-circle" data-material-categories="current logos" data-material-search="الرمز الدائري دائرة خضراء بحواف خارجية شفافة · لصورة الحساب. دائري دائرة رمز شعار افاتار avatar مربعة انتقل إلى الأصل الحالي الشعارات"><a class="show-card" href="proposed/assets.html#faifa-symbol-circle-signature"><span class="show-art art-light-logo" aria-hidden="true"><img src="proposed/logos/svg/faifa-symbol-circle-signature-proposal.svg" alt="" loading="lazy"></span><span class="show-label"><strong>الرمز الدائري</strong><small>دائرة خضراء بحواف خارجية شفافة · لصورة الحساب.</small><span class="material-destination">انتقل إلى الأصل</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة الرمز الدائري إلى المفضلة">☆</button></article><article class="material-item" data-material-id="export-cover" data-material-categories="zip" data-material-search="صورة غلاف الحساب تصدير PNG من الحزمة · 1500 × 500 تنزيل تصدير png تنزيل PNG من الحزمة صور الحزمة"><a class="show-card" download="faifa-social-cover-1500x500.png" href="proposed/social/faifa-social-cover-1500x500.png"><span class="show-art art-og" aria-hidden="true"><img src="previews/account-cover.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>صورة غلاف الحساب</strong><small>تصدير PNG من الحزمة · 1500 × 500</small><span class="material-destination">تنزيل PNG من الحزمة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة صورة غلاف الحساب إلى المفضلة">☆</button></article><article class="material-item" data-material-id="export-story" data-material-categories="zip" data-material-search="صورة قصة الطقس تصدير PNG من الحزمة · 1080 × 1920 تنزيل تصدير png تنزيل PNG من الحزمة صور الحزمة"><a class="show-card" download="faifa-weather-story-1080x1920.png" href="proposed/social/faifa-weather-story-1080x1920.png"><span class="show-art art-story" aria-hidden="true"><img src="previews/weather-story.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>صورة قصة الطقس</strong><small>تصدير PNG من الحزمة · 1080 × 1920</small><span class="material-destination">تنزيل PNG من الحزمة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة صورة قصة الطقس إلى المفضلة">☆</button></article><article class="material-item" data-material-id="export-map" data-material-categories="zip" data-material-search="صورة منشور الخريطة تصدير PNG من الحزمة · 1080 × 1080 تنزيل تصدير png تنزيل PNG من الحزمة صور الحزمة"><a class="show-card" download="faifa-map-intro-1080x1080.png" href="proposed/social/faifa-map-intro-1080x1080.png"><span class="show-art art-og" aria-hidden="true"><img src="previews/map-launch.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>صورة منشور الخريطة</strong><small>تصدير PNG من الحزمة · 1080 × 1080</small><span class="material-destination">تنزيل PNG من الحزمة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة صورة منشور الخريطة إلى المفضلة">☆</button></article><article class="material-item" data-material-id="export-merchant" data-material-categories="zip" data-material-search="صورة منشور التسجيل تصدير PNG من الحزمة · 1080 × 1080 تنزيل تصدير png تنزيل PNG من الحزمة صور الحزمة"><a class="show-card" download="faifa-business-registration-1080x1080.png" href="proposed/social/faifa-business-registration-1080x1080.png"><span class="show-art art-og" aria-hidden="true"><img src="previews/social.jpg" alt="" loading="lazy"></span><span class="show-label"><strong>صورة منشور التسجيل</strong><small>تصدير PNG من الحزمة · 1080 × 1080</small><span class="material-destination">تنزيل PNG من الحزمة</span></span></a><button type="button" class="material-star" aria-pressed="false" aria-label="إضافة صورة منشور التسجيل إلى المفضلة">☆</button></article></div>
+    <p id="material-empty" hidden>لا توجد مواد مطابقة لاختيارك.</p></section>
+<section class="shell start product-entry" id="journey" aria-labelledby="journey-title">
+  <div class="product-intro"><div><h2 id="journey-title">رحلة التطبيق</h2><p>من شاشة التعريف إلى الخريطة وصفحة المكان، ثم العودة للطقس والمواقيت والصور. مثال الرحلة مبني على المسارات العامة ومواد المتاجر المنشورة.</p><div class="actions"><a class="button outline" href="proposed/journey.html">استعرض لقطات رحلة التطبيق</a><a class="button outline" href="https://apps.apple.com/sa/app/id6830892124?l=ar">App Store السعودية</a><a class="button outline" href="https://play.google.com/store/apps/details?id=com.fifaguide.app&amp;hl=ar&amp;gl=SA">Google Play</a></div></div><div class="product-path" aria-label="أمثلة لمسارات التطبيق"><span>اكتشف المكان</span><span>حدّد موقعه</span><span>تابع ما يهمك في فيفاء</span></div></div>
+</section>
+<section class="shell start product-entry" id="product-system" aria-labelledby="product-title">
+  <h2 id="product-title">نظام هوية المنتج</h2>
+  <p class="section-description">الفئة واسم المكان يوجّهان التصفح. الوقت والمصدر يرافقان بيانات «فيفاء اليوم». صورة الزائر تُنسب لمصوّرها، وحالة طلب المشروع توضّح الخطوة التالية.</p>
+  <div class="entry-grid product-decisions"><article class="entry"><strong>اكتشاف ووصول</strong><span>اختر «استعرض الأماكن» للرئيسية، «التفاصيل» لصفحة المكان، و«الاتجاهات» عند وجود موقع.</span></article><article class="entry"><strong>المعلومة اليومية</strong><span>احفظ لكل من الطقس والمواقيت اسمها، واجعل آخر تحديث أو مصدر ظاهرًا بجوار القراءة.</span></article><article class="entry"><strong>المشاركة والأعمال</strong><span>سمِّ المساهمة عند رفع الصورة، وفرّق بين إرسال طلب المشروع وظهور صفحته.</span></article></div>
+  <p class="actions"><a class="button outline" href="proposed/product.html">افتح نظام هوية المنتج</a></p>
+</section>
+<section class="shell start product-entry" id="watercolors" aria-labelledby="watercolors-title">
+  <h2 id="watercolors-title">الألوان المائية</h2><p class="section-description">خامات للأغلفة والمقدمات مستوحاة من ضباب المرتفعات وخضرة المدرجات وضوء الغروب. تظهر أمثلة القراءة والقيم الرقمية في معاينة الخامات.</p>
+  <div class="water-preview" aria-label="عينات تمهيدية مستوحاة من أجواء فيفاء"><span>ضباب القمم</span><span>خضرة المدرّجات</span><span>ذهب الغروب</span></div><p class="actions"><a class="button outline" href="proposed/watercolors.html">عاين وصفات الألوان المائية</a></p>
+</section>
+<section class="shell start product-entry" id="documents" aria-labelledby="documents-title">
+  <h2 id="documents-title">العرض والملفات</h2>
+  <div class="document-grid"><a class="document-card" href="proposed/presentation/faifa-owner-review.pdf"><strong>عرض صاحب الهوية</strong><bdi dir="ltr">PDF</bdi></a><a class="document-card" href="faifa-identity-card.pdf"><strong>بطاقة الهوية المختصرة</strong><bdi dir="ltr">PDF</bdi></a><a class="document-card" href="faifa-brand-guide.pdf"><strong>دليل الهوية</strong><bdi dir="ltr">PDF</bdi></a><a class="document-card" href="proposed/templates.html"><strong>القوالب</strong><bdi dir="ltr">HTML</bdi></a><a class="document-card" href="proposed/campaign/faifa-partner-presentation.html"><strong>العرض التعريفي</strong><bdi dir="ltr">HTML</bdi></a><a class="document-card" href="proposed/campaign/faifa-partner-presentation-preview.pdf"><strong>نسخة العرض</strong><bdi dir="ltr">PDF</bdi></a><a class="document-card" href="downloads/faifa-logos.zip"><strong>حزمة الشعارات</strong><bdi dir="ltr">ZIP</bdi></a><a class="document-card" href="asset-register.csv"><strong>سجل الأصول</strong><bdi dir="ltr">CSV</bdi></a></div>
+</section>
+<div class="shell body-grid">
+<aside class="toc"><nav aria-label="فصول الدليل"><strong>فصول الدليل</strong><a href="#strategy">استراتيجية العلامة</a><a href="#voice">اللغة والنبرة</a><a href="#identity">الشعار والتركيبات</a><a href="#palette">نظام الألوان</a><a href="#type">الخط والتنسيق</a><a href="#visual">التصوير والعناصر المساندة</a><a href="#digital">التطبيقات الرقمية</a><a href="#print-use">التطبيقات التجارية</a><a href="#gallery">مكتبة القوالب والصور</a><a href="#copy">نصوص النشر</a><a href="#delivery">الأصول والاعتماد</a></nav></aside>
+<div class="content">
+<section class="chapter" id="strategy" aria-labelledby="strategy-title">
+ <div class="section-label"><span>استراتيجية العلامة</span><span class="badge pending">مقترح للاعتماد</span></div>
+ <h2 id="strategy-title">فيفاء من تفاصيلها</h2>
+ <p class="lead">الأخضر العميق يربط الواجهة بجبال فيفاء، والذهبي يستعيد ضوء الغروب في الصورة المرجعية. نعطي المحتوى اليومي مساحات فاتحة وهادئة، ونحتفظ بالصورة الواسعة للحظات التقديم. لغويًا تسبق الفائدة الوصف الشعري عند البحث واستخدام الخدمة.</p>
+ <dl class="definitions">
+   <div><dt>التعريف</dt><dd>دليل محلي رقمي يجمع أماكن فيفاء ومطلاتها ومشاريعها وخدماتها، ويساعد على التخطيط والوصول والتواصل.</dd></div>
+   <div><dt>الرؤية</dt><dd>أن يكون دليل جبال فيفاء مرجعًا محليًا يُرجع إليه للتعرّف على المحافظة والوصول إلى تفاصيلها.</dd></div>
+   <div><dt>الرسالة</dt><dd>ترتيب ما يحتاجه أهل فيفاء وزوّارها في دليل سهل التصفح، وإتاحة تقديم الأماكن والمشاريع المحلية بمعلومات مفيدة.</dd></div>
+   <div><dt>التموضع</dt><dd>دليل محلي لأهل فيفاء ومن يزورها. يساعد القارئ على اختيار وجهته من التصنيفات، ثم مراجعة موقعها وتفاصيل الوصول أو التواصل المتاحة.</dd></div>
+   <div><dt>الميزة العملية</dt><dd>يجمع المطلات وأماكن الإقامة والمشاريع والخدمات اليومية في نطاق فيفاء، ويربط تفاصيلها بالتصنيفات والخريطة وصفحات المشاريع.</dd></div>
+   <div><dt>وعد العلامة</dt><dd>يساعدك الدليل على اختيار وجهتك ومعرفة موقعها أو التواصل معها من المعلومات المتاحة في صفحتها.</dd></div>
+   <div><dt>الشخصية</dt><dd>نرحّب بسؤال يتصل بحاجة القارئ، ونستخدم أسماء الأماكن التي يعرفها أهلها، ونضع المعلومة العملية بجوار الإجراء، ونذكر التوقيت أو المصدر عندما تتغيّر المعلومة.</dd></div>
+   <div><dt>القيم</dt><dd><b>الوضوح</b> عنوان مباشر ومعلومة قابلة للتحديث. <b>العناية بالمكان</b> تصوير يحفظ الخصوصية. <b>المنفعة المحلية</b> إظهار بيانات المشاريع. <b>الأمانة</b> الفصل بين الإعلان والمعلومة التحريرية.</dd></div>
+ </dl>
+ <h3>من نخاطب وما الذي يحتاجه</h3>
+ <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">الجمهور</th><th scope="col">ما يريد إنجازه</th><th scope="col">الرسالة الأولى والإجراء</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">الزائر قبل الرحلة</th><td>يختار مطلًا أو معلمًا ويتهيأ للزيارة.</td><td>اختر مكانك واعرف موقعه قبل الانطلاق. <a href="https://faifa.app/dalil/places">استعرض المطلات</a></td></tr>
+      <tr><th scope="row">الزائر في فيفاء</th><td>يجد طعامًا أو مكان إقامة أو خدمة.</td><td>تصفّح الفئة وراجع تفاصيل المكان المتاحة. <a href="https://faifa.app/explore/">افتح الخريطة</a></td></tr>
+      <tr><th scope="row">أهالي فيفاء</th><td>يبحثون عن خدمة أو معلومة يومية ويشاركون في تحسين الدليل.</td><td>ابحث حسب نوع الخدمة ثم راجع معلومات التواصل. <a href="https://faifa.app/dalil/services">تصفّح الخدمات</a></td></tr>
+      <tr><th scope="row">زوّار يشاركون صورهم</th><td>يعرضون صورة التقطوها خلال الزيارة.</td><td>شارك صورة من زيارتك عبر التطبيق. تخضع الصور للمراجعة قبل ظهورها. <a href="https://faifa.app/#download">حمّل التطبيق</a></td></tr>
+      <tr><th scope="row">المشاريع والأسر المنتجة</th><td>يعرّفون الجمهور بنشاطهم ويعرضون بيانات التواصل.</td><td>أرسل بيانات مشروعك وصوره للعرض بعد مراجعة الطلب واعتماده. <a href="https://faifa.app/business/#portal">سجّل مشروعك</a></td></tr>
+    </tbody>
+  </table>
+</div>
+ <p>السوق الأول هو محافظة فيفاء في منطقة جازان والزوّار المهتمون بها. العربية لغة الموقع، وعرضا المتجرين يذكران دعم العربية والإنجليزية في التطبيق. <a href="https://faifa.app/">الموقع</a> · <a href="https://faifa.app/business/">صفحة الأعمال</a> · <a href="https://www.spa.gov.sa/N2692697">واس</a> · <a href="https://apps.apple.com/sa/app/id6830892124">App Store السعودية</a> · <a href="https://play.google.com/store/apps/details?id=com.fifaguide.app">Google Play</a></p>
+</section>
+<section class="chapter" id="voice" aria-labelledby="voice-title">
+ <div class="section-label"><span>الهوية اللفظية</span><span class="badge pending">مقترح للاعتماد</span></div>
+ <h2 id="voice-title">ترحيب يعرف الطريق</h2>
+ <div class="callout"><b>الاسم والعبارات</b><p>الاسم التعريفي <strong>دليل جبال فيفاء</strong>، واسم المنتج المختصر <strong>جبال فيفاء</strong> كما يظهر في المتاجر. الصيغة اللاتينية المنشورة <strong lang="en" dir="ltr">Faifa Mountains</strong>. «جارة القمر» لقب المكان ويصلح توقيعًا في مواد التعريف. العبارة المنشورة في افتتاحية الموقع «فيفاء «جارة القمر» بين يديك».</p><p>العبارة التعريفية المقترحة <strong>دليل الأماكن والمشاريع والخدمات في فيفاء.</strong> الشعار اللفظي المقترح <strong>فيفاء أقرب إليك.</strong> ترجمة الحملة عند الحاجة <strong lang="en" dir="ltr">Faifa, closer to you.</strong></p></div>
+ <p>اكتب بالفصحى المعاصرة. استخدم «اطّلع»، «تصفّح»، «سجّل» عندما تصف وجهة الفعل. قدّم الفئة والمعلومة في جملة قصيرة، واجعل لقب «جارة القمر» للمقدمات. في الطقس والمواقيت أظهر الوقت ومصدر البيانات المتاح، وفي الإعلانات سمِّ العرض ومدته وشروطه. عند مراجعة الطلب، اذكر ما حدث وما يتوقعه صاحب الطلب.</p>
+ <h3>كيف تظهر شخصية الدليل في الكتابة؟</h3>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">السمة</th><th scope="col">قرار التحرير</th><th scope="col">مثال</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">مضيافة</th><td>ابدأ بحاجة القارئ واكتب بضمير المخاطب.</td><td>تخطّط لزيارة فيفاء؟ ابدأ من المطلات والمعالم.</td></tr>
+      <tr><th scope="row">محلية</th><td>اذكر اسم المكان كما يظهر في الدليل، وانسب صورة المشاركة إلى مصوّرها عند السماح بذلك.</td><td>صورة من [اسم المكان] بعدسة [اسم المصوّر].</td></tr>
+      <tr><th scope="row">عملية</th><td>اختم بفعل يطابق وجهة الرابط أو المرحلة الحالية.</td><td>افتح الخريطة. تابع طلبك في بوابة الأعمال.</td></tr>
+      <tr><th scope="row">هادئة</th><td>استخدم جملًا واضحة، واذكر موعد سريان المعلومة أو آخر تحديث عند الحاجة.</td><td>راجع أوقات العمل في صفحة المشروع قبل التوجّه إليه.</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>في أول ظهور خارج الموقع اذكر «دليل جبال فيفاء». للإشارة إلى التطبيق استخدم «جبال فيفاء» في النص العربي و<bdi lang="en" dir="ltr">Faifa Mountains</bdi> في النص الإنجليزي. أضف عبارة تعريفية إذا كان الجمهور يتعرّف على المنتج لأول مرة.</p>
+ <div class="table-wrap"><table><thead><tr><th>السياق</th><th>الصياغة المناسبة</th><th>يُتجنّب</th></tr></thead><tbody><tr><th>زيارة</th><td>استعرض مطلات فيفاء وافتح اتجاهات الوصول.</td><td>أفضل المطلات في السعودية.</td></tr><tr><th>نشاط محلي</th><td>اطّلع على رقم التواصل وأوقات العمل المعروضة.</td><td>تواصل فورًا مع أي مشروع في فيفاء.</td></tr><tr><th>تسجيل</th><td>استلمنا طلبك. يظهر مشروعك بعد المراجعة والاعتماد.</td><td>سجّل الآن وسيظهر مشروعك فورًا.</td></tr><tr><th>إعلان</th><td>عرض من «اسم النشاط» حتى «التاريخ». اطّلع على شروط العرض.</td><td>خصم لا يفوّت من مشروع نوصي به.</td></tr><tr><th>خطأ</th><td>تعذّر تحميل الأماكن. أعد المحاولة.</td><td>حدث خطأ غير متوقع!</td></tr></tbody></table></div>
+ <p>في محتوى الزوّار، تقود عبارات «استعرض الأماكن»، «افتح الخريطة»، «تعرّف على حالة الطقس» إلى صفحات معلومة. وفي الأعمال استخدم «سجّل مشروعك»، «أكمل بياناتك»، «تابع طلبك» وفق حالة العملية. اربط شارة «موثّق» بوثيقة النشاط المعتمدة بحسب وصف البوابة. <a href="https://faifa.app/business/">بوابة الأعمال</a> · <a href="#copy">نصوص قابلة للنسخ</a></p>
+</section>
+<section class="chapter" id="identity" aria-labelledby="identity-title">
+ <div class="section-label"><span>نظام الشعار</span><span class="badge pending">تركيبات مقترحة</span></div>
+ <h2 id="identity-title">الرَّمز والاسم</h2>
+ <p>يظهر في الأيقونة المنشورة خط قمم ذهبي داخل تكوين مقوّس من ذهبي وعاجي فوق خلفية خضراء. المرجع المرئي هو ملف المرفق <bdi dir="ltr" class="measure">PNG · 1024 × 1024</bdi> بخلفية مدمجة. رأس الموقع يجمع الأيقونة واسمًا نصيًا. النسخ الشفافة المتجهية أدناه رسم مشتق للمراجعة، ومحفوظ المرجع كما ورد. <a href="https://faifa.app/icon-512.png">أيقونة الموقع</a></p>
+ <div class="mark-grid">
+  <figure><div class="mark-tile mark-light"><img src="references/faifa-mark-reference.png" width="80" height="80" alt="الرمز المربع بخلفيته الخضراء"></div><figcaption>المرجع المرفق · أيقونة مربعة بصيغة PNG</figcaption></figure>
+  <figure><div class="mark-tile mark-light"><img src="proposed/logos/svg/faifa-symbol-circle-signature-proposal.svg" width="80" height="80" alt="دائرة خضراء تحمل الرمز الذهبي والعاجي"></div><figcaption>صورة الحساب المقترحة · دائرة بزوايا خارجية شفافة</figcaption></figure>
+  <figure><div class="mark-tile mark-dark"><img class="lockup-wide" src="proposed/logos/svg/faifa-lockup-ar-horizontal-signature-proposal.svg" alt="دليل جبال فيفاء" width="235" height="90"></div><figcaption>عربي أفقي · الشعار المصاحب للعناوين</figcaption></figure>
+  <figure><div class="mark-tile mark-light"><img class="lockup-tall" src="proposed/logos/svg/faifa-lockup-ar-vertical-light-surface-proposal.svg" alt="دليل جبال فيفاء" width="128" height="108"></div><figcaption>عربي رأسي · أغلفة ومربعات</figcaption></figure>
+  <figure><div class="mark-tile mark-dark"><img class="lockup-wide" src="proposed/logos/svg/faifa-lockup-en-horizontal-mono-white-proposal.svg" alt="Faifa Mountains" lang="en" width="235" height="78"></div><figcaption>لاتيني أفقي · أحادي معكوس</figcaption></figure>
+  <figure><div class="mark-tile mark-light"><img class="lockup-wide" src="proposed/logos/svg/faifa-lockup-ar-en-horizontal-mono-forest-proposal.svg" alt="دليل جبال فيفاء، Faifa Mountains" width="235" height="91"></div><figcaption>ثنائي اللغة · أخضر أحادي</figcaption></figure>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>القاعدة</th><th>المواصفة المقترحة</th></tr></thead><tbody>
+ <tr><th>مساحة الأمان</th><td>عرّف <bdi dir="ltr">H</bdi> بارتفاع الرسم المرئي، وامنح كل جانب <bdi dir="ltr">H ÷ 4</bdi> من أبعد حافة للرسم أو الاسم في التركيبة. احسب الفراغ الخارجي من حدود الشعار كاملة.</td></tr>
+ <tr><th>النسبة والمحاذاة</th><td>حافظ على نسبة الرمز الأصلية. في النسخة الأفقية اضبط ارتفاع حبر الاسم عند <bdi dir="ltr">0.40H</bdi> للعربية و<bdi dir="ltr">0.32H</bdi> للاتينية. ابدأ بفجوة أفقية <bdi dir="ltr">0.18H</bdi> أو رأسية <bdi dir="ltr">0.15H</bdi> بين الرسم والنص. حاذِ وسط الرمز إلى الكتلة النصية. العربية تبدأ من اليمين واللاتينية من اليسار. الاتجاه يغيّر ترتيب الكتلة مع بقاء رسم الرمز باتجاهه.</td></tr>
+ <tr><th>الحجم الأدنى</th><td>الرمز على الشاشة بارتفاع حاوية <bdi dir="ltr">32 px</bdi> على الأقل، وشارة الحساب <bdi dir="ltr">48 px</bdi> عرضًا عند المعاينة. ابدأ بالعرض <bdi dir="ltr">160 px</bdi> للأفقي العربي، و<bdi dir="ltr">185 px</bdi> للاتيني، و<bdi dir="ltr">112 / 140 px</bdi> للرأسي العربي/اللاتيني، و<bdi dir="ltr">200 px</bdi> للثنائي. في الطباعة ابدأ بـ<bdi dir="ltr">12 mm</bdi> للرمز و<bdi dir="ltr">42 mm</bdi> عرضًا للتركيبة، ثم اختبر عينة فعلية.</td></tr>
+ <tr><th>اللون والخلفية</th><td>ذهبي وعاجي فوق أخضر داكن ثابت، وأخضر وذهبي عميق فوق العاجي. استخدم الأخضر الأحادي للطباعة الأحادية الفاتحة، والأبيض الأحادي فوق الداكن. ضع قاعدة مصمتة خلف الرمز عند اختلاف إضاءة الصورة.</td></tr>
+ <tr><th>صيغ التسليم</th><td>الأصل المصوّر <bdi dir="ltr">PNG</bdi>. الرمز المشتق <bdi dir="ltr">SVG</bdi> بمسارات قابلة للتحرير و<bdi dir="ltr">PNG</bdi> شفاف. التركيبات اللغوية المشتقة تحفظ النص بشكل مسارات مع الرمز. مساحتها الآمنة مضمّنة في حدود SVG، واترك مساحة إضافية عند وضع الرمز المنفرد. يصدر ملف طباعة نهائي من مصدر يعتمد عليه المالك بعد تثبيت الاسم والنسب.</td></tr></tbody></table></div>
+ <div class="compare"><figure><div class="example correct"><img src="proposed/logos/svg/faifa-symbol-signature-proposal.svg" width="65" height="73" alt="الرمز بنسبه على سطح داكن"></div><figcaption><b>صحيح</b> · خلفية ثابتة وفراغ حول الرمز</figcaption></figure><figure><div class="example wrong"><img src="proposed/logos/svg/faifa-symbol-mono-white-proposal.svg" width="110" height="42" alt="الرمز ممدد أفقيًا فوق جزء ساطع من الصورة"></div><figcaption><b>خاطئ</b> · تمديد الرسم ووضعه فوق تفاصيل ساطعة</figcaption></figure></div>
+</section>
+<section class="chapter" id="palette" aria-labelledby="palette-title">
+ <div class="section-label"><span>نظام الألوان</span><span class="badge existing">أكواد من الموقع</span></div>
+ <h2 id="palette-title">أخضر الجبل، وذهب الضوء</h2>
+ <p>اعتمدنا أساس الصفحة الرئيسية في المواصفة المقترحة لتوحيد التطبيقات. الصفحات الداخلية المنشورة تستخدم درجات قريبة، منها <bdi dir="ltr">#F7F3EA</bdi> و<bdi dir="ltr">#06150F</bdi>. اجعل وضع المشاهدة تابعًا لتفضيل المستخدم أو الجهاز، وبدّل قيم المكوّن بحسب وظيفته. <a href="https://faifa.app/css/faifa.css">ألوان الصفحة الرئيسية</a> · <a href="https://faifa.app/css/site.css">ألوان الصفحات الداخلية</a></p>
+ <div class="swatches" id="swatches" aria-label="ألوان الهوية القابلة للنسخ"><button class="swatch" type="button" data-copy="color" data-copy-value="#0A2E22" title="نسخ #0A2E22"><span class="chip" style="--chip:#0A2E22"></span><span class="swatch-caption">أخضر عميق<code>#0A2E22</code><small>الغلاف والقاعدة الداكنة</small></span></button><button class="swatch" type="button" data-copy="color" data-copy-value="#0F4A36" title="نسخ #0F4A36"><span class="chip" style="--chip:#0F4A36"></span><span class="swatch-caption">أخضر أساسي<code>#0F4A36</code><small>أزرار وروابط الفاتح</small></span></button><button class="swatch" type="button" data-copy="color" data-copy-value="#D9B26F" title="نسخ #D9B26F"><span class="chip" style="--chip:#D9B26F"></span><span class="swatch-caption">ذهبي دافئ<code>#D9B26F</code><small>إبراز وإجراء الداكن</small></span></button><button class="swatch" type="button" data-copy="color" data-copy-value="#A87632" title="نسخ #A87632"><span class="chip" style="--chip:#A87632"></span><span class="swatch-caption">ذهبي عميق<code>#A87632</code><small>تفاصيل زخرفية</small></span></button><button class="swatch" type="button" data-copy="color" data-copy-value="#F8F6F1" title="نسخ #F8F6F1"><span class="chip" style="--chip:#F8F6F1"></span><span class="swatch-caption">عاجي<code>#F8F6F1</code><small>خلفية القراءة</small></span></button><button class="swatch" type="button" data-copy="color" data-copy-value="#FFFFFF" title="نسخ #FFFFFF"><span class="chip" style="--chip:#FFFFFF"></span><span class="swatch-caption">أبيض<code>#FFFFFF</code><small>أسطح وبطاقات</small></span></button><button class="swatch" type="button" data-copy="color" data-copy-value="#14231D" title="نسخ #14231D"><span class="chip" style="--chip:#14231D"></span><span class="swatch-caption">حبر أخضر<code>#14231D</code><small>نص أساسي فاتح</small></span></button><button class="swatch" type="button" data-copy="color" data-copy-value="#5A6761" title="نسخ #5A6761"><span class="chip" style="--chip:#5A6761"></span><span class="swatch-caption">رمادي أخضر<code>#5A6761</code><small>نص ثانوي فاتح</small></span></button></div><p class="copy-status" role="status" id="copy-status"></p>
+ <ul><li>في مواد التعريف الفاتحة، ابدأ تقريبيًا بـ<bdi dir="ltr">70%</bdi> عاجي وأبيض، و<bdi dir="ltr">25%</bdi> أخضر، و<bdi dir="ltr">5%</bdi> ذهبي. في مواد الأغلفة الداكنة ابدأ بـ<bdi dir="ltr">65%</bdi> أسطح داكنة، و<bdi dir="ltr">25%</bdi> صورة أو مساحة مساندة، و<bdi dir="ltr">10%</bdi> عاجي وذهبي. النسب مرجع للتكوين وتستثني مساحات القراءة التي يحددها المحتوى.</li><li>سلم الأخضر <bdi dir="ltr">#06231A · #0A2E22 · #0C3A2B · #0F4A36 · #16624A</bdi>. سلم الذهبي <bdi dir="ltr">#F6E7C8 · #E9C98E · #D9B26F · #C4964F · #A87632</bdi>. التدرج المنشور <bdi dir="ltr">135° · #F2D9A6 0% · #D9B26F 45% · #B8863F 100%</bdi>. التدرج للعناصر الترويجية والتوقيع، والمساحات المسطحة للمحتوى.</li></ul>
+ <div class="table-wrap"><table class="pairs"><thead><tr><th>الاستخدام</th><th>النص</th><th>الخلفية</th><th>التباين</th></tr></thead><tbody><tr><th>نص أساسي · فاتح</th><td><bdi>#14231D</bdi></td><td><bdi>#F8F6F1</bdi></td><td><bdi>15.10:1</bdi></td></tr><tr><th>نص ثانوي · فاتح</th><td><bdi>#5A6761</bdi></td><td><bdi>#F8F6F1</bdi></td><td><bdi>5.48:1</bdi></td></tr><tr><th>زر أساسي · فاتح</th><td><bdi>#FFFFFF</bdi></td><td><bdi>#0F4A36</bdi></td><td><bdi>10.23:1</bdi></td></tr><tr><th>رابط نصي · فاتح</th><td><bdi>#0F4A36</bdi></td><td><bdi>#F8F6F1</bdi></td><td><bdi>9.47:1</bdi></td></tr><tr><th>نص أساسي · داكن</th><td><bdi>#EDF1EC</bdi></td><td><bdi>#0C1713</bdi></td><td><bdi>16.03:1</bdi></td></tr><tr><th>نص ثانوي · داكن</th><td><bdi>#9DABA4</bdi></td><td><bdi>#122019</bdi></td><td><bdi>7.06:1</bdi></td></tr><tr><th>زر أساسي · داكن</th><td><bdi>#16120A</bdi></td><td><bdi>#D9B26F</bdi></td><td><bdi>9.38:1</bdi></td></tr><tr><th>رابط نصي · داكن</th><td><bdi>#D9B26F</bdi></td><td><bdi>#122019</bdi></td><td><bdi>8.46:1</bdi></td></tr><tr><th>نجاح · فاتح</th><td><bdi>#1E7A4E</bdi></td><td><bdi>#F8F6F1</bdi></td><td><bdi>4.92:1</bdi></td></tr><tr><th>تنبيه · فاتح</th><td><bdi>#946008</bdi></td><td><bdi>#F8F6F1</bdi></td><td><bdi>4.94:1</bdi></td></tr><tr><th>خطأ · فاتح</th><td><bdi>#B9382B</bdi></td><td><bdi>#F8F6F1</bdi></td><td><bdi>5.31:1</bdi></td></tr><tr><th>نجاح · داكن</th><td><bdi>#5FD3A0</bdi></td><td><bdi>#122019</bdi></td><td><bdi>9.08:1</bdi></td></tr><tr><th>تنبيه · داكن</th><td><bdi>#F2B654</bdi></td><td><bdi>#122019</bdi></td><td><bdi>9.30:1</bdi></td></tr><tr><th>خطأ · داكن</th><td><bdi>#F4806F</bdi></td><td><bdi>#122019</bdi></td><td><bdi>6.55:1</bdi></td></tr></tbody></table></div>
+ <p>النسب للألوان الصلبة في <bdi dir="ltr">sRGB</bdi>. الحد المستهدف <bdi dir="ltr">4.5:1</bdi> للنص العادي و<bdi dir="ltr">3:1</bdi> للنص الكبير ولحدود المكونات عندما تحمل معلومة وظيفية. الذهبي <bdi dir="ltr">#D9B26F</bdi> فوق العاجي يقارب <bdi dir="ltr">1.84:1</bdi>، و<bdi dir="ltr">#A87632</bdi> يقارب <bdi dir="ltr">3.67:1</bdi>، فالذهبي الفاتح للزينة فوق العاجي، والذهبي العميق يصلح للنص الكبير عند تحقق التباين المطلوب. للمكونات استخدم حدًا أو حلقة تركيز من <bdi dir="ltr">#5A6761</bdi> أو <bdi dir="ltr">#0F4A36</bdi> على الفاتح و<bdi dir="ltr">#D9B26F</bdi> على الداكن. احسب التباين في الصورة أو التدرّج عند أضعف موضع فعلي خلف النص. <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG للنص</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">WCAG للمكونات</a></p>
+</section>
+<section class="chapter" id="type" aria-labelledby="type-title">
+ <div class="section-label"><span>الخط والتنسيق</span><span class="badge pending">سلم مقترح</span></div>
+ <h2 id="type-title">عربية واضحة ولاتينية منسجمة</h2>
+ <p><bdi dir="ltr">IBM Plex Sans Arabic</bdi> بأوزان <bdi dir="ltr">400/500/600/700</bdi> هو خط الصفحة الرئيسية، ويظهر <bdi dir="ltr">Alexandria</bdi> في عناوين عدد من الصفحات الداخلية. الحزمة تستخدم <bdi dir="ltr">IBM Plex Sans Arabic</bdi> للعربية و<bdi dir="ltr">IBM Plex Sans</bdi> للكتل الإنجليزية، وتضم الخطوط الرقمية وتراخيصها. اختيار عائلة Plex ينسجم مع الرأس الحالي ويعطي سلمًا مشتركًا. <a href="https://faifa.app/css/faifa.css">CSS الرئيسية</a> · <a href="https://faifa.app/css/site.css">CSS الداخلي</a> · <a href="https://github.com/IBM/plex">IBM Plex ورخصة OFL 1.1</a></p>
+ <div class="type-proof"><span>عنوان غلاف · وزن 700</span><strong>جبال خضراء فوق الغيم</strong><p>تصفّح مطلات فيفاء، واعرف موقع المكان قبل زيارتك.</p><span lang="en" dir="ltr">Faifa Mountains · Explore the map</span></div>
+ <div class="table-wrap"><table><thead><tr><th>الوظيفة</th><th>حجم الشاشة هاتف / واسع</th><th>الوزن</th><th>ارتفاع السطر</th></tr></thead><tbody><tr><th>عنوان افتتاحي</th><td><bdi dir="ltr">36 / 56 px</bdi></td><td>700</td><td><bdi dir="ltr">1.18–1.3</bdi></td></tr><tr><th>عنوان قسم</th><td><bdi dir="ltr">28 / 36 px</bdi></td><td>700</td><td><bdi dir="ltr">1.3</bdi></td></tr><tr><th>عنوان بطاقة</th><td><bdi dir="ltr">18 / 20 px</bdi></td><td>600–700</td><td><bdi dir="ltr">1.4</bdi></td></tr><tr><th>متن ونموذج</th><td><bdi dir="ltr">16 / 17 px</bdi></td><td>400</td><td><bdi dir="ltr">1.65–1.8</bdi></td></tr><tr><th>وسم أو زر</th><td><bdi dir="ltr">14 / 15 px</bdi></td><td>600</td><td><bdi dir="ltr">1.45</bdi></td></tr><tr><th>شرح ثانوي</th><td><bdi dir="ltr">13 / 14 px</bdi></td><td>400–500</td><td><bdi dir="ltr">1.5–1.65</bdi></td></tr></tbody></table></div>
+ <p>ابدأ من يمين السطر للعربية ومن يساره للإنجليزية، واستخدم <code>text-align: start</code> وقواعد المسافات المنطقية. ثبّت العناوين والأرقام المختلطة بعناصر <code>bdi</code> أو <code>dir="ltr"</code>. اترك تباعد الحروف العربية طبيعيًا، واسمح للعناوين بالالتفاف والتكبير. في A4 ابدأ بـ<bdi dir="ltr">24 pt</bdi> للعناوين و<bdi dir="ltr">10.5–12 pt</bdi> للمتن، مع مراجعة النسخة المطبوعة.</p>
+</section>
+<section class="chapter" id="visual" aria-labelledby="visual-title">
+ <div class="section-label"><span>اللغة البصرية المساندة</span><span class="badge pending">قواعد تطبيق مقترحة</span></div>
+ <h2 id="visual-title">الصور تُعرّف بالمكان</h2>
+ <figure><div class="image-rule"><img src="references/faifa-hero-reference.png" alt="سفوح خضراء وقرى بين السحب وقت الغروب" width="1280" height="720" loading="lazy"></div><figcaption>لقطة الغروب من المرفق. تطابق تكوين الصورة المستخدمة في رأس الموقع. <a href="https://faifa.app/">مرجع الغلاف المنشور</a></figcaption></figure>
+ <div class="table-wrap"><table><thead><tr><th>العنصر</th><th>طريقة الاستخدام</th></tr></thead><tbody>
+ <tr><th>الصورة والقص</th><td>استخدم المشهد الواسع في الغلاف <bdi dir="ltr">16:9</bdi> مع حفظ القمة وموضع القرى. لبطاقات الأماكن <bdi dir="ltr">4:5</bdi> أو <bdi dir="ltr">1:1</bdi> اختر هدفًا بصريًا واحدًا واضحًا. للقصة <bdi dir="ltr">9:16</bdi> اختر أصلًا رأسيًا يحفظ الموضوع. راجع السطوع والقص في أصغر معاينة.</td></tr>
+ <tr><th>المحتوى المحلي</th><td>اقترب من المدخل أو المعلم أو المنتج عند شرح الزيارة. راجع اسم المكان وحقوق الصورة، وأضف اعتماد المصور حيث يمكن. صوّر الأعمال بإذن صاحبها وتجنب إظهار الزوّار أو البيوت الخاصة دون موافقة مناسبة.</td></tr>
+ <tr><th>الأشكال والخامات</th><td>قوس واحد أو خط من خط القمم أو ثلاث خطوط متباعدة من فكرة المدرجات. خصّص كل زخرفة لمساحة واحدة من التصميم. استخدم أخضرًا عميقًا أو عاجيًا مسطحًا في الواجهات، وخامة ورق مطفي في المطبوعات المناسبة.</td></tr>
+ <tr><th>الأيقونات</th><td>شبكة <bdi dir="ltr" class="measure">24 × 24 px</bdi> بسمك متسق <bdi dir="ltr">1.8–2 px</bdi> ونهايات مستديرة، مستوحاة من مجموعة الموقع. خصّص العلامات لرموز الخريطة والطقس والمطلات والخدمات مع تسمية نصية. اعكس أسهم التنقل في RTL بحسب السياق.</td></tr>
+ <tr><th>التدرج والحركة</th><td>تدرج أخضر شفاف خلف النص بحسب موضع الصورة، والذهبي للتوقيع البصري. للحالات التفاعلية ابدأ بانتقال <bdi dir="ltr">150–220 ms</bdi>، مع احترام <code>prefers-reduced-motion</code> وعرض المعلومة كاملة دون انتظار الحركة.</td></tr>
+ </tbody></table></div>
+ <div class="sample-grid visual-kit"><figure><div class="pattern-tile"><img src="proposed/visual/terraces-pattern.svg" alt="خلفية خضراء داكنة مزينة بثلاثة خطوط ذهبية" width="1600" height="900" loading="lazy"></div><figcaption>خلفية متجهية مستوحاة من خطوط المدرجات</figcaption></figure><figure><div class="icon-strip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6.5-10 3.3 4.9L16 9l5 10H3zM7.5 12l2 1.8 1.8-1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6l5.5-2 6 2 5.5-2v14l-5.5 2-6-2-5.5 2V6zM9 4v14m6-12v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a3.6 3.6 0 0 0 .2-7.2A5 5 0 0 0 8 10a4 4 0 1 0-1 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10l2-5h12l2 5v2a2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0 2 2 0 0 1-4 0v-2zM5.5 14v6h13v-6M10 20v-4h4v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.5-2.5h5L16 8h4v11H4V8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="13.25" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div><figcaption>رموز خطية للمطلات والخريطة والطقس والأعمال والصور</figcaption></figure></div>
+ <aside class="night-feature" aria-labelledby="night-feature-title"><figure><a href="proposed/moon.html#cover"><img width="720" height="240" loading="lazy" src="previews/moon-cover.jpg" alt="غلاف جارة القمر، قمر فوق بحر الضباب في مطل حماس"></a><figcaption>مطل حماس · تصوير <bdi>Eyad</bdi> · <a href="https://faifa.app/p/phe00b09bad554">الصورة في معرض فيفاء</a></figcaption></figure><div><p class="night-label">حملة تصوير مقترحة</p><h3 id="night-feature-title">جارة القمر</h3><p>ضع القمر والبيوت في كادر واحد متى سمح التكوين. في غلاف مطل حماس، يُظهر شريط جانبي تفصيلًا من السفح في اللقطة نفسها. وفي قصة الضحي، يترك العنوان مكانه لضوء القمر وسط السحب.</p><a class="night-open" href="proposed/moon.html">جرّب اللقطات الست والمقاسات الثلاثة ←</a></div></aside>
+ <p><b>مثال صحيح</b> · صورة أصلية للمدرجات مع عنوان «مدرجات فيفاء» على سطح هادئ، واسم المصور تحتها. <b>مثال خاطئ</b> · مزج ثلاث صور للقباب والقمم مع شعارات وعناوين فوق تفاصيل مزدحمة. <a href="#photo-library">فيفاء بعدسات أهلها</a></p>
+</section>
+<section class="chapter" id="digital" aria-labelledby="digital-title">
+ <div class="section-label"><span>التطبيقات الرقمية</span><span class="badge pending">مواصفة تطبيق مقترحة</span></div>
+ <h2 id="digital-title">واجهة هادئة تخدم المعلومة</h2>
+ <p>أبقِ عدسة الجبال في نقاط التعريف. في التصفح، اجعل أول ما يراه المستخدم اسم المكان أو النشاط والتصنيف. أظهر الاتجاه والاتصال وأوقات العمل بحسب البيانات المتاحة، واربط النص بالإجراء الموجود في السطح المعني.</p>
+ <div class="demo" id="demo" data-mode="light">
+  <div class="demo-head"><h3>معاينة المكوّنات</h3><button id="mode" type="button" aria-pressed="false">جرّب الوضع الداكن</button></div>
+  <div class="demo-grid">
+    <article class="demo-card"><b>الأماكن والمطلات</b><p>تصفّح الأماكن على خريطة فيفاء.</p><a class="demo-button button" href="https://faifa.app/explore/?c=places">استعرض الأماكن</a><div class="demo-tags"><span>✓ اعتُمد الطلب</span><span>◷ قيد المراجعة</span></div></article>
+    <article class="demo-card"><label for="ex-name">اسم المشروع</label><input id="ex-name" placeholder="مثال لحقل إدخال" aria-describedby="ex-help" aria-invalid="true" readonly><p class="demo-error" id="ex-help">أدخل اسم المشروع للمتابعة.</p></article>
+  </div>
+ </div>
+ <div class="table-wrap"><table><thead><tr><th>السطح أو المكوّن</th><th>قاعدة الهوية</th></tr></thead><tbody>
+ <tr><th>الموقع</th><td>الرأس بالأيقونة والاسم. ضع إجراء الاستكشاف بجوار محتوى الزائر، والتسجيل في صفحات الأعمال. قوائم نسبية الاتجاه، وروابط تُسمّي وجهتها. أقسام مثل الخريطة والصور والطقس تتشارك الخط والسلم اللوني.</td></tr>
+ <tr><th>التطبيق</th><td>حافظ على أيقونة المنتج كما هي منشورة أثناء المراجعة. ابدأ بنفس الأدوار الدلالية للألوان، وانتقل إلى درجات الوضع الفعلي. راجع مواضع التسميات ورموز الخريطة في العربية والإنجليزية. مرجع التطبيق هو لقطات المتاجر المنشورة.</td></tr>
+ <tr><th>بوابة الأعمال ولوحة الإدارة</th><td>العناوين مباشرة، رمادي ثانوي لوقت آخر تحديث، والمساحات العاجية أو البيضاء للقراءة المكثفة. حالات الطلب بشارة نصية مع أيقونة ولون دلالي. توصيف الإدارة قاعدة تطبيق تُراجع مع الشاشات الفعلية بعد توفرها.</td></tr>
+ <tr><th>الأزرار والحقول</th><td>زر رئيسي واحد لكل مجموعة قرارات، 44 بكسل ارتفاعًا مقترحًا. زر ثانوي بحد واضح حين يعتمد عليه تحديد المكوّن. اسم حقل دائم فوق الحقل، ورسالة تصحيح تحته. عند لوحة المفاتيح أبرز التركيز وأبقِه ظاهرًا.</td></tr>
+ <tr><th>البطاقات والتنقل</th><td>بطاقات بزاوية <bdi dir="ltr">14–18 px</bdi> وإيقاع مسافات <bdi dir="ltr">4/8/12/16/24/32 px</bdi>. ابدأ بالاسم ثم التصنيف والمعلومة المساندة. ميّز العنصر النشط بخط أو خلفية وبحالة دلالية مثل <code>aria-current</code>.</td></tr>
+ <tr><th>الحالات</th><td>«جارٍ تحميل الأماكن…»، «ما وجدنا أماكن بهذا البحث. جرّب اسمًا أقصر»، «تعذّر تحميل القائمة. أعد المحاولة»، «أرسلنا الطلب للمراجعة». يرافق اللون نص واضح، وتحافظ المساحات على موضع العناصر عند التحميل.</td></tr>
+ <tr><th>البريد والعروض</th><td>رأس باسم الدليل وخلفية خفيفة، متن قابل للتهيئة واتجاه RTL، ورابط إجراء واحد يصف الوجهة. العرض الرقمي <bdi dir="ltr">16:9</bdi> بصورة غلاف واحدة، ثم شرائح عاجية وعناوين مختصرة مع مصدر الأرقام وتاريخها.</td></tr>
+ </tbody></table></div>
+ <p>استُخدمت صفحات الموقع العامة واللقطات المنشورة مرجعًا. الأمثلة هنا معاينة للنظام البصري. <a href="https://faifa.app/business/">بوابة الأعمال</a> · <a href="https://play.google.com/store/apps/details?id=com.fifaguide.app">لقطات Google Play</a> · <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></p>
+</section>
+<section class="chapter" id="print-use" aria-labelledby="print-title">
+ <div class="section-label"><span>التطبيقات التجارية</span><span class="badge pending">مقاسات أولية</span></div>
+ <h2 id="print-title">مواد تخدم الدليل وشركاءه</h2>
+ <div class="table-wrap"><table><thead><tr><th>المادة</th><th>المقاس والتكوين</th><th>المحتوى</th></tr></thead><tbody>
+ <tr><th>بطاقة تعريف الدليل</th><td><bdi dir="ltr" class="measure">A6 · 105 × 148 mm</bdi>، صورة معتمدة في أعلى الوجه ورمز ثم عنوان مختصر على سطح أخضر. هامش أمان <bdi dir="ltr">5 mm</bdi>.</td><td>«استكشف فيفاء» مع <bdi dir="ltr">faifa.app/dalil</bdi>. تضم العينة رمز QR يقود إلى تصنيفات الدليل. اختبره على الورق قبل اعتماد الطباعة.</td></tr>
+ <tr><th>مراسلات وعروض شراكة</th><td><bdi dir="ltr" class="measure">A4 · 210 × 297 mm</bdi>، هامش <bdi dir="ltr">15–20 mm</bdi>، الشعار على اليمين، والتاريخ والمرجع في صف واضح.</td><td>موضوع المراسلة ثم نطاق الشراكة ومعلومات التواصل. تعرض الباقات أو الإعلان وفق المعلومات المنشورة عند إعداد العرض.</td></tr>
+ <tr><th>بطاقة تواصل</th><td><bdi dir="ltr" class="measure">85 × 55 mm</bdi> عند الحاجة للقاءات الأعمال. وجه أخضر أو عاجي مع نسخة أحادية وترويسة مقروءة.</td><td>اسم الممثل، صفته، بريد العمل، وموقع الدليل.</td></tr>
+ <tr><th>توقيع البريد</th><td>عرض عملي يبدأ من <bdi dir="ltr">320 px</bdi> مع عنوان نصي وخط ذهبي جانبي وروابط مباشرة.</td><td>فريق دليل جبال فيفاء · <bdi dir="ltr">info@faifa.app</bdi> · <bdi dir="ltr">faifa.app</bdi>.</td></tr>
+ <tr><th>لافتة في مقر شريك</th><td>تستخدم عند اتفاق الشراكة. الشعار فوق سطح ثابت، ومسافة القراءة تضبط حجم العنوان.</td><td>«تعرّف على هذا المشروع في دليل جبال فيفاء» مع رابط صفحة المشروع. يراجع الوصف حسب العلاقة الفعلية.</td></tr>
+ </tbody></table></div>
+ <p>ابدأ بنزف <bdi dir="ltr">3 mm</bdi> للتصاميم ممتدة إلى الحافة إذا طلبته المطبعة، وصور بدقة فعلية <bdi dir="ltr">300 ppi</bdi> عند الحجم النهائي. اطلب ملف تعريف <bdi dir="ltr">CMYK</bdi> من المطبعة ثم اعتمد <bdi dir="ltr">PDF/X</bdi> حسب مواصفاتها. راجع الأخضر والذهبي على ورق مطفي مطبوع. عند استخدام الذهبي المعدني اطلب عينة وحبر Spot منفصلاً. لملفات الفوترة تُستخدم بيانات الكيان وقالب نظام الفوترة المعتمد إن طلب إدراج الهوية.</p>
+</section>
+<section class="chapter" id="gallery" aria-labelledby="gallery-title">
+ <div class="section-label"><span>التواصل والتسويق</span><span class="badge pending">قوالب قابلة للتعديل</span></div>
+ <h2 id="gallery-title">مكتبة القوالب والصور</h2>
+ <p>تضم المكتبة عشرة قوالب. تعرض سبعة منها صورًا من معرض فيفاء مع أسماء مصوّريها. حرّر غلاف الحساب أو قصة الطقس أو منشور الخريطة أو دعوة تسجيل المشاريع أو قالب «فيفاء بعدسات أهلها»، ثم صدّر المادة بصيغة PNG. تبيّن المعاينة الخلفية التي ستصل إلى الملف، ويمكنك حفظ النصوص في مسودة لاستكمالها لاحقًا.</p>
+ <div class="sample-grid">
+  <figure class="sample"><div class="photo sample-with-image"><img class="sample-photo" src="https://img.faifa.app/t/ph10583cd5c1e0.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><img src="references/faifa-mark-reference.png" alt="" width="36" height="36"><strong>اكتشف فيفاء من مطلاتها</strong><p>تعرّف على المكان وافتح اتجاهات الوصول.</p><small>استعرض الأماكن ←</small></div><figcaption>منشور تعريفي · <a href="https://faifa.app/p/ph10583cd5c1e0">صورة سوسو الفيفي</a> · <bdi dir="ltr" class="measure">1080 × 1080</bdi></figcaption></figure>
+  <figure class="sample"><div class="photo sample-with-image"><img class="sample-photo" src="https://img.faifa.app/t/ph8f153a40646c.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><img src="references/faifa-mark-reference.png" alt="" width="36" height="36"><strong>اجعل مشروعك أسهل للوصول</strong><p>أضف اسمه وصوره وطرق التواصل.</p><small>سجّل مشروعك ←</small></div><figcaption>حملة أعمال · <a href="https://faifa.app/p/ph8f153a40646c">صورة انس الفيفي</a> · <bdi dir="ltr" class="measure">1080 × 1080</bdi></figcaption></figure>
+ </div>
+ <p class="actions"><a class="button outline" href="proposed/templates.html">افتح القوالب القابلة للتعديل <span aria-hidden="true">←</span></a></p>
+ <div class="table-wrap"><table><thead><tr><th>القالب والهدف</th><th>التكوين والشعار والصورة</th><th>العنوان والنص والإجراء</th></tr></thead><tbody>
+ <tr><th>صورة الحساب<br>التعرّف السريع</th><td>الرمز الدائري المقترح في المنتصف. راجع وضوحه بعرض ٤٨ بكسل. <bdi dir="ltr" class="measure">1024 × 1024</bdi>.</td><td>الاسم في تعريف الحساب، والرمز وحده في الصورة.</td></tr>
+ <tr><th>غلاف الحساب<br>تعريف الدليل</th><td>مشهد أفقي أصلي. شعار وترويسة في المنطقة الآمنة وفق المنصة. أساس تصميم <bdi dir="ltr" class="measure">1500 × 500</bdi>.</td><td>«فيفاء، جارة القمر بين يديك» · «دليل الأماكن والمطلات والخدمات». الرابط في الملف الشخصي.</td></tr>
+ <tr><th>بطاقة مطل<br>الاكتشاف</th><td>صورة المعلم فوق، والعنوان والزر في مساحة قرائية. الرمز عند الحافة العلوية. <bdi dir="ltr" class="measure">1080 × 1080</bdi>.</td><td>«اكتشف فيفاء من مطلاتها» · «تعرّف على المكان وافتح اتجاهات الوصول» · «استعرض الأماكن».</td></tr>
+ <tr><th>قصة<br>دفع التخطيط</th><td>صورة رأسية لشريحة واحدة وشعار أعلى منطقة الأمان. اترك من أعلى وأسفل نحو <bdi dir="ltr">14% (269 px)</bdi> للمراجعة في المنصة. <bdi dir="ltr" class="measure">1080 × 1920</bdi>.</td><td>«كيف الطقس في فيفاء؟» · «اطّلع على حالة الطقس وتوقّعات الأيام القادمة قبل زيارتك» · «شاهد حالة الطقس».</td></tr>
+ <tr><th>حملة تسجيل<br>أصحاب المشاريع</th><td>صورة نشاط مصرح بها أو سطح أخضر، شعار في يمين أعلى اللوحة وزر أسفلها. <bdi dir="ltr" class="measure">1080 × 1080</bdi>.</td><td>«عرّف الناس بمشروعك في فيفاء» · «أضف اسم مشروعك وصوره ووسائل التواصل» · «سجّل مشروعك».</td></tr>
+ <tr><th>عرض منشأة<br>إجراء قابل للقياس</th><td>سطح عاجي وصورة المنتج بإذن صاحبه، هوية المنشأة ظاهرة ورمز الدليل في أعلى اليمين بإذن. <bdi dir="ltr" class="measure">1080 × 1080</bdi>.</td><td>«عرض من [اسم النشاط]» · «[التفاصيل] حتى [التاريخ] وفق [الشروط]» · «اطّلع على العرض».</td></tr>
+ <tr><th>فيفاء بعدسات أهلها<br>دعوة الزوّار للمشاركة</th><td>صورة من مشاركة منشورة، مع اسم المكان والمصوّر. الرمز أعلى اليمين على قاعدة ثابتة. <bdi dir="ltr" class="measure">1080 × 1080</bdi>.</td><td>«زرت فيفاء والتقطت صورة؟ شاركها من تطبيق جبال فيفاء». أرفق رابط تنزيل التطبيق لمن يحتاجه.</td></tr>
+ <tr><th>إطلاق قسم أو تحديث</th><td>سطح أخضر بخطوط تستلهم المدرجات، أو لقطة فعلية حديثة عند الإعلان عن تحديث. <bdi dir="ltr" class="measure">1080 × 1080</bdi>.</td><td>«تصفّح فيفاء على الخريطة» · «أماكن ومشاريع وخدمات مرتبة بحسب الفئة» · «افتح الخريطة».</td></tr>
+ </tbody></table></div>
+ <h3 id="photo-library">صور فيفاء</h3>
+ <p class="lead">مختارات من مشاهد الجبال والطرق والتراث والأماكن في فيفاء.</p>
+ <aside class="callout" aria-labelledby="visitor-photo-invitation">
+  <h4 id="visitor-photo-invitation">فيفاء بعدسات أهلها</h4>
+  <p>زرت فيفاء والتقطت صورة؟ شاركها من تصويرك عبر تطبيق جبال فيفاء.</p>
+  <div class="actions"><a class="button outline" href="https://faifa.app/#download">حمّل التطبيق للمشاركة</a><a class="button outline" href="proposed/templates.html#community-photos">افتح قالب الدعوة</a></div>
+ </aside>
+ <p>تسع عشرة مشاركة مختارة من المعرض. تفتح كل بطاقة صفحة الصورة واسم مصوّرها. عند إعداد مادة جديدة، وثّق إذن المصوّر للوسيط المقصود. <a href="https://faifa.app/photos/">المعرض</a> · <a href="https://faifa.app/videos/">المقاطع</a> · <a href="https://faifa.app/privacy.html">الحقوق والشروط</a></p>
+ <div class="filters" aria-label="ترشيح الصور"><button type="button" data-filter="all" aria-pressed="true">كل الصور</button><button type="button" data-filter="nature" aria-pressed="false">الجبال والطرق</button><button type="button" data-filter="heritage" aria-pressed="false">التراث</button><button type="button" data-filter="local" aria-pressed="false">الأماكن والمشاريع</button></div>
+ <p class="quiet" id="gallery-status" role="status"></p>
+ <div class="gallery-grid" id="photo-grid"><article class="gallery-item" data-photo="nature" data-featured><a href="https://faifa.app/p/phc4c442e711bc"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/p/phc4c442e711bc.jpg" alt="">ذراع منفة</a><p>تصوير <bdi>عمر عبدالله حسن الفيفي</bdi></p><p>أفق ذهبي فوق السحب. مستخدمة في معاينة غلاف الحساب.</p></article><article class="gallery-item" data-photo="nature"><a href="https://faifa.app/p/ph8f092f05c350"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph8f092f05c350.jpg" alt="">اللَّعثة</a><p>تصوير <bdi>مشعل احمد</bdi></p><p>ضباب وأفق ذهبي. مرجع لغلاف قصة رأسي.</p></article><article class="gallery-item" data-photo="nature"><a href="https://faifa.app/p/phf0e48e80e2f1"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/phf0e48e80e2f1.jpg" alt="">العبسية</a><p>تصوير <bdi>ابو اياد الفيفي</bdi></p><p>قمم وبيوت وسط الضباب. مرجع لمحتوى الأجواء.</p></article><article class="gallery-item" data-photo="nature"><a href="https://faifa.app/p/phadad2f18efca"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/phadad2f18efca.jpg" alt="">خط ثمانية</a><p>تصوير <bdi>ابو وسام</bdi></p><p>منعطفات عبر السفح. مرجع لصورة طرق أفقية.</p></article><article class="gallery-item" data-photo="heritage"><a href="https://faifa.app/p/phac5553db1c00"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/phac5553db1c00.jpg" alt="">مدرجات فيفاء، خط العبسية</a><p>تصوير <bdi>Ahmed Alfaifi</bdi></p><p>مدرجات على السفح. مرجع لمحتوى الزراعة.</p></article><article class="gallery-item" data-photo="heritage"><a href="https://faifa.app/p/phda3c4a8b357c"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/phda3c4a8b357c.jpg" alt="">قلعة العطفه الأثرية</a><p>تصوير <bdi>عبد الله آلحاوي</bdi></p><p>مبانٍ حجرية على السفح. مرجع لبطاقة معلم.</p></article><article class="gallery-item" data-photo="heritage"><a href="https://faifa.app/p/ph5b6ed1dae455"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph5b6ed1dae455.jpg" alt="">البيت الحجري القديم</a><p>تصوير <bdi>سعود العمري</bdi></p><p>تفاصيل العمارة وسط النبات. مرجع لمادة تراثية.</p></article><article class="gallery-item" data-photo="local"><a href="https://faifa.app/p/ph8dd7617f85d6"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph8dd7617f85d6.jpg" alt="">سوق النفيعة التراثي</a><p>تصوير <bdi>عبدالله الحكمي الفيفي</bdi></p><p>مدخل السوق ليلًا. مرجع لبطاقة وجهة.</p></article><article class="gallery-item" data-photo="local"><a href="https://faifa.app/p/ph29896273be22"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph29896273be22.jpg" alt="">مقهى تـالقـة</a><p>تصوير <bdi>KHALID ALFAIFI</bdi></p><p>قهوة وإطلالة. مرجع لتصوير مشروع محلي.</p></article><article class="gallery-item" data-photo="local"><a href="https://faifa.app/p/ph8e5f0dba55c9"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph8e5f0dba55c9.jpg" alt="">ممشى البن الخولاني</a><p>تصوير <bdi>رامي الفيفي</bdi></p><p>ممشى وإطلالة صباحية. مرجع لفئة الأماكن.</p></article><article class="gallery-item" data-photo="nature"><a href="https://faifa.app/p/ph195df2d1ebd0"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph195df2d1ebd0.jpg" alt="">العبسية</a><p>تصوير <bdi>موسى عبده</bdi></p><p>بيوت على الجبل تحت الغيوم. مرجع لغلاف أفقي.</p></article><article class="gallery-item" data-photo="nature"><a href="https://faifa.app/p/ph4ac4029dad3f"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph4ac4029dad3f.jpg" alt="">مطل جبل العبسية</a><p>تصوير <bdi>M7</bdi></p><p>قرى مضاءة بين الضباب. مرجع لغلاف داكن.</p></article><article class="gallery-item" data-photo="nature"><a href="https://faifa.app/p/ph10583cd5c1e0"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph10583cd5c1e0.jpg" alt="">فيفاء</a><p>تصوير <bdi>سوسو الفيفي</bdi></p><p>سفح مشمس وبيوت واضحة. مستخدمة في معاينة منشور المطلات.</p></article><article class="gallery-item" data-photo="nature"><a href="https://faifa.app/p/ph33049d33ca8b"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph33049d33ca8b.jpg" alt="">مطل العبسية</a><p>تصوير <bdi>ابو اياد الفيفي</bdi></p><p>سحب في الوادي ضمن لقطة رأسية. مستخدمة في معاينة القصة.</p></article><article class="gallery-item" data-photo="heritage"><a href="https://faifa.app/p/phc44d3147c5ce"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/phc44d3147c5ce.jpg" alt="">جبل الـ شراحيل الغاله</a><p>تصوير <bdi>احمد</bdi></p><p>مدرجات خضراء. مستخدمة في معاينة بطاقة الشركاء.</p></article><article class="gallery-item" data-photo="heritage"><a href="https://faifa.app/p/ph958f6deb68ba"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph958f6deb68ba.jpg" alt="">قرية الحلفة السياحية</a><p>تصوير <bdi>فائزة الفيفي</bdi></p><p>وادٍ ومدرجات ومبانٍ. مرجع لقصة عن الزيارة.</p></article><article class="gallery-item" data-photo="heritage"><a href="https://faifa.app/p/ph3df4db205201"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph3df4db205201.jpg" alt="">طريق الشرقي الاعلى</a><p>تصوير <bdi>لؤي</bdi></p><p>مدرجات ومبانٍ مضاءة بعد الغروب. مرجع لبطاقة عن الطريق.</p></article><article class="gallery-item" data-photo="local"><a href="https://faifa.app/p/phbef417957644"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/phbef417957644.jpg" alt="">سوق النفيعه</a><p>تصوير <bdi>عماد الفيفي</bdi></p><p>ممر السوق بعد المطر. مرجع لقصة عن السوق.</p></article><article class="gallery-item" data-photo="local"><a href="https://faifa.app/p/ph8f153a40646c"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="https://img.faifa.app/t/ph8f153a40646c.jpg" alt="">سوق النفيعه كوفي تالقه</a><p>تصوير <bdi>انس الفيفي</bdi></p><p>قهوة وشاي أمام المقهى. مستخدمة كمرجع في معاينة تسجيل المشاريع.</p></article></div>
+</section>
+<section class="chapter" id="copy" aria-labelledby="copy-title">
+ <div class="section-label"><span>مكتبة النصوص</span><span class="badge pending">مسودات للنشر</span></div>
+ <h2 id="copy-title">نصوص جاهزة للمراجعة والنسخ</h2>
+ <p>استخدم النسخ الرسمية للعلامة في تعريف الموقع والمتجر. يمكن تخصيص النبرة في القصة القصيرة، مع مراجعة الرابط والحقائق قبل نشر كل مادة.</p>
+<aside class="callout" aria-labelledby="editorial-review-title">
+  <h3 id="editorial-review-title">راجع المادة قبل النشر</h3>
+  <p><strong>وجهة واحدة.</strong> اجعل الزر يصف ما سيفعله القارئ بعد الضغط، وافتح الرابط أثناء المراجعة.</p>
+  <p><strong>المعلومة في وقتها.</strong> تحقّق من أوقات العمل والسعر ومدة العرض. للطقس والمواقيت، يقود النص الدائم إلى الصفحة المحدثة.</p>
+  <p><strong>المصدر المناسب.</strong> اسم المنشأة والمكان كما يظهران في الدليل. تحقّق من صاحب الصورة وحق استخدامها للقناة، ومن ظهور الصفحة قبل إبلاغ صاحب المشروع بنشرها.</p>
+</aside>
+ <div class="copy-grid"><article class="copy-card"><h3>وصف قصير</h3><p id="text-0" lang="ar" dir="rtl">دليل محلي لمطلات فيفاء وأماكنها ومشاريعها، مع الخريطة والطقس ومواقيت الصلاة.</p><button class="copy-button" type="button" data-copy="text-0" aria-label="نسخ النص: وصف قصير">انسخ النص</button></article><article class="copy-card"><h3>وصف موسّع</h3><p id="text-1" lang="ar" dir="rtl">اكتشف مطلات فيفاء ومعالمها، وتصفّح المطاعم والمقاهي والسكن والخدمات بحسب التصنيف. افتح الخريطة للوصول إلى وجهتك، واطّلع على الطقس ومواقيت الصلاة، وتعرّف على فيفاء من خلال صور الأهالي والزوّار.</p><button class="copy-button" type="button" data-copy="text-1" aria-label="نسخ النص: وصف موسّع">انسخ النص</button></article><article class="copy-card"><h3>من نحن</h3><p id="text-2" lang="ar" dir="rtl">دليل جبال فيفاء منصة محلية تساعد أهل المحافظة والزوّار على التعرّف على الأماكن والمشاريع والوصول إلى معلوماتها. يجمع الدليل بين الخريطة والتصنيفات والصور والمعلومات اليومية، ويتيح لأصحاب المشاريع تقديم بيانات أنشطتهم للمراجعة.</p><button class="copy-button" type="button" data-copy="text-2" aria-label="نسخ النص: من نحن">انسخ النص</button></article><article class="copy-card"><h3>منشور للزوّار</h3><p id="text-3" lang="ar" dir="rtl">تخطط لزيارة فيفاء؟ ابدأ بالمطلات، واطّلع على موقع المكان قبل أن تتجه إليه. استعرض الأماكن في دليل جبال فيفاء.</p><a href="https://faifa.app/explore/?c=places" class="quiet">الوجهة المقترحة</a><button class="copy-button" type="button" data-copy="text-3" aria-label="نسخ النص: منشور للزوّار">انسخ النص</button></article><article class="copy-card"><h3>منشور لأصحاب الأعمال</h3><p id="text-4" lang="ar" dir="rtl">اجعل مشروعك أسهل للوصول. سجّل نشاطك في دليل جبال فيفاء، وأضف الصور وأوقات العمل ووسائل التواصل. يظهر المشروع بعد مراجعة الطلب واعتماده.</p><a href="https://faifa.app/business/#portal" class="quiet">الوجهة المقترحة</a><button class="copy-button" type="button" data-copy="text-4" aria-label="نسخ النص: منشور لأصحاب الأعمال">انسخ النص</button></article><article class="copy-card"><h3>فيفاء بعدسات أهلها · دعوة للزوّار</h3><p id="text-5" lang="ar" dir="rtl">زرت فيفاء والتقطت صورة؟ شارك لقطة من تصويرك عبر تطبيق جبال فيفاء. تظهر الصور في المعرض بعد المراجعة.</p><a href="https://faifa.app/#download" class="quiet">الوجهة المقترحة</a><button class="copy-button" type="button" data-copy="text-5" aria-label="نسخ النص: فيفاء بعدسات أهلها · دعوة للزوّار">انسخ النص</button></article><article class="copy-card"><h3>تنبيه داخل الواجهة</h3><p id="text-6" lang="ar" dir="rtl">استلمنا طلب تسجيل مشروعك. يمكنك متابعة حالة المراجعة من حسابك. يظهر المشروع في الدليل بعد الاعتماد.</p><button class="copy-button" type="button" data-copy="text-6" aria-label="نسخ النص: تنبيه داخل الواجهة">انسخ النص</button></article><article class="copy-card"><h3>وصف لاتيني قصير</h3><p id="text-7" lang="en" dir="ltr">Discover Faifa’s viewpoints, local businesses and everyday services. Explore the map and find practical information for your visit.</p><button class="copy-button" type="button" data-copy="text-7" aria-label="نسخ النص: وصف لاتيني قصير">انسخ النص</button></article></div>
+ <p role="status" class="quiet" id="text-status"></p>
+</section>
+<section class="chapter" id="delivery" aria-labelledby="delivery-title">
+ <div class="section-label"><span>مكتبة الأصول والتسليم</span><span class="badge pending">نسخة مراجعة</span></div>
+ <h2 id="delivery-title">الأصول وحالة الاعتماد</h2>
+ <p>افتح الحزمة من <code>index.html</code> بعد فك الضغط. يتضمن <code>asset-register.csv</code> سجلًا قابلًا للفرز بالاسم والاستخدام والمقاس والصيغة واللون والمصدر والحالة. صيغة <code>tokens.css</code> فيها الأدوار المقترحة للفريق التقني.</p>
+ <div class="table-wrap"><table><thead><tr><th>المجموعة</th><th>ما تتضمنه</th><th>حالة الاستخدام</th></tr></thead><tbody>
+ <tr><th><bdi dir="ltr">references/</bdi></th><td>الرمز والصورة كما وصلا، <bdi dir="ltr" class="measure">1024 × 1024</bdi> و<bdi dir="ltr" class="measure">1280 × 720</bdi>، بصيغة PNG. روابط صور المعرض تبقى في الدليل والسجل.</td><td>أصول مرجعية مرفقة. يلزم تأكيد مصدر الصورة ونطاق حقوق الاستخدام النهائي.</td></tr>
+ <tr><th><bdi dir="ltr">proposed/logos/</bdi></th><td>25 ملف SVG بمسارات و24 ملف PNG شفافًا، تشمل الرمز الدائري. رموز مستقلة وتركيبات عربية ولاتينية وثنائية مع النسخ اللونية والأحادية.</td><td>مقترح للمراجعة. ابدأ بمطابقة الملف المتجهي المعتمد إن توفر.</td></tr>
+ <tr><th><bdi dir="ltr">fonts/</bdi></th><td>ملفات <bdi dir="ltr">WOFF2</bdi> للويب، و<bdi dir="ltr">TTF</bdi> للتصميم المكتبي، مع ملف CSS ورخصة OFL.</td><td>خط عربي منشور في الموقع وخيار لاتيني مقترح. احتفظ بملف الترخيص مع الملفات الموزعة.</td></tr>
+ <tr><th><bdi dir="ltr">proposed/</bdi></th><td>قوالب HTML وتصديرات اجتماعية PNG، ومعاينات رقمية، وملفات CSS وJSON، و15 أيقونة متجهية وخلفيتان.</td><td>مقترح رقمي. مخرجات المطبعة والنشر تنتظر تدقيق المقاس والسياق.</td></tr>
+ <tr><th><bdi dir="ltr">archive/</bdi></th><td>تعليمات حفظ الإصدارات الموقوفة عند استبدالها، مع إبقاء سجل مصدر وتاريخ.</td><td>مكان الإصدارات المؤرشفة عند توفرها.</td></tr>
+ <tr><th><bdi dir="ltr">approved/</bdi></th><td>مساحة للنسخ التي تُعتمد من صاحب العلامة.</td><td>حالة هذه الحزمة «مراجعة». سجلّ اعتماد رسمي لم يُسلّم.</td></tr>
+ </tbody></table></div>
+ <p class="actions"><a class="button outline" href="asset-register.csv">راجع سجل الأصول <span aria-hidden="true">←</span></a></p>
+ <h3>جاهزية الاستخدام</h3>
+ <div class="table-wrap"><table><thead><tr><th>المسار</th><th>ما يتوفر في الحزمة</th><th>ما يثبت عند التطبيق</th></tr></thead><tbody>
+ <tr><th>الرقمي</th><td>مكتبة الأصول، معاينات الموقع والتطبيق وطلبات الأعمال، وأصول منصات مرشحة بالمقاسات الموضحة.</td><td>مراجعة الأصول في التطبيق الفعلي واختبارها على الأجهزة عند ترشيحها للإصدار.</td></tr>
+ <tr><th>الطباعة</th><td>ثلاثة قوالب تحرير وعينات PDF تشمل القص والنزف. قرئ رمز QR من عينة بطاقة التعريف.</td><td>اعتماد ملف المطبعة وبروفة الألوان وقراءة الرمز على الورق.</td></tr>
+ <tr><th>النشر</th><td>قوالب ومعاينات وصور منتقاة بنسبها، ومواد رقمية وعرض شراكات ونصوص عربية ولاتينية.</td><td>اعتماد الصياغة والرابط ونطاق استخدام كل صورة قبل النشر.</td></tr>
+ </tbody></table></div>
+ <h3>نقاط يثبّتها صاحب العلامة</h3>
+ <ol><li>تأكيد أن الرمز المرفق هو المرجع الرئيسي. يراجع النسخ المتجهية المقترحة جنبًا إلى جنب مع ملف المصدر المملوك عند توفره.</li><li>اعتماد الاستخدام الرسمي للاسم في كل سطح، والعبارة «فيفاء أقرب إليك»، وتحديد أولوية الجمهور للحملة الأولى.</li><li>تأكيد مصدر صورة الغلاف ونطاق حقوق إعادة الاستخدام، واختيار صور الحملة بإذن مطابق للوسيط والمدة.</li><li>إجراء معاينة على التطبيق ولوحة الإدارة الفعلية عند بدء تطبيق الهوية، وإجراء تجربة طباعية واختبار رمز QR من العينة الورقية.</li></ol>
+ <p>فُحصت صفحات الموقع العامة وملفاتها واللقطات المعروضة في المتاجر. النطاق الحالي يجمع الدليل والحزمة محليًا. <a href="https://faifa.app/">دليل جبال فيفاء</a> · <a href="https://faifa.app/dalil/">الدليل بحسب التصنيف</a></p>
+</section>
+</div></div></main>
+<footer class="footer"><div class="shell"><span>دليل جبال فيفاء · نسخة مراجعة للاعتماد</span><a href="#top">العودة إلى البداية ↑</a></div></footer>
+<script>
+(() => {
+  const fullDownload = document.querySelector('[data-local-download]');
+  if (fullDownload && location.protocol !== 'file:') {
+    fetch(fullDownload.dataset.localDownload, {method:'HEAD'}).then((response) => {
+      if (response.ok && response.headers.get("content-type")?.includes("zip")) {
+        fullDownload.href = fullDownload.dataset.localDownload;
+        fullDownload.hidden = false;
+      }
+    }).catch(() => {});
+  }
+
+  const demo = document.querySelector('#demo');
+  const modeButton = document.querySelector('#mode');
+  modeButton.addEventListener('click', () => {
+    const dark = demo.dataset.mode !== 'dark';
+    demo.dataset.mode = dark ? 'dark' : 'light';
+    modeButton.setAttribute('aria-pressed', String(dark));
+    modeButton.textContent = dark ? 'جرّب الوضع الفاتح' : 'جرّب الوضع الداكن';
+  });
+
+  async function copy(value, status) {
+    let copied = false;
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(value);
+        copied = true;
+      } catch {
+        // The file preview and embedded browser may restrict the Clipboard API.
+      }
+    }
+    if (!copied) {
+      const active = document.activeElement;
+      const field = Object.assign(document.createElement('textarea'), {value});
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.append(field);
+      field.select();
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      } finally {
+        field.remove();
+        active?.focus({preventScroll:true});
+      }
+    }
+    status.textContent = copied ? 'تم النسخ.' : 'النسخ التلقائي غير متاح. يمكنك تحديد النص ونسخه.';
+  }
+
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const text = button.dataset.copyValue || document.getElementById(button.dataset.copy).textContent.trim();
+      const status = document.querySelector(button.dataset.copyValue ? '#copy-status' : '#text-status');
+      copy(text, status);
+    });
+  });
+
+  const filterButtons = [...document.querySelectorAll('[data-filter]')];
+  const galleryCards = [...document.querySelectorAll('[data-photo]')];
+  const galleryStatus = document.querySelector('#gallery-status');
+  filterButtons.forEach((button) => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    filterButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    galleryCards.forEach((card) => { card.hidden = filter !== 'all' && filter !== card.dataset.photo; });
+    galleryStatus.textContent = `الصور المعروضة ${galleryCards.filter((card) => !card.hidden).length}`;
+  }));
+  document.querySelectorAll('#photo-grid img, .sample-photo').forEach((photo) => {
+    function showReference() {
+      const caption = photo.closest('figure')?.querySelector('figcaption a');
+      if (caption) caption.prepend('مرجع صورة المعرض · ');
+      const sample = photo.closest('.sample-with-image');
+      if (sample) sample.style.backgroundImage = 'none';
+      photo.remove();
+    }
+    if (photo.complete && !photo.naturalWidth) showReference();
+    else photo.addEventListener('error', showReference, {once:true});
+  });
+})();
+(() => {
+  const library = document.getElementById('workshop');
+  if (!library) return;
+
+  const search = library.querySelector('#material-search');
+  const favoritesToggle = library.querySelector('#material-favorites');
+  const favoritesCount = library.querySelector('#favorite-count');
+  const status = library.querySelector('#material-count');
+  const empty = library.querySelector('#material-empty');
+  const grid = library.querySelector('#material-grid');
+  const chips = [...library.querySelectorAll('[data-material-filter]')];
+  if (!search || !favoritesToggle || !favoritesCount || !status || !empty || !grid || !chips.length) return;
+
+  const favoriteKey = 'faifa.materials-library.favorites.v1';
+  const digits = '٠١٢٣٤٥٦٧٨٩';
+  const persianDigits = '۰۱۲۳۴۵۶۷۸۹';
+  const numbers = new Intl.NumberFormat('ar-SA');
+
+  function normalize(value) {
+    return value.toLowerCase().normalize('NFKD')
+      .replace(/[\u0640\p{M}]/gu, '')
+      .replace(/[\u0622\u0623\u0625\u0671]/g, 'ا')
+      .replace(/[\u0629\u06c1\u06d5]/g, 'ه')
+      .replace(/[\u0649\u06cc]/g, 'ي')
+      .replace(/\u06a9/g, 'ك')
+      .replace(/[٠-٩۰-۹]/g, (character) => String(digits.includes(character) ? digits.indexOf(character) : persianDigits.indexOf(character)))
+      .replace(/(\d+)\s*[x×✕]\s*(?=\d)/g, '$1 ')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
+  }
+  function parseFavorites(value) {
+    try {
+      const entries = JSON.parse(value || '[]');
+      if (Array.isArray(entries)) return new Set(entries.filter((entry) => typeof entry === 'string'));
+    } catch {}
+    return new Set();
+  }
+  function getFavorites() {
+    try { return parseFavorites(localStorage.getItem(favoriteKey)); }
+    catch { return null; }
+  }
+  function saveFavorites() {
+    try { localStorage.setItem(favoriteKey, JSON.stringify([...favorites])); }
+    catch { persistentFavorites = false; }
+  }
+
+  const catalog = [...grid.querySelectorAll('.material-item[data-material-id]')].map((card) => {
+    const link = card.querySelector('.show-card');
+    const star = card.querySelector('.material-star');
+    const name = link?.querySelector('.show-label strong, h3, strong')?.textContent.trim() || link?.textContent.trim() || 'المادة';
+    const terms = normalize((card.dataset.materialSearch || '') + ' ' + (link?.textContent || ''));
+    const categories = (card.dataset.materialCategories || '').split(/\s+/).filter(Boolean);
+    const icon = document.createElement('span');
+    icon.setAttribute('aria-hidden','true');
+
+    if (star) {
+      star.type = 'button';
+      star.setAttribute('aria-label', 'المفضلة: ' + name);
+      star.replaceChildren(icon);
+      star.addEventListener('click', () => {
+        if (persistentFavorites) favorites = getFavorites() || favorites;
+        if (favorites.has(card.dataset.materialId)) favorites.delete(card.dataset.materialId);
+        else favorites.add(card.dataset.materialId);
+        saveFavorites();
+        update();
+        if (card.hidden) favoritesToggle.focus();
+      });
+    }
+    return {card,star,icon,terms,categories,id:card.dataset.materialId};
+  });
+  const wildcard = chips.find((chip) => ['', 'all', '*'].includes(chip.dataset.materialFilter));
+  const initialFilter = chips.find((chip) => chip.getAttribute('aria-pressed') === 'true') || wildcard || chips[0];
+  const labels = new Map();
+  for (const chip of chips) {
+    const badge = chip.querySelector('.material-chip-count') || document.createElement('span');
+    const label = (chip.getAttribute('aria-label') || [...chip.childNodes].filter((node) => node !== badge).map((node) => node.textContent).join('').trim());
+    badge.className = 'material-chip-count';
+    badge.setAttribute('aria-hidden','true');
+    if (!badge.parentElement) chip.append(badge);
+    labels.set(chip,{label,badge});
+  }
+
+  let active = initialFilter;
+  let favoritesOnly = favoritesToggle.getAttribute('aria-pressed') === 'true';
+  let favorites = getFavorites() || new Set();
+  let persistentFavorites = true;
+  let queryWasEmpty = true;
+  let restoreCurrentAfterSearch = false;
+  const message = document.createElement('span');
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'material-reset';
+  reset.textContent = 'إزالة التصفية';
+  empty.replaceChildren(message, reset);
+  const summaryValue = library.querySelector('.materials-summary [data-material-total]');
+  const summary = library.querySelector('.materials-summary');
+  if (summaryValue) summaryValue.textContent = numbers.format(catalog.length);
+  else if (summary) summary.textContent = 'إجمالي المكتبة ' + numbers.format(catalog.length);
+
+  function inCategory(item, chip) {
+    return chip === wildcard || item.categories.includes(chip.dataset.materialFilter);
+  }
+  function searchTerms() {
+    return normalize(search.value).split(' ').filter(Boolean);
+  }
+  function matches(item, term) {
+    return item.terms.includes(term) || (term.length > 4 && term.startsWith('ال') && item.terms.includes(term.slice(2)));
+  }
+  function update() {
+    const query = searchTerms();
+    const entries = catalog.filter((item) => (!favoritesOnly || favorites.has(item.id)) && query.every((term) => matches(item,term)));
+    const visible = new Set(entries.filter((item) => inCategory(item,active)));
+    const categorySize = catalog.filter((item) => inCategory(item,active)).length;
+    const favoriteSize = catalog.filter((item) => favorites.has(item.id)).length;
+    for (const item of catalog) {
+      item.card.hidden = !visible.has(item);
+      if (item.star) {
+        const saved = favorites.has(item.id);
+        item.star.setAttribute('aria-pressed',String(saved));
+        item.icon.textContent = saved ? '★' : '☆';
+      }
+    }
+    for (const chip of chips) {
+      const {label,badge} = labels.get(chip);
+      const count = entries.filter((item) => inCategory(item,chip)).length;
+      chip.setAttribute('aria-pressed',String(chip === active));
+      chip.setAttribute('aria-label',label + '، العدد ' + numbers.format(count));
+      badge.textContent = numbers.format(count);
+    }
+    favoritesToggle.setAttribute('aria-pressed',String(favoritesOnly));
+    favoritesCount.textContent = numbers.format(favoriteSize);
+    const measurement = 'عرض ' + numbers.format(visible.size) + ' من ' + numbers.format(categorySize) + (active === wildcard ? ' في المكتبة' : ' في فئة «' + labels.get(active).label + '»');
+    if (status.textContent !== measurement) status.textContent = measurement;
+    empty.hidden = visible.size > 0;
+    if (visible.size === 0) {
+      if (favoritesOnly && favoriteSize === 0) {
+        message.textContent = 'لا توجد مواد مفضلة بعد. استخدم النجمة لحفظ مادة.';
+      } else if (active.dataset.materialFilter === 'archive' && categorySize === 0) {
+        message.textContent = 'الأرشيف فارغ في هذه النسخة. تُحفظ فيه الأصول السابقة عند استبدالها.';
+      } else {
+        message.textContent = 'لا توجد مواد تطابق البحث والفئة المختارة.';
+      }
+    }
+  }
+
+  function updateSearch() {
+    const emptyQuery = searchTerms().length === 0;
+    if (!emptyQuery && queryWasEmpty && active === initialFilter && wildcard && wildcard !== active) {
+      active = wildcard;
+      restoreCurrentAfterSearch = true;
+    } else if (emptyQuery && restoreCurrentAfterSearch) {
+      if (!favoritesOnly) active = initialFilter;
+      restoreCurrentAfterSearch = false;
+    }
+    queryWasEmpty = emptyQuery;
+    update();
+  }
+  search.addEventListener('input',updateSearch);
+  search.addEventListener('search',updateSearch);
+  chips.forEach((chip,index) => {
+    chip.addEventListener('click', () => {
+      active = chip;
+      restoreCurrentAfterSearch = false;
+      update();
+    });
+    chip.addEventListener('keydown', (event) => {
+      const nextIndex = {ArrowRight:index-1,ArrowLeft:index+1,Home:0,End:chips.length-1}[event.key];
+      if (nextIndex === undefined) return;
+      event.preventDefault();
+      chips[(nextIndex + chips.length) % chips.length].focus();
+    });
+  });
+  favoritesToggle.addEventListener('click', () => {
+    favoritesOnly = !favoritesOnly;
+    if (favoritesOnly && wildcard) active = wildcard;
+    update();
+  });
+  reset.addEventListener('click', () => {
+    search.value = '';
+    active = initialFilter;
+    favoritesOnly = false;
+    queryWasEmpty = true;
+    restoreCurrentAfterSearch = false;
+    update();
+    search.focus();
+  });
+  window.addEventListener('storage', (event) => {
+    if (persistentFavorites && (event.key === favoriteKey || event.key === null)) {
+      favorites = getFavorites() || favorites;
+      update();
+    }
+  });
+  for (const image of grid.querySelectorAll('.material-remote-image')) {
+    const frame = image.closest('.material-live-art');
+    if (!frame) continue;
+    const source = image.getAttribute('src');
+    const setState = () => { frame.dataset.materialMedia = image.naturalWidth > 0 ? 'ready' : 'fallback'; };
+    image.addEventListener('load',setState);
+    image.addEventListener('error',setState);
+    if (image.complete) setState();
+    window.addEventListener('online',() => {
+      if (frame.dataset.materialMedia === 'fallback') image.src = source;
+    });
+  }
+  update();
+})();
+
+</script>
+</body>
+</html>
